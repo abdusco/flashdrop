@@ -12,6 +12,8 @@ public final class FlashcardPillViewModel: ObservableObject {
     @Published public var phase: Phase = .collapsed
     @Published public var isHovered: Bool = false
     @Published public var dismissProgress: Double = 1.0
+    @Published public var sessionIndex: Int = 1
+    @Published public var sessionTotal: Int = 1
 
     public var onRate: ((Card, Rating) -> Void)?
     public var onUndo: ((ReviewSnapshot) -> Void)?
@@ -56,7 +58,7 @@ public struct FlashcardPillView: View {
             Color.clear
             content
         }
-        .frame(width: 440, height: 152, alignment: .top)
+        .frame(width: 440, height: 158, alignment: .top)
     }
 
     @ViewBuilder
@@ -79,12 +81,13 @@ public struct FlashcardPillView: View {
         case .front(let card):
             pillContainer {
                 VStack(alignment: .leading, spacing: 6) {
-                    HStack(alignment: .center) {
+                    HStack(alignment: .center, spacing: 8) {
                         Text(card.front)
                             .font(.system(size: 24, weight: .semibold))
                             .foregroundStyle(.white)
                             .lineLimit(2)
                         Spacer(minLength: 8)
+                        sessionBadge
                         if viewModel.isHovered {
                             Button(action: { viewModel.dismiss() }) {
                                 Image(systemName: "xmark")
@@ -120,7 +123,7 @@ public struct FlashcardPillView: View {
                                 .lineLimit(1)
                             if !card.hint.isEmpty {
                                 Text(card.hint)
-                                    .font(.system(size: 16, weight: .regular))
+                                    .font(.system(size: 15, weight: .regular))
                                     .foregroundStyle(Color.white.opacity(0.62))
                                     .lineLimit(1)
                             }
@@ -135,21 +138,24 @@ public struct FlashcardPillView: View {
 
                     Spacer(minLength: 4)
 
-                    HStack(spacing: 10) {
-                        actionCircleButton(
-                            systemName: "xmark",
-                            background: Color(red: 0.95, green: 0.27, blue: 0.25),
-                            help: "Again"
-                        ) {
-                            viewModel.rate(.again)
-                        }
+                    VStack(alignment: .trailing, spacing: 6) {
+                        sessionBadge
+                        HStack(spacing: 10) {
+                            actionCircleButton(
+                                systemName: "xmark",
+                                background: Color(red: 0.95, green: 0.27, blue: 0.25),
+                                help: "Again"
+                            ) {
+                                viewModel.rate(.again)
+                            }
 
-                        actionCircleButton(
-                            systemName: "checkmark",
-                            background: Color(red: 0.22, green: 0.78, blue: 0.35),
-                            help: "Good"
-                        ) {
-                            viewModel.rate(.good)
+                            actionCircleButton(
+                                systemName: "checkmark",
+                                background: Color(red: 0.22, green: 0.78, blue: 0.35),
+                                help: "Good"
+                            ) {
+                                viewModel.rate(.good)
+                            }
                         }
                     }
                 }
@@ -199,6 +205,18 @@ public struct FlashcardPillView: View {
                     .help("Undo")
                 }
             }
+        }
+    }
+
+    @ViewBuilder
+    private var sessionBadge: some View {
+        if viewModel.sessionTotal > 1 {
+            Text("\(viewModel.sessionIndex)/\(viewModel.sessionTotal)")
+                .font(.system(size: 11, weight: .semibold, design: .rounded))
+                .foregroundStyle(Color.white.opacity(0.62))
+                .padding(.horizontal, 7)
+                .padding(.vertical, 2)
+                .background(Color.white.opacity(0.10), in: Capsule())
         }
     }
 

@@ -37,4 +37,7 @@ public protocol ReviewStore: Sendable {
     func submitReview(cardId: Int64, rating: Rating, now: Int64) throws -> ReviewOutcome
     func undoReview(snapshot: ReviewSnapshot) throws -> Card
     func stats(now: Int64) throws -> CollectionStats
+
+    func loadSettings() throws -> AppSettings
+    func saveSettings(_ settings: AppSettings) throws -> AppSettings
 }

@@ -10,48 +10,59 @@ private final class NonActivatingPanel: NSPanel {
 public final class FloatingPanelController {
     private let store: any ReviewStore
     private let onReviewFinished: () -> Void
+    private let onVisibilityChanged: (Bool) -> Void
     private let viewModel = FlashcardPillViewModel()
     private var panel: NonActivatingPanel?
     private var autoDismissTimer: Timer?
     private var remainingSeconds: Double = 0
     private var totalSeconds: Double = 12
     private var isShowing = false
+    private var sessionRemaining: Int = 1
+    private var sessionTotal: Int = 1
+    private var advanceOnTimerEnd: Bool = false
 
-    public init(store: any ReviewStore, onReviewFinished: @escaping () -> Void) {
+    public init(
+        store: any ReviewStore,
+        onReviewFinished: @escaping () -> Void,
+        onVisibilityChanged: @escaping (Bool) -> Void = { _ in }
+    ) {
         self.store = store
         self.onReviewFinished = onReviewFinished
+        self.onVisibilityChanged = onVisibilityChanged
         wireCallbacks()
     }
 
     public var isVisible: Bool { isShowing }
 
     @discardableResult
-    public func showNextDueCard() -> Bool {
+    public func startSession(count: Int) -> Bool {
+        let clamped = max(1, min(10, count))
         let now = Int64(Date().timeIntervalSince1970)
         guard let card = try? store.nextDueCard(now: now) else {
             return false
         }
-        present(card: card)
+        sessionTotal = clamped
+        sessionRemaining = clamped
+        viewModel.sessionTotal = clamped
+        viewModel.sessionIndex = 1
+        present(card: card, animateFromCollapsed: !isShowing)
         return true
     }
 
-    public func present(card: Card) {
-        stopTimers()
-        ensurePanel()
-        positionPanelAtTopCenter()
+    public func handleRevealHotkey() {
+        viewModel.reveal()
+    }
 
-        isShowing = true
-        viewModel.dismissProgress = 1.0
-        viewModel.phase = .collapsed
-        panel?.orderFrontRegardless()
+    public func handleAgainHotkey() {
+        viewModel.rate(.again)
+    }
 
-        DispatchQueue.main.asyncAfter(deadline: .now() + 0.16) { [weak self] in
-            guard let self = self, self.isShowing else { return }
-            withAnimation(.spring(response: 0.36, dampingFraction: 0.80)) {
-                self.viewModel.phase = .front(card)
-            }
-            self.startAutoDismiss(duration: 12.0)
-        }
+    public func handleGoodHotkey() {
+        viewModel.rate(.good)
+    }
+
+    public func handleUndoHotkey() {
+        viewModel.triggerUndo()
     }
 
     public func hide() {
@@ -63,11 +74,46 @@ public final class FloatingPanelController {
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.24) { [weak self] in
             guard let self = self else { return }
             self.panel?.orderOut(nil)
-            self.isShowing = false
+            self.setShowing(false)
         }
     }
 
     // MARK: - Private
+
+    private func present(card: Card, animateFromCollapsed: Bool) {
+        stopTimers()
+        advanceOnTimerEnd = false
+        ensurePanel()
+        positionPanelAtTopCenter()
+
+        setShowing(true)
+        viewModel.dismissProgress = 1.0
+
+        if animateFromCollapsed {
+            viewModel.phase = .collapsed
+            panel?.orderFrontRegardless()
+
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.16) { [weak self] in
+                guard let self = self, self.isShowing else { return }
+                withAnimation(.spring(response: 0.36, dampingFraction: 0.80)) {
+                    self.viewModel.phase = .front(card)
+                }
+                self.startAutoDismiss(duration: 12.0, advanceWhenDone: false)
+            }
+        } else {
+            panel?.orderFrontRegardless()
+            withAnimation(.spring(response: 0.32, dampingFraction: 0.82)) {
+                viewModel.phase = .front(card)
+            }
+            startAutoDismiss(duration: 12.0, advanceWhenDone: false)
+        }
+    }
+
+    private func setShowing(_ showing: Bool) {
+        guard isShowing != showing else { return }
+        isShowing = showing
+        onVisibilityChanged(showing)
+    }
 
     private func wireCallbacks() {
         viewModel.onRate = { [weak self] card, rating in
@@ -89,6 +135,9 @@ public final class FloatingPanelController {
             return
         }
 
+        sessionRemaining = max(0, sessionRemaining - 1)
+        let hasMoreInSession = sessionRemaining > 0
+
         let intervalText = SRSEngine.formatInterval(outcome.updatedCard.intervalSeconds)
         let subtitle = rating == .good
             ? "Nice · next review in \(intervalText)"
@@ -103,26 +152,38 @@ public final class FloatingPanelController {
             )
         }
         onReviewFinished()
-        startAutoDismiss(duration: 3.2)
+        startAutoDismiss(duration: hasMoreInSession ? 2.0 : 3.0, advanceWhenDone: hasMoreInSession)
     }
 
     private func handleUndo(snapshot: ReviewSnapshot) {
         stopTimers()
+        advanceOnTimerEnd = false
         guard let restored = try? store.undoReview(snapshot: snapshot) else {
             hide()
             return
         }
+        sessionRemaining = min(sessionTotal, sessionRemaining + 1)
         withAnimation(.spring(response: 0.30, dampingFraction: 0.82)) {
             viewModel.phase = .revealed(restored)
         }
         onReviewFinished()
     }
 
+    private func advanceSessionOrHide() {
+        let now = Int64(Date().timeIntervalSince1970)
+        if sessionRemaining > 0, let nextCard = try? store.nextDueCard(now: now) {
+            viewModel.sessionIndex = min(sessionTotal, (sessionTotal - sessionRemaining) + 1)
+            present(card: nextCard, animateFromCollapsed: false)
+        } else {
+            hide()
+        }
+    }
+
     private func ensurePanel() {
         if panel != nil { return }
 
         let hosting = NSHostingView(rootView: FlashcardPillView(viewModel: viewModel))
-        hosting.frame = NSRect(x: 0, y: 0, width: 440, height: 152)
+        hosting.frame = NSRect(x: 0, y: 0, width: 440, height: 158)
 
         let p = NonActivatingPanel(
             contentRect: hosting.frame,
@@ -157,16 +218,16 @@ public final class FloatingPanelController {
         panel.setFrameOrigin(NSPoint(x: x, y: y))
     }
 
-    private func startAutoDismiss(duration: Double) {
+    private func startAutoDismiss(duration: Double, advanceWhenDone: Bool) {
         stopTimers()
         totalSeconds = duration
         remainingSeconds = duration
+        advanceOnTimerEnd = advanceWhenDone
         viewModel.dismissProgress = 1.0
 
         autoDismissTimer = Timer.scheduledTimer(withTimeInterval: 0.05, repeats: true) { [weak self] _ in
             Task { @MainActor [weak self] in
                 guard let self = self else { return }
-                // Pause countdown while the user hovers over the pill or is reading the revealed answer.
                 if self.viewModel.isHovered {
                     return
                 }
@@ -176,7 +237,11 @@ public final class FloatingPanelController {
                 self.remainingSeconds -= 0.05
                 self.viewModel.dismissProgress = max(0, self.remainingSeconds / self.totalSeconds)
                 if self.remainingSeconds <= 0 {
-                    self.hide()
+                    if self.advanceOnTimerEnd {
+                        self.advanceSessionOrHide()
+                    } else {
+                        self.hide()
+                    }
                 }
             }
         }

@@ -159,3 +159,67 @@ public struct CollectionStats: Codable, Sendable {
         self.decks = decks
     }
 }
+
+/// Bitmask flags for hotkey modifiers: 1 = Command, 2 = Shift, 4 = Option, 8 = Control.
+public struct HotkeyBinding: Codable, Equatable, Sendable {
+    public var keyCode: UInt32
+    public var modifiers: UInt32
+    public var display: String
+
+    public init(keyCode: UInt32, modifiers: UInt32, display: String) {
+        self.keyCode = keyCode
+        self.modifiers = modifiers
+        self.display = display
+    }
+}
+
+public struct AppSettings: Codable, Equatable, Sendable {
+    public var reminderIntervalMinutes: Int
+    public var cardsPerSession: Int
+    public var triggerHotkey: HotkeyBinding?
+    public var revealHotkey: HotkeyBinding?
+    public var againHotkey: HotkeyBinding?
+    public var goodHotkey: HotkeyBinding?
+    public var undoHotkey: HotkeyBinding?
+
+    public static let `default` = AppSettings(
+        reminderIntervalMinutes: 15,
+        cardsPerSession: 1,
+        triggerHotkey: HotkeyBinding(keyCode: 15, modifiers: 5, display: "⌥⌘R"),   // Option+Cmd+R
+        revealHotkey: HotkeyBinding(keyCode: 49, modifiers: 4, display: "⌥Space"), // Option+Space
+        againHotkey: HotkeyBinding(keyCode: 18, modifiers: 4, display: "⌥1"),      // Option+1
+        goodHotkey: HotkeyBinding(keyCode: 19, modifiers: 4, display: "⌥2"),       // Option+2
+        undoHotkey: HotkeyBinding(keyCode: 6, modifiers: 4, display: "⌥Z")         // Option+Z
+    )
+
+    public init(
+        reminderIntervalMinutes: Int,
+        cardsPerSession: Int,
+        triggerHotkey: HotkeyBinding?,
+        revealHotkey: HotkeyBinding?,
+        againHotkey: HotkeyBinding?,
+        goodHotkey: HotkeyBinding?,
+        undoHotkey: HotkeyBinding?
+    ) {
+        self.reminderIntervalMinutes = max(0, min(1440, reminderIntervalMinutes))
+        self.cardsPerSession = max(1, min(10, cardsPerSession))
+        self.triggerHotkey = triggerHotkey
+        self.revealHotkey = revealHotkey
+        self.againHotkey = againHotkey
+        self.goodHotkey = goodHotkey
+        self.undoHotkey = undoHotkey
+    }
+
+    public func normalized() -> AppSettings {
+        AppSettings(
+            reminderIntervalMinutes: max(0, min(1440, reminderIntervalMinutes)),
+            cardsPerSession: max(1, min(10, cardsPerSession)),
+            triggerHotkey: triggerHotkey,
+            revealHotkey: revealHotkey,
+            againHotkey: againHotkey,
+            goodHotkey: goodHotkey,
+            undoHotkey: undoHotkey
+        )
+    }
+}
+

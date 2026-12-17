@@ -361,14 +361,14 @@ function ankiNowApp() {
     },
 
     /**
-     * Requests the macOS app to pop up the next due flashcard immediately.
+     * Requests the macOS app to pop up a review session immediately.
      * @returns {Promise<void>}
      */
     async triggerPopup() {
       try {
         /** @type {{ shown: boolean }} */
         const res = await apiRequest('/api/trigger', { method: 'POST' });
-        this.showToast(res.shown ? 'Flashcard popped up' : 'No cards are due right now', !res.shown);
+        this.showToast(res.shown ? 'Flashcard session popped up' : 'No cards are due right now', !res.shown);
       } catch (err) {
         this.showToast(err.message, true);
       }

@@ -84,11 +84,11 @@
         <div class="form-row">
           <label>
             <span>Front *</span>
-            <input type="text" x-model="form.front" placeholder="e.g. 🇨🇳 马上" required />
+            <input type="text" x-model="form.front" placeholder="e.g. 🇩🇪 die Nachhaltigkeit" required />
           </label>
           <label>
             <span>Hint / Reading (shown on reveal)</span>
-            <input type="text" x-model="form.hint" placeholder="e.g. mǎshàng" />
+            <input type="text" x-model="form.hint" placeholder="e.g. f. · no pl." />
           </label>
           <label>
             <span>Deck</span>
@@ -103,7 +103,7 @@
         <div class="form-row">
           <label class="grow">
             <span>Back / Meaning *</span>
-            <input type="text" x-model="form.back" placeholder="e.g. at once; immediately; right away" required />
+            <input type="text" x-model="form.back" placeholder="e.g. sustainability" required />
           </label>
           <div class="form-buttons">
             <button type="submit" class="btn btn-primary" :disabled="saving" x-text="editingId ? 'Update Card' : 'Add Card'"></button>
@@ -186,7 +186,7 @@
         </label>
         <label class="modal-field">
           <span>Cards</span>
-          <textarea rows="8" x-model="importText" placeholder="🇨🇳 马上&#9;mǎshàng&#9;at once; immediately&#10;🇨🇳 谢谢&#9;xièxie&#9;thank you"></textarea>
+          <textarea rows="8" x-model="importText" placeholder="🇩🇪 die Nachhaltigkeit&#9;f. · no pl.&#9;sustainability"></textarea>
         </label>
         <div class="modal-footer">
           <span class="cell-muted" x-text="parsedImportPreview().length + ' card(s) ready'"></span>

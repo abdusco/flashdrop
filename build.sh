@@ -21,6 +21,8 @@ SWIFT_SOURCES=(
   Sources/Core/ReviewStore.swift
   Sources/Storage/SQLiteReviewStore.swift
   Sources/Server/LocalHTTPServer.swift
+  Sources/UI/HotkeyManager.swift
+  Sources/UI/SettingsWindowController.swift
   Sources/UI/FlashcardPillView.swift
   Sources/UI/FloatingPanelController.swift
   Sources/UI/AppController.swift
@@ -34,6 +36,7 @@ swiftc \
   -framework AppKit \
   -framework SwiftUI \
   -framework Network \
+  -framework Carbon \
   -lsqlite3 \
   "${SWIFT_SOURCES[@]}" \
   -o "${MACOS_DIR}/${APP_NAME}"

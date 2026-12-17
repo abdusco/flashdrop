@@ -6,6 +6,7 @@ public final class LocalHTTPServer: @unchecked Sendable {
     private let webRoot: URL
     private let requestedPort: UInt16
     private let onCollectionChanged: @Sendable () -> Void
+    private let onSettingsChanged: @Sendable (AppSettings) -> Void
     private let onTriggerPopup: @Sendable () -> Bool
 
     private let queue = DispatchQueue(label: "com.ankinow.http", qos: .userInitiated)
@@ -17,12 +18,14 @@ public final class LocalHTTPServer: @unchecked Sendable {
         webRoot: URL,
         port: UInt16 = 48321,
         onCollectionChanged: @escaping @Sendable () -> Void = {},
+        onSettingsChanged: @escaping @Sendable (AppSettings) -> Void = { _ in },
         onTriggerPopup: @escaping @Sendable () -> Bool = { false }
     ) {
         self.store = store
         self.webRoot = webRoot
         self.requestedPort = port
         self.onCollectionChanged = onCollectionChanged
+        self.onSettingsChanged = onSettingsChanged
         self.onTriggerPopup = onTriggerPopup
     }
 
@@ -193,6 +196,18 @@ public final class LocalHTTPServer: @unchecked Sendable {
                 let now = Int64(Date().timeIntervalSince1970)
                 let stats = try store.stats(now: now)
                 return .jsonEncodable(status: 200, value: stats)
+            }
+
+            if method == "GET" && path == "/api/settings" {
+                let settings = try store.loadSettings()
+                return .jsonEncodable(status: 200, value: settings)
+            }
+
+            if method == "PUT" && path == "/api/settings" {
+                let incoming = try JSONDecoder().decode(AppSettings.self, from: body)
+                let saved = try store.saveSettings(incoming)
+                onSettingsChanged(saved)
+                return .jsonEncodable(status: 200, value: saved)
             }
 
             if method == "GET" && path == "/api/decks" {

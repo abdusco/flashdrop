@@ -422,6 +422,47 @@ public final class SQLiteReviewStore: ReviewStore, @unchecked Sendable {
         }
     }
 
+    // MARK: - Settings
+
+    public func loadSettings() throws -> AppSettings {
+        try queue.sync {
+            let sql = "SELECT value FROM settings WHERE key = 'app_settings';"
+            var stmt: OpaquePointer?
+            try prepareLocked(sql, &stmt)
+            defer { sqlite3_finalize(stmt) }
+            if sqlite3_step(stmt) == SQLITE_ROW {
+                let raw = columnText(stmt, 0)
+                if let data = raw.data(using: .utf8),
+                   let decoded = try? JSONDecoder().decode(AppSettings.self, from: data) {
+                    return decoded.normalized()
+                }
+            }
+            return .default
+        }
+    }
+
+    public func saveSettings(_ settings: AppSettings) throws -> AppSettings {
+        let clean = settings.normalized()
+        let encoded = try JSONEncoder().encode(clean)
+        guard let jsonString = String(data: encoded, encoding: .utf8) else {
+            throw ReviewStoreError.invalidInput("Unable to encode settings")
+        }
+        try queue.sync {
+            let sql = """
+            INSERT INTO settings (key, value) VALUES ('app_settings', ?)
+            ON CONFLICT(key) DO UPDATE SET value = excluded.value;
+            """
+            var stmt: OpaquePointer?
+            try prepareLocked(sql, &stmt)
+            defer { sqlite3_finalize(stmt) }
+            bindText(stmt, 1, jsonString)
+            guard sqlite3_step(stmt) == SQLITE_DONE else {
+                throw lastErrorLocked()
+            }
+        }
+        return clean
+    }
+
     // MARK: - Migrations & Internals
 
     private func migrateLocked() throws {
@@ -472,6 +513,13 @@ public final class SQLiteReviewStore: ReviewStore, @unchecked Sendable {
         );
         """)
         try execLocked("CREATE INDEX IF NOT EXISTS idx_review_logs_reviewed_at ON review_logs(reviewed_at);")
+
+        try execLocked("""
+        CREATE TABLE IF NOT EXISTS settings (
+            key TEXT PRIMARY KEY,
+            value TEXT NOT NULL
+        );
+        """)
     }
 
     private func migrateLegacyDeckColumnLocked() throws {

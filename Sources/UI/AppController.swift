@@ -3,57 +3,93 @@ import Foundation
 
 @MainActor
 public final class AppController: NSObject, NSApplicationDelegate {
-    private let intervalDefaultsKey = "AnkiNow.reminderIntervalMinutes"
-    private let intervalOptions = [5, 15, 30, 60, 0] // 0 = paused
-
     private var store: (any ReviewStore)!
     private var panelController: FloatingPanelController!
+    private var settingsController: SettingsWindowController!
+    private var hotkeyManager: HotkeyManager!
     private var httpServer: LocalHTTPServer?
+    private var settings: AppSettings = .default
 
     private var statusItem: NSStatusItem!
     private var statsMenuItem: NSMenuItem!
-    private var intervalMenuItems: [Int: NSMenuItem] = [:]
     private var schedulerTimer: Timer?
-
-    private var reminderIntervalMinutes: Int {
-        get {
-            if UserDefaults.standard.object(forKey: intervalDefaultsKey) == nil {
-                return 15
-            }
-            return UserDefaults.standard.integer(forKey: intervalDefaultsKey)
-        }
-        set {
-            UserDefaults.standard.set(newValue, forKey: intervalDefaultsKey)
-        }
-    }
 
     public func applicationDidFinishLaunching(_ notification: Notification) {
         do {
             let dbURL = SQLiteReviewStore.defaultDatabaseURL()
-            store = try SQLiteReviewStore(databaseURL: dbURL, seedIfEmpty: true)
+            store = try SQLiteReviewStore(databaseURL: dbURL, seedIfEmpty: false)
+            settings = (try? store.loadSettings()) ?? .default
         } catch {
             fatalError("Failed to initialize SQLite store: \(error)")
         }
 
-        panelController = FloatingPanelController(store: store) { [weak self] in
-            self?.refreshMenuState()
+        hotkeyManager = HotkeyManager()
+        settingsController = SettingsWindowController(
+            initialSettings: settings,
+            onSave: { [weak self] updated in
+                guard let self = self else { return }
+                let saved = (try? self.store.saveSettings(updated)) ?? updated
+                self.applySettings(saved)
+            },
+            onRecordingChanged: { [weak self] recording in
+                self?.hotkeyManager.setSuspended(recording)
+            }
+        )
+        panelController = FloatingPanelController(
+            store: store,
+            onReviewFinished: { [weak self] in
+                self?.refreshMenuState()
+            },
+            onVisibilityChanged: { [weak self] visible in
+                self?.hotkeyManager.setPopupActive(visible)
+            }
+        )
+
+        hotkeyManager.onAction = { [weak self] action in
+            self?.handleHotkeyAction(action)
         }
+        hotkeyManager.apply(settings: settings)
 
         startLocalServer()
         setupStatusBar()
         refreshMenuState()
         rescheduleTimer()
 
-        // Pop up a card shortly after launch if anything is due, so the user sees it working right away.
         DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) { [weak self] in
             guard let self = self, !self.panelController.isVisible else { return }
-            _ = self.panelController.showNextDueCard()
+            _ = self.panelController.startSession(count: self.settings.cardsPerSession)
         }
     }
 
     public func applicationWillTerminate(_ notification: Notification) {
         schedulerTimer?.invalidate()
         httpServer?.stop()
+    }
+
+    // MARK: - Settings & Hotkeys
+
+    private func applySettings(_ updated: AppSettings) {
+        settings = updated.normalized()
+        settingsController.sync(settings: settings)
+        hotkeyManager.apply(settings: settings)
+        rescheduleTimer()
+    }
+
+    private func handleHotkeyAction(_ action: HotkeyAction) {
+        switch action {
+        case .trigger:
+            if !panelController.isVisible {
+                _ = panelController.startSession(count: settings.cardsPerSession)
+            }
+        case .reveal:
+            panelController.handleRevealHotkey()
+        case .again:
+            panelController.handleAgainHotkey()
+        case .good:
+            panelController.handleGoodHotkey()
+        case .undo:
+            panelController.handleUndoHotkey()
+        }
     }
 
     // MARK: - Local HTTP Server
@@ -69,17 +105,22 @@ public final class AppController: NSObject, NSApplicationDelegate {
                     self?.refreshMenuState()
                 }
             },
+            onSettingsChanged: { [weak self] updated in
+                Task { @MainActor [weak self] in
+                    self?.applySettings(updated)
+                }
+            },
             onTriggerPopup: { [weak self] in
                 guard let self = self else { return false }
                 var shown = false
                 if Thread.isMainThread {
                     shown = MainActor.assumeIsolated {
-                        self.panelController.showNextDueCard()
+                        self.panelController.startSession(count: self.settings.cardsPerSession)
                     }
                 } else {
                     DispatchQueue.main.sync {
                         shown = MainActor.assumeIsolated {
-                            self.panelController.showNextDueCard()
+                            self.panelController.startSession(count: self.settings.cardsPerSession)
                         }
                     }
                 }
@@ -129,20 +170,11 @@ public final class AppController: NSObject, NSApplicationDelegate {
         manageItem.target = self
         menu.addItem(manageItem)
 
-        menu.addItem(.separator())
+        let settingsItem = NSMenuItem(title: "Settings…", action: #selector(openSettingsClicked), keyEquivalent: ",")
+        settingsItem.target = self
+        menu.addItem(settingsItem)
 
-        let intervalSubmenu = NSMenu()
-        for minutes in intervalOptions {
-            let title = minutes == 0 ? "Paused" : "Every \(minutes) min"
-            let item = NSMenuItem(title: title, action: #selector(selectInterval(_:)), keyEquivalent: "")
-            item.target = self
-            item.tag = minutes
-            intervalSubmenu.addItem(item)
-            intervalMenuItems[minutes] = item
-        }
-        let intervalParent = NSMenuItem(title: "Reminder Interval", action: nil, keyEquivalent: "")
-        intervalParent.submenu = intervalSubmenu
-        menu.addItem(intervalParent)
+        menu.addItem(.separator())
 
         let dbFolderItem = NSMenuItem(title: "Show Database in Finder", action: #selector(openDatabaseFolderClicked), keyEquivalent: "")
         dbFolderItem.target = self
@@ -155,7 +187,6 @@ public final class AppController: NSObject, NSApplicationDelegate {
         menu.addItem(quitItem)
 
         statusItem.menu = menu
-        updateIntervalCheckmarks()
     }
 
     private func refreshMenuState() {
@@ -168,18 +199,11 @@ public final class AppController: NSObject, NSApplicationDelegate {
         }
     }
 
-    private func updateIntervalCheckmarks() {
-        let current = reminderIntervalMinutes
-        for (minutes, item) in intervalMenuItems {
-            item.state = (minutes == current) ? .on : .off
-        }
-    }
-
     private func rescheduleTimer() {
         schedulerTimer?.invalidate()
         schedulerTimer = nil
 
-        let minutes = reminderIntervalMinutes
+        let minutes = settings.reminderIntervalMinutes
         guard minutes > 0 else { return }
 
         let seconds = TimeInterval(minutes * 60)
@@ -188,7 +212,7 @@ public final class AppController: NSObject, NSApplicationDelegate {
                 guard let self = self else { return }
                 self.refreshMenuState()
                 if !self.panelController.isVisible {
-                    _ = self.panelController.showNextDueCard()
+                    _ = self.panelController.startSession(count: self.settings.cardsPerSession)
                 }
             }
         }
@@ -197,7 +221,7 @@ public final class AppController: NSObject, NSApplicationDelegate {
     // MARK: - Actions
 
     @objc private func reviewNowClicked() {
-        if !panelController.showNextDueCard() {
+        if !panelController.startSession(count: settings.cardsPerSession) {
             let alert = NSAlert()
             alert.messageText = "All Caught Up"
             alert.informativeText = "No flashcards are due right now. Open Manage Collection to add more cards or reset existing ones."
@@ -210,10 +234,8 @@ public final class AppController: NSObject, NSApplicationDelegate {
         NSWorkspace.shared.open(url)
     }
 
-    @objc private func selectInterval(_ sender: NSMenuItem) {
-        reminderIntervalMinutes = sender.tag
-        updateIntervalCheckmarks()
-        rescheduleTimer()
+    @objc private func openSettingsClicked() {
+        settingsController.show()
     }
 
     @objc private func openDatabaseFolderClicked() {
