@@ -31,6 +31,10 @@ body {
   padding: 24px 20px 64px;
 }
 
+.container.has-edit-dock {
+  padding-bottom: 220px;
+}
+
 .topbar {
   display: flex;
   align-items: center;
@@ -478,6 +482,40 @@ th {
 .file-dropzone input[type="file"] {
   display: none;
 }
+
+tr.row-editing {
+  background: rgba(79, 140, 255, 0.12);
+}
+
+.edit-dock {
+  position: fixed;
+  left: 50%;
+  bottom: 18px;
+  transform: translateX(-50%);
+  width: min(1040px, calc(100vw - 32px));
+  background: rgba(23, 26, 34, 0.96);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(79, 140, 255, 0.45);
+  border-radius: 16px;
+  padding: 14px 18px 16px;
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.55);
+  z-index: 40;
+}
+
+.edit-dock-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.edit-dock-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: #8ab4ff;
+}
+
 
 
 

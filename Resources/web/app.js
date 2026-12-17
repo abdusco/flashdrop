@@ -98,7 +98,7 @@ function flashDropApp() {
     /** @type {{ front: string, hint: string, back: string, deckId: string }} */
     form: { front: '', hint: '', back: '', deckId: '' },
     /** @type {boolean} */
-    editModalOpen: false,
+    editDockOpen: false,
     /** @type {{ id: number | null, front: string, hint: string, back: string, deckId: string }} */
     editForm: { id: null, front: '', hint: '', back: '', deckId: '' },
     /** @type {boolean} */
@@ -204,10 +204,10 @@ function flashDropApp() {
     },
 
     /**
-     * Closes any open modal dialog (Edit Card or Bulk Import).
+     * Closes any open overlay (floating Edit Dock or Bulk Import modal).
      */
     closeModals() {
-      this.editModalOpen = false;
+      this.editDockOpen = false;
       this.importModalOpen = false;
       this.importDragging = false;
     },
@@ -312,7 +312,7 @@ function flashDropApp() {
     },
 
     /**
-     * Opens the Edit Card modal in place without altering the page scroll position.
+     * Opens the floating bottom edit dock for a card without altering scroll position.
      * @param {Card} card - Card to edit.
      */
     startEdit(card) {
@@ -323,14 +323,14 @@ function flashDropApp() {
         back: card.back,
         deckId: String(card.deckId),
       };
-      this.editModalOpen = true;
+      this.editDockOpen = true;
       this.$nextTick(() => {
         this.$refs.editFrontInput?.focus();
       });
     },
 
     /**
-     * Saves edits from the Edit Card modal via `PUT /api/cards/:id` while preserving scroll position.
+     * Saves edits from the floating edit dock via `PUT /api/cards/:id` while preserving scroll position.
      * @returns {Promise<void>}
      */
     async updateCard() {
@@ -360,7 +360,7 @@ function flashDropApp() {
             this.cards.splice(idx, 1, updated);
           }
         }
-        this.editModalOpen = false;
+        this.editDockOpen = false;
         this.showToast('Card updated');
         await this.loadStats();
       } catch (err) {
@@ -371,10 +371,10 @@ function flashDropApp() {
     },
 
     /**
-     * Closes the Edit Card modal without saving changes.
+     * Closes the floating edit dock without saving changes.
      */
     cancelEdit() {
-      this.editModalOpen = false;
+      this.editDockOpen = false;
       this.editForm = { id: null, front: '', hint: '', back: '', deckId: '' };
     },
 
