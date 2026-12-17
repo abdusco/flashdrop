@@ -3,13 +3,13 @@ import SwiftUI
 @MainActor
 public final class FlashcardPillViewModel: ObservableObject {
     public enum Phase {
-        case collapsed
+        case hidden
         case front(Card)
         case revealed(Card)
         case feedback(card: Card, rating: Rating, subtitle: String, snapshot: ReviewSnapshot)
     }
 
-    @Published public var phase: Phase = .collapsed
+    @Published public var phase: Phase = .hidden
     @Published public var isHovered: Bool = false
     @Published public var dismissProgress: Double = 1.0
     @Published public var sessionIndex: Int = 1
@@ -64,19 +64,8 @@ public struct FlashcardPillView: View {
     @ViewBuilder
     private var content: some View {
         switch viewModel.phase {
-        case .collapsed:
-            Capsule()
-                .fill(
-                    LinearGradient(
-                        colors: [Color(red: 0.25, green: 0.72, blue: 0.98), Color(red: 0.43, green: 0.36, blue: 0.96)],
-                        startPoint: .leading,
-                        endPoint: .trailing
-                    )
-                )
-                .frame(width: 96, height: 18)
-                .shadow(color: Color(red: 0.32, green: 0.54, blue: 1.0).opacity(0.55), radius: 10, y: 3)
-                .padding(.top, 8)
-                .transition(.scale(scale: 0.5).combined(with: .opacity))
+        case .hidden:
+            EmptyView()
 
         case .front(let card):
             pillContainer {
@@ -238,7 +227,12 @@ public struct FlashcardPillView: View {
             .onHover { hovering in
                 viewModel.isHovered = hovering
             }
-            .transition(.scale(scale: 0.92, anchor: .top).combined(with: .opacity))
+            .transition(
+                .asymmetric(
+                    insertion: .move(edge: .top).combined(with: .scale(scale: 0.96, anchor: .top)).combined(with: .opacity),
+                    removal: .move(edge: .top).combined(with: .opacity)
+                )
+            )
     }
 
     private func actionCircleButton(

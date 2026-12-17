@@ -68,10 +68,10 @@ public final class FloatingPanelController {
     public func hide() {
         stopTimers()
         guard isShowing else { return }
-        withAnimation(.spring(response: 0.28, dampingFraction: 0.85)) {
-            viewModel.phase = .collapsed
+        withAnimation(.easeIn(duration: 0.20)) {
+            viewModel.phase = .hidden
         }
-        DispatchQueue.main.asyncAfter(deadline: .now() + 0.24) { [weak self] in
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.22) { [weak self] in
             guard let self = self else { return }
             self.panel?.orderOut(nil)
             self.setShowing(false)
@@ -90,12 +90,12 @@ public final class FloatingPanelController {
         viewModel.dismissProgress = 1.0
 
         if animateFromCollapsed {
-            viewModel.phase = .collapsed
+            viewModel.phase = .hidden
             panel?.orderFrontRegardless()
 
-            DispatchQueue.main.asyncAfter(deadline: .now() + 0.16) { [weak self] in
+            DispatchQueue.main.async { [weak self] in
                 guard let self = self, self.isShowing else { return }
-                withAnimation(.spring(response: 0.36, dampingFraction: 0.80)) {
+                withAnimation(.spring(response: 0.34, dampingFraction: 0.84)) {
                     self.viewModel.phase = .front(card)
                 }
                 self.startAutoDismiss(duration: 12.0, advanceWhenDone: false)
