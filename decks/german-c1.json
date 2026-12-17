@@ -1,0 +1,1802 @@
+[
+  {
+    "front": "🇩🇪 die Erkenntnis",
+    "hint": "f. · -se",
+    "back": "insight; finding; realization",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 die Hypothese",
+    "hint": "f. · -n",
+    "back": "hypothesis; working assumption",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 die Schlussfolgerung",
+    "hint": "f. · -en",
+    "back": "conclusion; inference",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 die Voraussetzung",
+    "hint": "f. · -en",
+    "back": "prerequisite; precondition; assumption",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 die Kernaussage",
+    "hint": "f. · -n",
+    "back": "core statement; main thesis",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 die Stichprobe",
+    "hint": "f. · -n",
+    "back": "random sample (statistics/research)",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 die Aussagekraft",
+    "hint": "f. · no pl.",
+    "back": "validity; explanatory power; significance",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 die Tragweite",
+    "hint": "f. · no pl.",
+    "back": "scope; far-reaching implications",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 die Wechselwirkung",
+    "hint": "f. · -en",
+    "back": "interaction; reciprocal effect",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 die Gesetzmäßigkeit",
+    "hint": "f. · -en",
+    "back": "regularity; underlying law/pattern",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 der Gesichtspunkt",
+    "hint": "m. · -e",
+    "back": "aspect; point of view; criterion",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 der Sachverhalt",
+    "hint": "m. · -e",
+    "back": "facts of the matter; state of affairs",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 der Einwand",
+    "hint": "m. · -¨e",
+    "back": "objection; counterargument",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 der Beleg",
+    "hint": "m. · -e",
+    "back": "evidence; citation; supporting proof",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 der Ansatz",
+    "hint": "m. · -¨e",
+    "back": "approach; starting point; theoretical framework",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 der Befund",
+    "hint": "m. · -e",
+    "back": "finding; result (medical/scientific)",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 der Stellenwert",
+    "hint": "m. · -e",
+    "back": "importance; status; priority",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 das Gefüge",
+    "hint": "n. · -",
+    "back": "structure; fabric; interconnected system",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 das Kriterium",
+    "hint": "n. · Kriterien",
+    "back": "criterion; standard of judgment",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 das Gutachten",
+    "hint": "n. · -",
+    "back": "expert report; formal assessment",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 das Ausmaß",
+    "hint": "n. · -e",
+    "back": "extent; scale; magnitude",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 das Bestreben",
+    "hint": "n. · -",
+    "back": "endeavor; effort; aspiration",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 erörtern",
+    "hint": "v. · + Akk",
+    "back": "to discuss in depth; to examine thoroughly",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 widerlegen",
+    "hint": "v. · + Akk",
+    "back": "to refute; to disprove",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 untermauern",
+    "hint": "v. · + Akk",
+    "back": "to substantiate; to back up with evidence",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 darlegen",
+    "hint": "v. · + Akk",
+    "back": "to set out; to explain clearly",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 herleiten",
+    "hint": "v. · aus + Dat",
+    "back": "to derive; to deduce from",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 abwägen",
+    "hint": "v. · + Akk",
+    "back": "to weigh up; to balance pros and cons",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 einräumen",
+    "hint": "v. · + Akk",
+    "back": "to concede; to admit (a point)",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 veranschaulichen",
+    "hint": "v. · + Akk",
+    "back": "to illustrate; to make clear",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 hinterfragen",
+    "hint": "v. · + Akk",
+    "back": "to question critically; to scrutinize",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 konkretisieren",
+    "hint": "v. · + Akk",
+    "back": "to make more specific; to flesh out",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 relativieren",
+    "hint": "v. · + Akk",
+    "back": "to put into perspective; to qualify",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 abgrenzen",
+    "hint": "v. · von + Dat",
+    "back": "to distinguish; to demarcate from",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 anknüpfen",
+    "hint": "v. · an + Akk",
+    "back": "to build on; to tie in with",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 zugrunde liegen",
+    "hint": "v. · + Dat",
+    "back": "to underlie; to form the basis of",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 hervorgehen",
+    "hint": "v. · aus + Dat",
+    "back": "to emerge from; to follow from",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 schlüssig",
+    "hint": "adj.",
+    "back": "coherent; logical; conclusive",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 stichhaltig",
+    "hint": "adj.",
+    "back": "valid; sound; well-founded (argument)",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 fundiert",
+    "hint": "adj.",
+    "back": "well-founded; grounded in solid knowledge",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 differenziert",
+    "hint": "adj.",
+    "back": "nuanced; differentiated",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 maßgeblich",
+    "hint": "adj.",
+    "back": "decisive; authoritative; instrumental",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 ausschlaggebend",
+    "hint": "adj. · für + Akk",
+    "back": "decisive; crucial; tipping-point",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 naheliegend",
+    "hint": "adj.",
+    "back": "obvious; plausible; natural to assume",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 fragwürdig",
+    "hint": "adj.",
+    "back": "questionable; dubious",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 abwegig",
+    "hint": "adj.",
+    "back": "far-fetched; absurd; off the mark",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 pauschal",
+    "hint": "adj.",
+    "back": "sweeping; blanket; oversimplified",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 eindeutig",
+    "hint": "adj.",
+    "back": "unambiguous; clear-cut",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 mehrdeutig",
+    "hint": "adj.",
+    "back": "ambiguous; open to multiple interpretations",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 tiefgreifend",
+    "hint": "adj.",
+    "back": "profound; far-reaching; fundamental",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 die Rechtsstaatlichkeit",
+    "hint": "f. · no pl.",
+    "back": "rule of law",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 die Gewaltenteilung",
+    "hint": "f. · no pl.",
+    "back": "separation of powers",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 die Chancengleichheit",
+    "hint": "f. · no pl.",
+    "back": "equality of opportunity",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 die Meinungsfreiheit",
+    "hint": "f. · no pl.",
+    "back": "freedom of expression",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 die Zivilgesellschaft",
+    "hint": "f. · -en",
+    "back": "civil society",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 die Gesetzgebung",
+    "hint": "f. · -en",
+    "back": "legislation; lawmaking",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 die Verordnung",
+    "hint": "f. · -en",
+    "back": "regulation; decree; ordinance",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 die Maßnahme",
+    "hint": "f. · -n",
+    "back": "measure; policy action",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 die Zuständigkeit",
+    "hint": "f. · -en",
+    "back": "jurisdiction; area of responsibility",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 die Befugnis",
+    "hint": "f. · -se",
+    "back": "authority; official power; mandate",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 die Willkür",
+    "hint": "f. · no pl.",
+    "back": "arbitrariness; abuse of power",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 die Ausgrenzung",
+    "hint": "f. · -en",
+    "back": "social exclusion; marginalization",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 die Spaltung",
+    "hint": "f. · -en",
+    "back": "division; polarization (of society)",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 die Teilhabe",
+    "hint": "f. · an + Dat",
+    "back": "participation; inclusion (social/political)",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 die Entfremdung",
+    "hint": "f. · -en",
+    "back": "alienation; estrangement",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 die Bevormundung",
+    "hint": "f. · -en",
+    "back": "paternalism; patronizing control",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 die Pflichtverletzung",
+    "hint": "f. · -en",
+    "back": "breach of duty",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 die Haftung",
+    "hint": "f. · no pl.",
+    "back": "legal liability",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 die Berufung",
+    "hint": "f. · -en",
+    "back": "appeal (in court); calling/vocation",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 die Verjährung",
+    "hint": "f. · -en",
+    "back": "statute of limitations; expiration of legal claim",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 der Rechtsanspruch",
+    "hint": "m. · -¨e",
+    "back": "legal entitlement; enforceable right",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 der Missstand",
+    "hint": "m. · -¨e",
+    "back": "grievance; systemic abuse; deplorable state",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 der Zusammenhalt",
+    "hint": "m. · no pl.",
+    "back": "cohesion; solidarity",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 der Wertewandel",
+    "hint": "m. · no pl.",
+    "back": "shift in social values",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 der Spielraum",
+    "hint": "m. · -¨e",
+    "back": "leeway; room for maneuver",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 der Ermessensspielraum",
+    "hint": "m. · -¨e",
+    "back": "discretionary scope; margin of discretion",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 der Verstoß",
+    "hint": "m. · -¨e · gegen + Akk",
+    "back": "violation; infringement",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 der Vorbehalt",
+    "hint": "m. · -e",
+    "back": "reservation; proviso; caveat",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 der Konsens",
+    "hint": "m. · -e",
+    "back": "consensus; general agreement",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 der Machtmissbrauch",
+    "hint": "m. · no pl.",
+    "back": "abuse of power",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 das Gemeinwohl",
+    "hint": "n. · no pl.",
+    "back": "the common good; public welfare",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 das Mitspracherecht",
+    "hint": "n. · -e",
+    "back": "right to have a say; co-determination",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 das Bündnis",
+    "hint": "n. · -se",
+    "back": "alliance; coalition; pact",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 das Abkommen",
+    "hint": "n. · -",
+    "back": "treaty; formal agreement; accord",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 das Urteil",
+    "hint": "n. · -e",
+    "back": "verdict; judgment; ruling",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 verabschieden",
+    "hint": "v. · + Akk (Gesetz)",
+    "back": "to pass / enact (a law)",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 durchsetzen",
+    "hint": "v. · + Akk",
+    "back": "to enforce; to push through",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 ahnden",
+    "hint": "v. · + Akk",
+    "back": "to penalize; to prosecute an offense",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 einschränken",
+    "hint": "v. · + Akk",
+    "back": "to restrict; to curtail",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 gewährleisten",
+    "hint": "v. · + Akk",
+    "back": "to guarantee; to ensure",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 verstoßen",
+    "hint": "v. · gegen + Akk",
+    "back": "to violate; to contravene",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 beanspruchen",
+    "hint": "v. · + Akk",
+    "back": "to claim; to demand; to take up (time/resources)",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 befürworten",
+    "hint": "v. · + Akk",
+    "back": "to advocate; to support; to endorse",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 ablehnen",
+    "hint": "v. · + Akk",
+    "back": "to reject; to decline; to oppose",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 verfassungswidrig",
+    "hint": "adj.",
+    "back": "unconstitutional",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 verbindlich",
+    "hint": "adj.",
+    "back": "binding; mandatory; obliging",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 umstritten",
+    "hint": "adj.",
+    "back": "controversial; disputed",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 gemeinnützig",
+    "hint": "adj.",
+    "back": "non-profit; charitable; for public benefit",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 ehrenamtlich",
+    "hint": "adj.",
+    "back": "voluntary; unpaid (civic work)",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 richtungsweisend",
+    "hint": "adj.",
+    "back": "groundbreaking; trendsetting; landmark",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 die Wettbewerbsfähigkeit",
+    "hint": "f. · no pl.",
+    "back": "competitiveness",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 die Wertschöpfung",
+    "hint": "f. · -en",
+    "back": "value creation; added value",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 die Kaufkraft",
+    "hint": "f. · no pl.",
+    "back": "purchasing power",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 die Konjunktur",
+    "hint": "f. · -en",
+    "back": "economic cycle; business climate",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 die Subvention",
+    "hint": "f. · -en",
+    "back": "subsidy; state grant",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 die Insolvenz",
+    "hint": "f. · -en",
+    "back": "insolvency; bankruptcy",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 die Rendite",
+    "hint": "f. · -n",
+    "back": "return on investment; yield",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 die Rücklage",
+    "hint": "f. · -n",
+    "back": "financial reserve; contingency fund",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 die Auslastung",
+    "hint": "f. · -en",
+    "back": "capacity utilization; workload",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 die Lieferkette",
+    "hint": "f. · -n",
+    "back": "supply chain",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 die Standortverlagerung",
+    "hint": "f. · -en",
+    "back": "relocation of business operations",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 die Fachkräftelücke",
+    "hint": "f. · -n",
+    "back": "skilled labor shortage",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 die Tarifverhandlung",
+    "hint": "f. · -en",
+    "back": "collective wage bargaining",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 die Vergütung",
+    "hint": "f. · -en",
+    "back": "remuneration; compensation",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 die Beförderung",
+    "hint": "f. · -en",
+    "back": "promotion (at work); transport",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 die Überlastung",
+    "hint": "f. · -en",
+    "back": "overload; excessive strain",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 die Zielvorgabe",
+    "hint": "f. · -n",
+    "back": "target; performance benchmark",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 die Umsetzung",
+    "hint": "f. · -en",
+    "back": "implementation; execution",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 die Machbarkeit",
+    "hint": "f. · no pl.",
+    "back": "feasibility",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 der Aufschwung",
+    "hint": "m. · -¨e",
+    "back": "economic upswing; boom",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 der Abschwung",
+    "hint": "m. · -¨e",
+    "back": "economic downturn; slowdown",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 der Engpass",
+    "hint": "m. · -¨e",
+    "back": "bottleneck; shortage",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 der Umsatz",
+    "hint": "m. · -¨e",
+    "back": "revenue; turnover",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 der Ertrag",
+    "hint": "m. · -¨e",
+    "back": "yield; return; earnings",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 der Aufwand",
+    "hint": "m. · no pl.",
+    "back": "effort; expenditure; outlay",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 der Nutzen",
+    "hint": "m. · no pl.",
+    "back": "benefit; utility; value",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 der Anreiz",
+    "hint": "m. · -e",
+    "back": "incentive; stimulus",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 der Zuschuss",
+    "hint": "m. · -¨e",
+    "back": "grant; allowance; financial contribution",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 der Strukturwandel",
+    "hint": "m. · no pl.",
+    "back": "structural economic change",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 das Defizit",
+    "hint": "n. · -e",
+    "back": "deficit; shortfall",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 das Monopol",
+    "hint": "n. · -e",
+    "back": "monopoly",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 das Potenzial",
+    "hint": "n. · -e",
+    "back": "potential; untapped capability",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 das Geschäftsmodell",
+    "hint": "n. · -e",
+    "back": "business model",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 ankurbeln",
+    "hint": "v. · + Akk",
+    "back": "to boost; to stimulate (the economy)",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 drosseln",
+    "hint": "v. · + Akk",
+    "back": "to throttle; to curb; to slow down",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 auslagern",
+    "hint": "v. · + Akk",
+    "back": "to outsource",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 einsparen",
+    "hint": "v. · + Akk",
+    "back": "to save; to cut (costs/resources)",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 erwirtschaften",
+    "hint": "v. · + Akk",
+    "back": "to generate (profit/revenue)",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 sich rentieren",
+    "hint": "v. · refl.",
+    "back": "to pay off; to be profitable",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 stagnieren",
+    "hint": "v. · intr.",
+    "back": "to stagnate",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 lukrativ",
+    "hint": "adj.",
+    "back": "lucrative; profitable",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 rentabel",
+    "hint": "adj.",
+    "back": "profitable; cost-effective",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 tragfähig",
+    "hint": "adj.",
+    "back": "viable; sustainable (concept/plan)",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 zukunftsfähig",
+    "hint": "adj.",
+    "back": "future-proof; sustainable long-term",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 kostspielig",
+    "hint": "adj.",
+    "back": "costly; expensive",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 die Nachhaltigkeit",
+    "hint": "f. · no pl.",
+    "back": "sustainability",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 die Artenvielfalt",
+    "hint": "f. · no pl.",
+    "back": "biodiversity",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 die Erderwärmung",
+    "hint": "f. · no pl.",
+    "back": "global warming",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 die Energiewende",
+    "hint": "f. · no pl.",
+    "back": "energy transition (to renewables)",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 die Ressourcenknappheit",
+    "hint": "f. · no pl.",
+    "back": "scarcity of resources",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 die Kreislaufwirtschaft",
+    "hint": "f. · no pl.",
+    "back": "circular economy",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 die Schadstoffbelastung",
+    "hint": "f. · -en",
+    "back": "pollution load; level of pollutants",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 die Versauerung",
+    "hint": "f. · no pl.",
+    "back": "acidification (oceans/soil)",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 die Dürre",
+    "hint": "f. · -n",
+    "back": "drought",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 die Überschwemmung",
+    "hint": "f. · -en",
+    "back": "flood; inundation",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 die Vernetzung",
+    "hint": "f. · -en",
+    "back": "networking; interconnectedness",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 die Schnittstelle",
+    "hint": "f. · -n",
+    "back": "interface; point of intersection",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 die Verschlüsselung",
+    "hint": "f. · -en",
+    "back": "encryption",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 die Datensicherheit",
+    "hint": "f. · no pl.",
+    "back": "data security",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 die Automatisierung",
+    "hint": "f. · -en",
+    "back": "automation",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 die Rechenleistung",
+    "hint": "f. · -en",
+    "back": "computing power",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 die Fehleranfälligkeit",
+    "hint": "f. · no pl.",
+    "back": "susceptibility to errors",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 die Zuverlässigkeit",
+    "hint": "f. · no pl.",
+    "back": "reliability",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 der Treibhauseffekt",
+    "hint": "m. · no pl.",
+    "back": "greenhouse effect",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 der Ausstoß",
+    "hint": "m. · no pl.",
+    "back": "emission; output (of CO2/gases)",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 der Raubbau",
+    "hint": "m. · an + Dat",
+    "back": "overexploitation; ruthless depletion",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 der Lebensraum",
+    "hint": "m. · -¨e",
+    "back": "habitat; living space",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 der Durchbruch",
+    "hint": "m. · -¨e",
+    "back": "breakthrough",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 der Fortschritt",
+    "hint": "m. · -e",
+    "back": "progress; advancement",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 der Rückschritt",
+    "hint": "m. · -e",
+    "back": "setback; step backward",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 das Ökosystem",
+    "hint": "n. · -e",
+    "back": "ecosystem",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 das Gleichgewicht",
+    "hint": "n. · -e",
+    "back": "balance; equilibrium",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 das Verfahren",
+    "hint": "n. · -",
+    "back": "process; technical procedure; method",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 eindämmen",
+    "hint": "v. · + Akk",
+    "back": "to contain; to stem; to curb",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 abbauen",
+    "hint": "v. · + Akk",
+    "back": "to break down; to mine; to reduce",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 freisetzen",
+    "hint": "v. · + Akk",
+    "back": "to release; to emit (energy/substances)",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 umstellen",
+    "hint": "v. · auf + Akk",
+    "back": "to switch over; to convert to",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 schonen",
+    "hint": "v. · + Akk",
+    "back": "to conserve; to spare; to protect",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 gefährden",
+    "hint": "v. · + Akk",
+    "back": "to endanger; to jeopardize",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 erschließen",
+    "hint": "v. · + Akk",
+    "back": "to tap into; to develop (resources/markets)",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 erneuerbar",
+    "hint": "adj.",
+    "back": "renewable",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 abbaubar",
+    "hint": "adj.",
+    "back": "degradable; biodegradable",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 umweltverträglich",
+    "hint": "adj.",
+    "back": "environmentally compatible / eco-friendly",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 unausweichlich",
+    "hint": "adj.",
+    "back": "inevitable; inescapable",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 unumkehrbar",
+    "hint": "adj.",
+    "back": "irreversible",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 die Wahrnehmung",
+    "hint": "f. · -en",
+    "back": "perception; awareness",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 die Voreingenommenheit",
+    "hint": "f. · -en",
+    "back": "bias; prejudice; partiality",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 die Selbstüberschätzung",
+    "hint": "f. · no pl.",
+    "back": "overestimation of oneself; hubris",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 die Belastbarkeit",
+    "hint": "f. · no pl.",
+    "back": "resilience; ability to handle stress",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 die Anpassungsfähigkeit",
+    "hint": "f. · no pl.",
+    "back": "adaptability",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 die Entscheidungsfreude",
+    "hint": "f. · no pl.",
+    "back": "decisiveness; willingness to make decisions",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 die Überforderung",
+    "hint": "f. · -en",
+    "back": "feeling overwhelmed; excessive demand",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 die Gelassenheit",
+    "hint": "f. · no pl.",
+    "back": "composure; serenity; equanimity",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 die Beharrlichkeit",
+    "hint": "f. · no pl.",
+    "back": "persistence; perseverance",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 die Neigung",
+    "hint": "f. · -en · zu + Dat",
+    "back": "tendency; inclination; propensity",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 die Hemmschwelle",
+    "hint": "f. · -n",
+    "back": "inhibition threshold",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 die Prägung",
+    "hint": "f. · -en",
+    "back": "formative influence; imprinting",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 die Verdrängung",
+    "hint": "f. · -en",
+    "back": "repression; displacement",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 die Rücksichtnahme",
+    "hint": "f. · auf + Akk",
+    "back": "consideration; regard for others",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 die Wertschätzung",
+    "hint": "f. · no pl.",
+    "back": "appreciation; esteem",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 die Entschlossenheit",
+    "hint": "f. · no pl.",
+    "back": "determination; resolve",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 die Achtsamkeit",
+    "hint": "f. · no pl.",
+    "back": "mindfulness; attentiveness",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 die Zuversicht",
+    "hint": "f. · no pl.",
+    "back": "confidence; optimism",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 der Antrieb",
+    "hint": "m. · -e",
+    "back": "drive; motivation; impulse",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 der Zwiespalt",
+    "hint": "m. · -e",
+    "back": "inner conflict; dilemma",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 der Trugschluss",
+    "hint": "m. · -¨e",
+    "back": "fallacy; misconception; false conclusion",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 der Vorwand",
+    "hint": "m. · -¨e",
+    "back": "pretext; excuse",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 der Ehrgeiz",
+    "hint": "m. · no pl.",
+    "back": "ambition; drive",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 das Bewusstsein",
+    "hint": "n. · no pl.",
+    "back": "consciousness; awareness",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 das Empfinden",
+    "hint": "n. · no pl.",
+    "back": "sensation; feeling; personal perception",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 das Urteilsvermögen",
+    "hint": "n. · no pl.",
+    "back": "power of judgment; discernment",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 das Durchhaltevermögen",
+    "hint": "n. · no pl.",
+    "back": "stamina; staying power",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 verarbeiten",
+    "hint": "v. · + Akk",
+    "back": "to process (emotionally/mentally)",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 verdrängen",
+    "hint": "v. · + Akk",
+    "back": "to suppress; to push out of mind",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 nachvollziehen",
+    "hint": "v. · + Akk",
+    "back": "to comprehend; to relate to; to follow",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 einschätzen",
+    "hint": "v. · + Akk",
+    "back": "to assess; to gauge; to size up",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 überwinden",
+    "hint": "v. · + Akk",
+    "back": "to overcome; to surmount",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 sich besinnen",
+    "hint": "v. · auf + Akk",
+    "back": "to reflect on; to come back to one's senses",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 aufgeschlossen",
+    "hint": "adj. · gegenüber + Dat",
+    "back": "open-minded; receptive",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 befangen",
+    "hint": "adj.",
+    "back": "biased; self-conscious; conflicted",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 besonnen",
+    "hint": "adj.",
+    "back": "level-headed; prudent; thoughtful",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 empfindsam",
+    "hint": "adj.",
+    "back": "sensitive; perceptive",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 hartnäckig",
+    "hint": "adj.",
+    "back": "stubborn; persistent; tenacious",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 leichtsinnig",
+    "hint": "adj.",
+    "back": "reckless; careless",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 gewissenhaft",
+    "hint": "adj.",
+    "back": "conscientious; thorough",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 beeinträchtigen",
+    "hint": "v. · + Akk",
+    "back": "to impair; to adversely affect",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 begünstigen",
+    "hint": "v. · + Akk",
+    "back": "to favor; to promote; to facilitate",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 bewältigen",
+    "hint": "v. · + Akk",
+    "back": "to cope with; to master; to overcome",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 hervorrufen",
+    "hint": "v. · + Akk",
+    "back": "to provoke; to evoke; to trigger",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 herbeiführen",
+    "hint": "v. · + Akk",
+    "back": "to bring about; to cause",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 nach sich ziehen",
+    "hint": "v. · + Akk",
+    "back": "to entail; to result in",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 in Kauf nehmen",
+    "hint": "v. · + Akk",
+    "back": "to accept as a trade-off; to put up with",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 zur Geltung kommen",
+    "hint": "v. · intr.",
+    "back": "to come into its own; to take full effect",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 in Betracht ziehen",
+    "hint": "v. · + Akk",
+    "back": "to take into consideration",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 außer Acht lassen",
+    "hint": "v. · + Akk",
+    "back": "to disregard; to leave out of account",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 zur Verfügung stellen",
+    "hint": "v. · + Dat + Akk",
+    "back": "to make available; to provide",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 Rechnung tragen",
+    "hint": "v. · + Dat",
+    "back": "to take into account; to accommodate",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 Stellung nehmen",
+    "hint": "v. · zu + Dat",
+    "back": "to take a stance on; to comment on",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 aufrechterhalten",
+    "hint": "v. · + Akk",
+    "back": "to maintain; to uphold",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 auslösen",
+    "hint": "v. · + Akk",
+    "back": "to trigger; to set off",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 vorbeugen",
+    "hint": "v. · + Dat",
+    "back": "to prevent; to guard against",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 entgegenwirken",
+    "hint": "v. · + Dat",
+    "back": "to counteract; to work against",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 übereinstimmen",
+    "hint": "v. · mit + Dat",
+    "back": "to agree with; to correspond to",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 abweichen",
+    "hint": "v. · von + Dat",
+    "back": "to deviate from; to differ from",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 beruhen",
+    "hint": "v. · auf + Dat",
+    "back": "to be based on; to rest upon",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 hindeuten",
+    "hint": "v. · auf + Akk",
+    "back": "to point to; to indicate",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 verweisen",
+    "hint": "v. · auf + Akk",
+    "back": "to refer to; to point out",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 beitragen",
+    "hint": "v. · zu + Dat",
+    "back": "to contribute to",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 sich auswirken",
+    "hint": "v. · auf + Akk",
+    "back": "to have an effect/impact on",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 sich belaufen",
+    "hint": "v. · auf + Akk",
+    "back": "to amount to (a sum/figure)",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 sich ergeben",
+    "hint": "v. · aus + Dat",
+    "back": "to result from; to arise from",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 sich durchsetzen",
+    "hint": "v. · gegen + Akk",
+    "back": "to prevail; to assert oneself",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 sich auseinandersetzen",
+    "hint": "v. · mit + Dat",
+    "back": "to engage critically with; to confront",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 überwiegen",
+    "hint": "v. · intr./+ Akk",
+    "back": "to outweigh; to predominate",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 übertreffen",
+    "hint": "v. · + Akk",
+    "back": "to surpass; to exceed",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 unterschätzen",
+    "hint": "v. · + Akk",
+    "back": "to underestimate",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 vernachlässigen",
+    "hint": "v. · + Akk",
+    "back": "to neglect; to disregard",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 verschärfen",
+    "hint": "v. · + Akk",
+    "back": "to tighten; to intensify; to exacerbate",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 entschärfen",
+    "hint": "v. · + Akk",
+    "back": "to defuse; to ease (a crisis/conflict)",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 verknüpfen",
+    "hint": "v. · mit + Dat",
+    "back": "to link; to connect; to associate with",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 einbeziehen",
+    "hint": "v. · in + Akk",
+    "back": "to include; to incorporate into",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 ausschließen",
+    "hint": "v. · + Akk",
+    "back": "to rule out; to exclude",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 festlegen",
+    "hint": "v. · + Akk",
+    "back": "to determine; to stipulate; to define",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 vornehmen",
+    "hint": "v. · + Akk",
+    "back": "to carry out (a change/measure); to intend",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 nachholen",
+    "hint": "v. · + Akk",
+    "back": "to catch up on; to make up for",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 nachgeben",
+    "hint": "v. · + Dat",
+    "back": "to give in; to yield",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 widerstehen",
+    "hint": "v. · + Dat",
+    "back": "to resist; to withstand",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 entfallen",
+    "hint": "v. · auf + Akk / intr.",
+    "back": "to be omitted; to slip one's mind; to fall to",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 erliegen",
+    "hint": "v. · + Dat",
+    "back": "to succumb to",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 obliegen",
+    "hint": "v. · + Dat",
+    "back": "to be incumbent upon; to be the duty of",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 dennoch",
+    "hint": "adv./conj.",
+    "back": "nevertheless; nonetheless; even so",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 allerdings",
+    "hint": "adv.",
+    "back": "however; admittedly; though",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 hingegen",
+    "hint": "adv.",
+    "back": "on the other hand; whereas",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 demzufolge",
+    "hint": "adv.",
+    "back": "consequently; accordingly",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 infolgedessen",
+    "hint": "adv.",
+    "back": "as a result; consequently",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 nichtsdestotrotz",
+    "hint": "adv.",
+    "back": "nonetheless; nevertheless",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 diesbezüglich",
+    "hint": "adv.",
+    "back": "in this regard; concerning this",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 gewissermaßen",
+    "hint": "adv.",
+    "back": "so to speak; in a way; to some extent",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 keineswegs",
+    "hint": "adv.",
+    "back": "by no means; not at all",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 zwangsläufig",
+    "hint": "adv./adj.",
+    "back": "inevitably; necessarily",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 vorwiegend",
+    "hint": "adv./adj.",
+    "back": "predominantly; mainly",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 maßlos",
+    "hint": "adj./adv.",
+    "back": "excessive; immoderate; boundless",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 unerlässlich",
+    "hint": "adj.",
+    "back": "indispensable; essential",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 unentbehrlich",
+    "hint": "adj.",
+    "back": "indispensable; irreplaceable",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 unabdingbar",
+    "hint": "adj.",
+    "back": "mandatory; indispensable; non-negotiable",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 erheblich",
+    "hint": "adj.",
+    "back": "considerable; substantial; significant",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 geringfügig",
+    "hint": "adj.",
+    "back": "negligible; minor; slight",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 vorübergehend",
+    "hint": "adj.",
+    "back": "temporary; transient",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 dauerhaft",
+    "hint": "adj.",
+    "back": "permanent; lasting; durable",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 offenkundig",
+    "hint": "adj.",
+    "back": "evident; obvious; manifest",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 vermeintlich",
+    "hint": "adj.",
+    "back": "supposed; alleged; ostensible",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 angeblich",
+    "hint": "adj./adv.",
+    "back": "allegedly; supposedly",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 ausdrücklich",
+    "hint": "adj./adv.",
+    "back": "explicitly; expressly",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 stillschweigend",
+    "hint": "adj./adv.",
+    "back": "tacit; unspoken; silent",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 unmittelbar",
+    "hint": "adj./adv.",
+    "back": "immediate; direct",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 mittelbar",
+    "hint": "adj.",
+    "back": "indirect; mediate",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 weitgehend",
+    "hint": "adv./adj.",
+    "back": "largely; to a great extent",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 überdies",
+    "hint": "adv.",
+    "back": "moreover; furthermore; besides",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 sofern",
+    "hint": "conj.",
+    "back": "provided that; as long as",
+    "deck": "German C1"
+  },
+  {
+    "front": "🇩🇪 obgleich",
+    "hint": "conj.",
+    "back": "although; albeit (formal)",
+    "deck": "German C1"
+  }
+]
