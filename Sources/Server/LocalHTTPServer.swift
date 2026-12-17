@@ -9,7 +9,7 @@ public final class LocalHTTPServer: @unchecked Sendable {
     private let onSettingsChanged: @Sendable (AppSettings) -> Void
     private let onTriggerPopup: @Sendable () -> Bool
 
-    private let queue = DispatchQueue(label: "com.flashdrop.http", qos: .userInitiated)
+    private let queue = DispatchQueue(label: "dev.abdus.apps.flashdrop.http", qos: .userInitiated)
     private var listener: NWListener?
     private(set) public var boundPort: UInt16 = 0
 

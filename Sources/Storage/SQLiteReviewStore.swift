@@ -5,7 +5,7 @@ private let SQLITE_TRANSIENT = unsafeBitCast(-1, to: sqlite3_destructor_type.sel
 
 public final class SQLiteReviewStore: ReviewStore, @unchecked Sendable {
     public let databaseURL: URL
-    private let queue = DispatchQueue(label: "com.flashdrop.sqlite", qos: .userInitiated)
+    private let queue = DispatchQueue(label: "dev.abdus.apps.flashdrop.sqlite", qos: .userInitiated)
     private var db: OpaquePointer?
 
     public init(databaseURL: URL, seedIfEmpty: Bool = true) throws {
