@@ -9,7 +9,7 @@
   <script defer src="/vendor/alpine.min.js"></script>
 </head>
 <body>
-  <div class="container" x-data="flashDropApp()" x-init="init()">
+  <div class="container" x-data="flashDropApp()" x-init="init()" @keydown.escape.window="closeModals()">
     <header class="topbar">
       <div class="brand">
         <span class="brand-dot"></span>
@@ -79,8 +79,8 @@
     </section>
 
     <section class="panel">
-      <h2 x-text="editingId ? 'Edit Card #' + editingId : 'Add Flashcard'"></h2>
-      <form class="card-form" @submit.prevent="saveCard()">
+      <h2>Add Flashcard</h2>
+      <form class="card-form" @submit.prevent="addCard()">
         <div class="form-row">
           <label>
             <span>Front *</span>
@@ -106,8 +106,7 @@
             <input type="text" x-model="form.back" placeholder="e.g. sustainability" required />
           </label>
           <div class="form-buttons">
-            <button type="submit" class="btn btn-primary" :disabled="saving" x-text="editingId ? 'Update Card' : 'Add Card'"></button>
-            <button type="button" class="btn btn-ghost" x-show="editingId" @click="cancelEdit()">Cancel</button>
+            <button type="submit" class="btn btn-primary" :disabled="saving">Add Card</button>
           </div>
         </div>
       </form>
@@ -164,6 +163,46 @@
         </table>
       </div>
     </section>
+
+    <!-- Edit Card Modal -->
+    <div class="modal-backdrop" x-show="editModalOpen" x-transition.opacity @click.self="cancelEdit()">
+      <div class="modal">
+        <div class="modal-header">
+          <h3 x-text="'Edit Card #' + editForm.id"></h3>
+          <button class="btn-link" @click="cancelEdit()">✕</button>
+        </div>
+        <form @submit.prevent="updateCard()">
+          <label class="modal-field">
+            <span>Front *</span>
+            <input type="text" x-model="editForm.front" x-ref="editFrontInput" required />
+          </label>
+          <label class="modal-field">
+            <span>Hint / Reading (shown on reveal)</span>
+            <input type="text" x-model="editForm.hint" />
+          </label>
+          <label class="modal-field">
+            <span>Back / Meaning *</span>
+            <input type="text" x-model="editForm.back" required />
+          </label>
+          <label class="modal-field">
+            <span>Deck</span>
+            <select x-model="editForm.deckId">
+              <template x-for="d in decks" :key="d.id">
+                <option :value="String(d.id)" x-text="d.name"></option>
+              </template>
+              <option value="">Default (create if needed)</option>
+            </select>
+          </label>
+          <div class="modal-footer">
+            <span class="cell-muted">Esc to cancel</span>
+            <div>
+              <button type="button" class="btn btn-ghost" @click="cancelEdit()">Cancel</button>
+              <button type="submit" class="btn btn-primary" :disabled="savingEdit">Save Changes</button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
 
     <!-- Bulk Import Modal -->
     <div

@@ -97,10 +97,14 @@ function flashDropApp() {
     filters: { deckId: '', q: '' },
     /** @type {{ front: string, hint: string, back: string, deckId: string }} */
     form: { front: '', hint: '', back: '', deckId: '' },
+    /** @type {boolean} */
+    editModalOpen: false,
+    /** @type {{ id: number | null, front: string, hint: string, back: string, deckId: string }} */
+    editForm: { id: null, front: '', hint: '', back: '', deckId: '' },
+    /** @type {boolean} */
+    savingEdit: false,
     /** @type {string} */
     newDeckName: '',
-    /** @type {number | null} */
-    editingId: null,
     /** @type {boolean} */
     loading: false,
     /** @type {boolean} */
@@ -193,10 +197,19 @@ function flashDropApp() {
      */
     async selectDeckFilter(deckId) {
       this.filters.deckId = deckId;
-      if (deckId && this.editingId === null) {
+      if (deckId) {
         this.form.deckId = deckId;
       }
       await this.loadCards();
+    },
+
+    /**
+     * Closes any open modal dialog (Edit Card or Bulk Import).
+     */
+    closeModals() {
+      this.editModalOpen = false;
+      this.importModalOpen = false;
+      this.importDragging = false;
     },
 
     /**
@@ -267,10 +280,10 @@ function flashDropApp() {
     },
 
     /**
-     * Creates a new card or updates the currently edited card.
+     * Creates a new card via `POST /api/cards`.
      * @returns {Promise<void>}
      */
-    async saveCard() {
+    async addCard() {
       this.saving = true;
       try {
         const parsedDeckId = this.form.deckId ? Number(this.form.deckId) : undefined;
@@ -282,22 +295,13 @@ function flashDropApp() {
           ...(parsedDeckId ? { deckId: parsedDeckId } : { deck: 'Default' }),
         };
 
-        if (this.editingId !== null) {
-          await apiRequest(`/api/cards/${this.editingId}`, {
-            method: 'PUT',
-            body: JSON.stringify(payload),
-          });
-          this.showToast('Card updated');
-        } else {
-          await apiRequest('/api/cards', {
-            method: 'POST',
-            body: JSON.stringify(payload),
-          });
-          this.showToast('Card added');
-        }
+        await apiRequest('/api/cards', {
+          method: 'POST',
+          body: JSON.stringify(payload),
+        });
+        this.showToast('Card added');
 
         const keepDeckId = this.form.deckId;
-        this.editingId = null;
         this.form = { front: '', hint: '', back: '', deckId: keepDeckId };
         await this.refreshAll();
       } catch (err) {
@@ -308,26 +312,70 @@ function flashDropApp() {
     },
 
     /**
-     * Populates the form to edit an existing card.
+     * Opens the Edit Card modal in place without altering the page scroll position.
      * @param {Card} card - Card to edit.
      */
     startEdit(card) {
-      this.editingId = card.id;
-      this.form = {
+      this.editForm = {
+        id: card.id,
         front: card.front,
         hint: card.hint,
         back: card.back,
         deckId: String(card.deckId),
       };
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      this.editModalOpen = true;
+      this.$nextTick(() => {
+        this.$refs.editFrontInput?.focus();
+      });
     },
 
     /**
-     * Exits edit mode and clears the form fields.
+     * Saves edits from the Edit Card modal via `PUT /api/cards/:id` while preserving scroll position.
+     * @returns {Promise<void>}
+     */
+    async updateCard() {
+      if (this.editForm.id === null) return;
+      this.savingEdit = true;
+      try {
+        const parsedDeckId = this.editForm.deckId ? Number(this.editForm.deckId) : undefined;
+        /** @type {CardInput} */
+        const payload = {
+          front: this.editForm.front,
+          hint: this.editForm.hint,
+          back: this.editForm.back,
+          ...(parsedDeckId ? { deckId: parsedDeckId } : { deck: 'Default' }),
+        };
+
+        /** @type {Card} */
+        const updated = await apiRequest(`/api/cards/${this.editForm.id}`, {
+          method: 'PUT',
+          body: JSON.stringify(payload),
+        });
+
+        const idx = this.cards.findIndex((c) => c.id === updated.id);
+        if (idx !== -1) {
+          if (this.filters.deckId && String(updated.deckId) !== String(this.filters.deckId)) {
+            this.cards.splice(idx, 1);
+          } else {
+            this.cards.splice(idx, 1, updated);
+          }
+        }
+        this.editModalOpen = false;
+        this.showToast('Card updated');
+        await this.loadStats();
+      } catch (err) {
+        this.showToast(err.message, true);
+      } finally {
+        this.savingEdit = false;
+      }
+    },
+
+    /**
+     * Closes the Edit Card modal without saving changes.
      */
     cancelEdit() {
-      this.editingId = null;
-      this.form = { front: '', hint: '', back: '', deckId: this.form.deckId };
+      this.editModalOpen = false;
+      this.editForm = { id: null, front: '', hint: '', back: '', deckId: '' };
     },
 
     /**
@@ -354,7 +402,7 @@ function flashDropApp() {
       if (!confirm(`Delete "${card.front}"?`)) return;
       try {
         await apiRequest(`/api/cards/${card.id}`, { method: 'DELETE' });
-        if (this.editingId === card.id) this.cancelEdit();
+        if (this.editForm.id === card.id) this.cancelEdit();
         this.showToast('Card deleted');
         await this.refreshAll();
       } catch (err) {
