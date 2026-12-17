@@ -166,14 +166,26 @@
     </section>
 
     <!-- Bulk Import Modal -->
-    <div class="modal-backdrop" x-show="importModalOpen" x-transition.opacity @click.self="importModalOpen = false">
-      <div class="modal">
+    <div
+      class="modal-backdrop"
+      x-show="importModalOpen"
+      x-transition.opacity
+      @click.self="importModalOpen = false"
+      @paste="handleImportPaste($event)"
+    >
+      <div
+        class="modal"
+        :class="{ 'modal-dragging': importDragging }"
+        @dragover.prevent="importDragging = true"
+        @dragleave.prevent="handleImportDragLeave($event)"
+        @drop.prevent="handleImportDrop($event)"
+      >
         <div class="modal-header">
           <h3>Bulk Import Cards</h3>
           <button class="btn-link" @click="importModalOpen = false">✕</button>
         </div>
         <p class="modal-help">
-          Paste tab-separated lines (<code>front[TAB]back</code> or <code>front[TAB]hint[TAB]back</code>) or a JSON array of <code>{"front","hint","back","deck"}</code> objects.
+          Paste tab-separated lines (<code>front[TAB]back</code> or <code>front[TAB]hint[TAB]back</code>), a JSON array of <code>{"front","hint","back","deck"}</code> objects, or drop / paste a <code>.json</code> / <code>.tsv</code> / <code>.txt</code> file.
         </p>
         <label class="modal-field">
           <span>Target Deck (for TSV lines; creates deck if new)</span>
@@ -183,6 +195,10 @@
               <option :value="d.name"></option>
             </template>
           </datalist>
+        </label>
+        <label class="file-dropzone" :class="{ active: importDragging }">
+          <input type="file" accept=".json,.tsv,.txt,.csv,application/json,text/plain,text/tab-separated-values" @change="handleImportFileInput($event)" />
+          <span x-text="importDragging ? 'Drop file to load cards…' : 'Drop a file here, paste a file, or click to choose (.json, .tsv, .txt)'"></span>
         </label>
         <label class="modal-field">
           <span>Cards</span>

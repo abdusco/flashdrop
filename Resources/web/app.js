@@ -107,6 +107,8 @@ function flashDropApp() {
     saving: false,
     /** @type {boolean} */
     importModalOpen: false,
+    /** @type {boolean} */
+    importDragging: false,
     /** @type {string} */
     importDeck: 'Default',
     /** @type {string} */
@@ -381,7 +383,71 @@ function flashDropApp() {
       const selected = this.decks.find((d) => String(d.id) === String(this.filters.deckId));
       this.importDeck = selected ? selected.name : (this.decks[0]?.name || 'Default');
       this.importText = '';
+      this.importDragging = false;
       this.importModalOpen = true;
+    },
+
+    /**
+     * Reads a dropped, pasted, or selected text/JSON file into the bulk import textarea.
+     * @param {File} file - File object to read as UTF-8 text.
+     * @returns {Promise<void>}
+     */
+    async loadImportFile(file) {
+      try {
+        const text = await file.text();
+        this.importText = text;
+        this.showToast(`Loaded ${file.name}`);
+      } catch (err) {
+        this.showToast(`Failed to read ${file.name}: ${err.message}`, true);
+      }
+    },
+
+    /**
+     * Clears the drag highlight when dragging leaves the import modal bounds.
+     * @param {DragEvent} event - Drag leave event.
+     */
+    handleImportDragLeave(event) {
+      if (event.currentTarget === event.target) {
+        this.importDragging = false;
+      }
+    },
+
+    /**
+     * Handles dropping a file onto the bulk import modal.
+     * @param {DragEvent} event - Drop event containing dragged files.
+     * @returns {Promise<void>}
+     */
+    async handleImportDrop(event) {
+      this.importDragging = false;
+      const file = event.dataTransfer?.files?.[0];
+      if (!file) return;
+      await this.loadImportFile(file);
+    },
+
+    /**
+     * Handles pasting a file from the clipboard into the bulk import modal.
+     * Plain text pastes are left untouched for the textarea.
+     * @param {ClipboardEvent} event - Paste event.
+     * @returns {Promise<void>}
+     */
+    async handleImportPaste(event) {
+      const file = event.clipboardData?.files?.[0];
+      if (!file) return;
+      event.preventDefault();
+      await this.loadImportFile(file);
+    },
+
+    /**
+     * Handles selecting a file via the hidden file picker input.
+     * @param {Event} event - Change event from the `<input type="file">`.
+     * @returns {Promise<void>}
+     */
+    async handleImportFileInput(event) {
+      const input = /** @type {HTMLInputElement} */ (event.target);
+      const file = input.files?.[0];
+      if (!file) return;
+      await this.loadImportFile(file);
+      input.value = '';
     },
 
     /**
