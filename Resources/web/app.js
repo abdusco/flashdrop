@@ -51,7 +51,7 @@
  */
 
 /**
- * Performs a JSON request against the local AnkiNow REST API.
+ * Performs a JSON request against the local FlashDrop REST API.
  *
  * @template T
  * @param {string} url - Relative API path (e.g. "/api/cards").
@@ -71,11 +71,11 @@ async function apiRequest(url, options = {}) {
 }
 
 /**
- * Alpine.js root component for managing the AnkiNow flashcard collection and decks.
+ * Alpine.js root component for managing the FlashDrop flashcard collection and decks.
  *
  * @returns {Record<string, any>} Reactive Alpine component state and actions.
  */
-function ankiNowApp() {
+function flashDropApp() {
   return {
     /** @type {string} */
     version: '',

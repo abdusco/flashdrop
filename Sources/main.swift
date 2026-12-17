@@ -2,7 +2,7 @@ import AppKit
 
 @main
 @MainActor
-struct AnkiNowEntry {
+struct FlashDropEntry {
     static let controller = AppController()
 
     static func main() {

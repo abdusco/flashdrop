@@ -14,7 +14,7 @@ public enum HotkeyAction: UInt32 {
 /// are only registered while the floating flashcard pill is visible.
 @MainActor
 public final class HotkeyManager {
-    private static let signature: OSType = 0x414E4B4E // 'ANKN'
+    private static let signature: OSType = 0x464C4452 // 'FLDR'
 
     private var eventHandlerRef: EventHandlerRef?
     private var hotKeyRefs: [HotkeyAction: EventHotKeyRef] = [:]
@@ -90,7 +90,7 @@ public final class HotkeyManager {
             &eventHandlerRef
         )
         if status != noErr {
-            NSLog("AnkiNow: failed to install Carbon hotkey handler (status=%d)", status)
+            NSLog("FlashDrop: failed to install Carbon hotkey handler (status=%d)", status)
         }
     }
 

@@ -391,7 +391,7 @@ public final class SettingsWindowController: NSObject, NSWindowDelegate {
         if window == nil {
             let hosting = NSHostingController(rootView: SettingsView(viewModel: viewModel))
             let win = NSWindow(contentViewController: hosting)
-            win.title = "AnkiNow Settings"
+            win.title = "FlashDrop Settings"
             win.styleMask = [.titled, .closable]
             win.isReleasedWhenClosed = false
             win.delegate = self

@@ -5,7 +5,7 @@ private let SQLITE_TRANSIENT = unsafeBitCast(-1, to: sqlite3_destructor_type.sel
 
 public final class SQLiteReviewStore: ReviewStore, @unchecked Sendable {
     public let databaseURL: URL
-    private let queue = DispatchQueue(label: "com.ankinow.sqlite", qos: .userInitiated)
+    private let queue = DispatchQueue(label: "com.flashdrop.sqlite", qos: .userInitiated)
     private var db: OpaquePointer?
 
     public init(databaseURL: URL, seedIfEmpty: Bool = true) throws {
@@ -44,7 +44,7 @@ public final class SQLiteReviewStore: ReviewStore, @unchecked Sendable {
     public static func defaultDatabaseURL() -> URL {
         let appSupport = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask).first
             ?? URL(fileURLWithPath: NSHomeDirectory()).appendingPathComponent("Library/Application Support")
-        return appSupport.appendingPathComponent("AnkiNow", isDirectory: true).appendingPathComponent("ankinow.db")
+        return appSupport.appendingPathComponent("FlashDrop", isDirectory: true).appendingPathComponent("flashdrop.db")
     }
 
     // MARK: - Decks

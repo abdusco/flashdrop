@@ -132,7 +132,7 @@ public final class AppController: NSObject, NSApplicationDelegate {
             try server.start()
             self.httpServer = server
         } catch {
-            NSLog("AnkiNow: failed to start local HTTP server: \(error)")
+            NSLog("FlashDrop: failed to start local HTTP server: \(error)")
         }
     }
 
@@ -150,7 +150,7 @@ public final class AppController: NSObject, NSApplicationDelegate {
     private func setupStatusBar() {
         statusItem = NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength)
         if let button = statusItem.button {
-            button.image = NSImage(systemSymbolName: "rectangle.stack.fill", accessibilityDescription: "AnkiNow")
+            button.image = NSImage(systemSymbolName: "rectangle.stack.fill", accessibilityDescription: "FlashDrop")
             button.imagePosition = .imageLeading
         }
 
@@ -182,7 +182,7 @@ public final class AppController: NSObject, NSApplicationDelegate {
 
         menu.addItem(.separator())
 
-        let quitItem = NSMenuItem(title: "Quit AnkiNow", action: #selector(quitClicked), keyEquivalent: "q")
+        let quitItem = NSMenuItem(title: "Quit FlashDrop", action: #selector(quitClicked), keyEquivalent: "q")
         quitItem.target = self
         menu.addItem(quitItem)
 

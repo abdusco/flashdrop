@@ -1,4 +1,4 @@
-# AnkiNow
+# FlashDrop
 
 A lightweight macOS menu-bar flashcard app that pops up a non-intrusive floating pill throughout the day so you can review cards without leaving what you're doing.
 
@@ -28,11 +28,11 @@ You can also specify a version number:
 VERSION=0.2.1 ./build.sh
 ```
 
-The compiled app is placed at `build/AnkiNow.app`. Copy it to `/Applications` if you want to keep it installed.
+The compiled app is placed at `build/FlashDrop.app`. Copy it to `/Applications` if you want to keep it installed.
 
 ## Getting Started
 
-1. **Launch AnkiNow** — look for the card stack icon in your macOS menu bar (with your current due card count next to it).
+1. **Launch FlashDrop** — look for the card stack icon in your macOS menu bar (with your current due card count next to it).
 2. **Add or import cards** — click the menu bar icon → **Manage Collection…** (`⌘M`) to open the local web UI (`http://127.0.0.1:48321`).
    - Create decks, add cards individually, or click **Bulk Import** to paste tab-separated lines (`front[TAB]back` or `front[TAB]hint[TAB]back`) or a JSON array.
    - A starter 300-word German C1 deck is included at [`decks/german-c1.json`](decks/german-c1.json). You can paste its contents into **Bulk Import** or import it from the terminal while the app is running:
@@ -60,7 +60,7 @@ All hotkeys can be customized or cleared in **Settings…** (`⌘,`).
 All decks, cards, review history, and settings are stored locally in a single SQLite database:
 
 ```text
-~/Library/Application Support/AnkiNow/ankinow.db
+~/Library/Application Support/FlashDrop/flashdrop.db
 ```
 
 You can jump straight to it via the menu bar → **Show Database in Finder**.

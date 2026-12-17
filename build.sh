@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-APP_NAME="AnkiNow"
-BUNDLE_ID="com.ankinow.app"
+APP_NAME="FlashDrop"
+BUNDLE_ID="com.flashdrop.app"
 VERSION="${VERSION:-0.1.0}"
 BUILD_DIR="build"
 APP_BUNDLE="${BUILD_DIR}/${APP_NAME}.app"
