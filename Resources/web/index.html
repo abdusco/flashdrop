@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AnkiNow — Collection Manager</title>
+  <link rel="stylesheet" href="/styles.css" />
+  <script defer src="/app.js"></script>
+  <script defer src="/vendor/alpine.min.js"></script>
+</head>
+<body>
+  <div class="container" x-data="ankiNowApp()" x-init="init()">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-dot"></span>
+        <h1>AnkiNow</h1>
+        <span class="version-pill" x-show="version" x-text="'v' + version"></span>
+      </div>
+      <div class="topbar-actions">
+        <button class="btn btn-secondary" @click="openImportModal()">Bulk Import</button>
+        <button class="btn btn-primary" @click="triggerPopup()">Pop Up Card Now</button>
+      </div>
+    </header>
+
+    <div class="toast" x-show="toastMessage" x-transition x-text="toastMessage" :class="{ 'toast-error': toastIsError }"></div>
+
+    <section class="stats-grid">
+      <div class="stat-card accent">
+        <div class="stat-label">Due Now</div>
+        <div class="stat-value" x-text="stats.dueCards"></div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Total Cards</div>
+        <div class="stat-value" x-text="stats.totalCards"></div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">New</div>
+        <div class="stat-value" x-text="stats.newCards"></div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Learning</div>
+        <div class="stat-value" x-text="stats.learningCards"></div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Reviewed Today</div>
+        <div class="stat-value" x-text="stats.reviewedToday"></div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="toolbar">
+        <h2>Decks (<span x-text="decks.length"></span>)</h2>
+        <form class="deck-create-form" @submit.prevent="createDeck()">
+          <input type="text" x-model="newDeckName" placeholder="New deck name…" required />
+          <button type="submit" class="btn btn-secondary">Add Deck</button>
+        </form>
+      </div>
+      <div class="deck-chips">
+        <button
+          type="button"
+          class="deck-chip"
+          :class="{ active: filters.deckId === '' }"
+          @click="selectDeckFilter('')"
+        >
+          <span>All Decks</span>
+          <span class="chip-count" x-text="stats.dueCards + '/' + stats.totalCards"></span>
+        </button>
+        <template x-for="deck in decks" :key="deck.id">
+          <div class="deck-chip" :class="{ active: String(filters.deckId) === String(deck.id) }">
+            <button type="button" class="chip-main" @click="selectDeckFilter(String(deck.id))">
+              <span x-text="deck.name"></span>
+              <span class="chip-count" x-text="deck.dueCount + '/' + deck.cardCount"></span>
+            </button>
+            <button type="button" class="chip-action" title="Rename deck" @click="renameDeck(deck)">✎</button>
+            <button type="button" class="chip-action danger" title="Delete deck" @click="deleteDeck(deck)">✕</button>
+          </div>
+        </template>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2 x-text="editingId ? 'Edit Card #' + editingId : 'Add Flashcard'"></h2>
+      <form class="card-form" @submit.prevent="saveCard()">
+        <div class="form-row">
+          <label>
+            <span>Front *</span>
+            <input type="text" x-model="form.front" placeholder="e.g. 🇨🇳 马上" required />
+          </label>
+          <label>
+            <span>Hint / Reading (shown on reveal)</span>
+            <input type="text" x-model="form.hint" placeholder="e.g. mǎshàng" />
+          </label>
+          <label>
+            <span>Deck</span>
+            <select x-model="form.deckId">
+              <template x-for="d in decks" :key="d.id">
+                <option :value="String(d.id)" x-text="d.name"></option>
+              </template>
+              <option value="">Default (create if needed)</option>
+            </select>
+          </label>
+        </div>
+        <div class="form-row">
+          <label class="grow">
+            <span>Back / Meaning *</span>
+            <input type="text" x-model="form.back" placeholder="e.g. at once; immediately; right away" required />
+          </label>
+          <div class="form-buttons">
+            <button type="submit" class="btn btn-primary" :disabled="saving" x-text="editingId ? 'Update Card' : 'Add Card'"></button>
+            <button type="button" class="btn btn-ghost" x-show="editingId" @click="cancelEdit()">Cancel</button>
+          </div>
+        </div>
+      </form>
+    </section>
+
+    <section class="panel">
+      <div class="toolbar">
+        <div class="toolbar-left">
+          <h2>Cards (<span x-text="cards.length"></span>)</h2>
+        </div>
+        <input
+          class="search-input"
+          type="search"
+          x-model.debounce.250ms="filters.q"
+          @input="loadCards()"
+          placeholder="Search front, hint, back…"
+        />
+      </div>
+
+      <div class="empty-state" x-show="!loading && cards.length === 0">
+        No cards match your filter. Add one above or use Bulk Import.
+      </div>
+
+      <div class="table-wrap" x-show="cards.length > 0">
+        <table>
+          <thead>
+            <tr>
+              <th>Front</th>
+              <th>Hint</th>
+              <th>Back</th>
+              <th>Deck</th>
+              <th>Status</th>
+              <th>Due</th>
+              <th class="actions-col">Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <template x-for="card in cards" :key="card.id">
+              <tr>
+                <td class="cell-front" x-text="card.front"></td>
+                <td class="cell-muted" x-text="card.hint || '—'"></td>
+                <td x-text="card.back"></td>
+                <td><span class="badge badge-deck" x-text="card.deckName"></span></td>
+                <td><span class="badge" :class="'badge-' + card.state" x-text="card.state"></span></td>
+                <td class="cell-muted" x-text="formatDue(card.dueAt)"></td>
+                <td class="actions-col">
+                  <button class="btn-link" @click="startEdit(card)">Edit</button>
+                  <button class="btn-link" @click="resetCard(card)">Reset</button>
+                  <button class="btn-link danger" @click="deleteCard(card)">Delete</button>
+                </td>
+              </tr>
+            </template>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Bulk Import Modal -->
+    <div class="modal-backdrop" x-show="importModalOpen" x-transition.opacity @click.self="importModalOpen = false">
+      <div class="modal">
+        <div class="modal-header">
+          <h3>Bulk Import Cards</h3>
+          <button class="btn-link" @click="importModalOpen = false">✕</button>
+        </div>
+        <p class="modal-help">
+          Paste tab-separated lines (<code>front[TAB]back</code> or <code>front[TAB]hint[TAB]back</code>) or a JSON array of <code>{"front","hint","back","deck"}</code> objects.
+        </p>
+        <label class="modal-field">
+          <span>Target Deck (for TSV lines; creates deck if new)</span>
+          <input type="text" x-model="importDeck" list="import-deck-list" placeholder="Default" />
+          <datalist id="import-deck-list">
+            <template x-for="d in decks" :key="d.id">
+              <option :value="d.name"></option>
+            </template>
+          </datalist>
+        </label>
+        <label class="modal-field">
+          <span>Cards</span>
+          <textarea rows="8" x-model="importText" placeholder="🇨🇳 马上&#9;mǎshàng&#9;at once; immediately&#10;🇨🇳 谢谢&#9;xièxie&#9;thank you"></textarea>
+        </label>
+        <div class="modal-footer">
+          <span class="cell-muted" x-text="parsedImportPreview().length + ' card(s) ready'"></span>
+          <div>
+            <button class="btn btn-ghost" @click="importModalOpen = false">Cancel</button>
+            <button class="btn btn-primary" :disabled="parsedImportPreview().length === 0" @click="submitImport()">Import</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

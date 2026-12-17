@@ -1,0 +1,478 @@
+/**
+ * @typedef {'new' | 'learning' | 'review' | 'relearning'} CardState
+ */
+
+/**
+ * @typedef {Object} Deck
+ * @property {number} id - Unique SQLite deck row ID.
+ * @property {string} name - Display name of the deck.
+ * @property {number} cardCount - Total cards belonging to this deck.
+ * @property {number} dueCount - Number of cards currently due in this deck.
+ * @property {number} createdAt - Unix timestamp (seconds) when created.
+ * @property {number} updatedAt - Unix timestamp (seconds) when last updated.
+ */
+
+/**
+ * @typedef {Object} Card
+ * @property {number} id - Unique SQLite card row ID.
+ * @property {number} deckId - Foreign key referencing {@link Deck.id}.
+ * @property {string} deckName - Joined display name of the card's deck.
+ * @property {string} front - Prompt shown before reveal.
+ * @property {string} hint - Optional reading or pronunciation shown on reveal.
+ * @property {string} back - Answer or meaning shown on reveal.
+ * @property {CardState} state - Current SRS scheduling state.
+ * @property {number} easeFactor - Current SM-2 ease multiplier.
+ * @property {number} intervalSeconds - Current scheduled interval in seconds.
+ * @property {number} repetitions - Consecutive successful review count.
+ * @property {number} lapses - Number of times forgotten from review state.
+ * @property {number} dueAt - Unix timestamp (seconds) when the card is next due.
+ * @property {number} createdAt - Unix timestamp (seconds) when created.
+ * @property {number} updatedAt - Unix timestamp (seconds) when last updated.
+ */
+
+/**
+ * @typedef {Object} CardInput
+ * @property {string} front - Prompt text.
+ * @property {string} [hint] - Optional hint/reading.
+ * @property {string} back - Answer text.
+ * @property {number} [deckId] - Existing deck ID.
+ * @property {string} [deck] - Optional deck name (auto-created if not found).
+ */
+
+/**
+ * @typedef {Object} CollectionStats
+ * @property {number} totalCards - Total cards in the database.
+ * @property {number} dueCards - Cards currently due for review.
+ * @property {number} newCards - Cards never reviewed.
+ * @property {number} learningCards - Cards in learning or relearning steps.
+ * @property {number} reviewCards - Graduated review cards.
+ * @property {number} reviewedToday - Number of reviews logged since midnight.
+ * @property {Deck[]} decks - All decks with per-deck counts.
+ */
+
+/**
+ * Performs a JSON request against the local AnkiNow REST API.
+ *
+ * @template T
+ * @param {string} url - Relative API path (e.g. "/api/cards").
+ * @param {RequestInit} [options] - Fetch options.
+ * @returns {Promise<T>} Parsed JSON payload.
+ */
+async function apiRequest(url, options = {}) {
+  const res = await fetch(url, {
+    headers: { 'Content-Type': 'application/json', ...(options.headers || {}) },
+    ...options,
+  });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) {
+    throw new Error(data.error || `Request failed (${res.status})`);
+  }
+  return /** @type {T} */ (data);
+}
+
+/**
+ * Alpine.js root component for managing the AnkiNow flashcard collection and decks.
+ *
+ * @returns {Record<string, any>} Reactive Alpine component state and actions.
+ */
+function ankiNowApp() {
+  return {
+    /** @type {string} */
+    version: '',
+    /** @type {Deck[]} */
+    decks: [],
+    /** @type {Card[]} */
+    cards: [],
+    /** @type {CollectionStats} */
+    stats: {
+      totalCards: 0,
+      dueCards: 0,
+      newCards: 0,
+      learningCards: 0,
+      reviewCards: 0,
+      reviewedToday: 0,
+      decks: [],
+    },
+    /** @type {{ deckId: string, q: string }} */
+    filters: { deckId: '', q: '' },
+    /** @type {{ front: string, hint: string, back: string, deckId: string }} */
+    form: { front: '', hint: '', back: '', deckId: '' },
+    /** @type {string} */
+    newDeckName: '',
+    /** @type {number | null} */
+    editingId: null,
+    /** @type {boolean} */
+    loading: false,
+    /** @type {boolean} */
+    saving: false,
+    /** @type {boolean} */
+    importModalOpen: false,
+    /** @type {string} */
+    importDeck: 'Default',
+    /** @type {string} */
+    importText: '',
+    /** @type {string} */
+    toastMessage: '',
+    /** @type {boolean} */
+    toastIsError: false,
+    /** @type {number | null} */
+    _toastTimer: null,
+
+    /**
+     * Loads app health, stats, decks, and initial card list.
+     * @returns {Promise<void>}
+     */
+    async init() {
+      await Promise.all([this.loadHealth(), this.refreshAll()]);
+    },
+
+    /**
+     * Fetches the local server health and version string.
+     * @returns {Promise<void>}
+     */
+    async loadHealth() {
+      try {
+        /** @type {{ ok: boolean, version: string }} */
+        const data = await apiRequest('/api/health');
+        this.version = data.version || '';
+      } catch {
+        // Ignore version lookup failure on startup.
+      }
+    },
+
+    /**
+     * Refreshes collection stats, decks, and the filtered card list.
+     * @returns {Promise<void>}
+     */
+    async refreshAll() {
+      await this.loadStats();
+      await this.loadCards();
+    },
+
+    /**
+     * Fetches aggregate collection statistics and deck summaries from the API.
+     * @returns {Promise<void>}
+     */
+    async loadStats() {
+      try {
+        this.stats = await apiRequest('/api/stats');
+        this.decks = this.stats.decks || [];
+        if (!this.form.deckId && this.decks.length > 0) {
+          this.form.deckId = String(this.decks[0].id);
+        }
+      } catch (err) {
+        this.showToast(err.message, true);
+      }
+    },
+
+    /**
+     * Fetches cards matching the active deck ID and search query filters.
+     * @returns {Promise<void>}
+     */
+    async loadCards() {
+      this.loading = true;
+      try {
+        const params = new URLSearchParams();
+        if (this.filters.deckId) params.set('deckId', this.filters.deckId);
+        if (this.filters.q.trim()) params.set('q', this.filters.q.trim());
+        const qs = params.toString();
+        this.cards = await apiRequest('/api/cards' + (qs ? `?${qs}` : ''));
+      } catch (err) {
+        this.showToast(err.message, true);
+      } finally {
+        this.loading = false;
+      }
+    },
+
+    /**
+     * Selects a deck filter (empty string shows all decks) and reloads cards.
+     * @param {string} deckId - Stringified deck ID or empty string.
+     * @returns {Promise<void>}
+     */
+    async selectDeckFilter(deckId) {
+      this.filters.deckId = deckId;
+      if (deckId && this.editingId === null) {
+        this.form.deckId = deckId;
+      }
+      await this.loadCards();
+    },
+
+    /**
+     * Creates a new deck via `POST /api/decks`.
+     * @returns {Promise<void>}
+     */
+    async createDeck() {
+      const name = this.newDeckName.trim();
+      if (!name) return;
+      try {
+        /** @type {Deck} */
+        const created = await apiRequest('/api/decks', {
+          method: 'POST',
+          body: JSON.stringify({ name }),
+        });
+        this.newDeckName = '';
+        this.form.deckId = String(created.id);
+        this.showToast(`Deck "${created.name}" created`);
+        await this.refreshAll();
+      } catch (err) {
+        this.showToast(err.message, true);
+      }
+    },
+
+    /**
+     * Prompts for a new name and renames a deck via `PUT /api/decks/:id`.
+     * @param {Deck} deck - Deck to rename.
+     * @returns {Promise<void>}
+     */
+    async renameDeck(deck) {
+      const next = prompt('Rename deck:', deck.name);
+      if (!next || next.trim() === deck.name) return;
+      try {
+        await apiRequest(`/api/decks/${deck.id}`, {
+          method: 'PUT',
+          body: JSON.stringify({ name: next.trim() }),
+        });
+        this.showToast('Deck renamed');
+        await this.refreshAll();
+      } catch (err) {
+        this.showToast(err.message, true);
+      }
+    },
+
+    /**
+     * Deletes a deck and all of its cards after confirmation.
+     * @param {Deck} deck - Deck to delete.
+     * @returns {Promise<void>}
+     */
+    async deleteDeck(deck) {
+      const warning = deck.cardCount > 0
+        ? `Delete deck "${deck.name}" and its ${deck.cardCount} card(s)?`
+        : `Delete empty deck "${deck.name}"?`;
+      if (!confirm(warning)) return;
+      try {
+        await apiRequest(`/api/decks/${deck.id}`, { method: 'DELETE' });
+        if (String(this.filters.deckId) === String(deck.id)) {
+          this.filters.deckId = '';
+        }
+        if (String(this.form.deckId) === String(deck.id)) {
+          this.form.deckId = '';
+        }
+        this.showToast(`Deck "${deck.name}" deleted`);
+        await this.refreshAll();
+      } catch (err) {
+        this.showToast(err.message, true);
+      }
+    },
+
+    /**
+     * Creates a new card or updates the currently edited card.
+     * @returns {Promise<void>}
+     */
+    async saveCard() {
+      this.saving = true;
+      try {
+        const parsedDeckId = this.form.deckId ? Number(this.form.deckId) : undefined;
+        /** @type {CardInput} */
+        const payload = {
+          front: this.form.front,
+          hint: this.form.hint,
+          back: this.form.back,
+          ...(parsedDeckId ? { deckId: parsedDeckId } : { deck: 'Default' }),
+        };
+
+        if (this.editingId !== null) {
+          await apiRequest(`/api/cards/${this.editingId}`, {
+            method: 'PUT',
+            body: JSON.stringify(payload),
+          });
+          this.showToast('Card updated');
+        } else {
+          await apiRequest('/api/cards', {
+            method: 'POST',
+            body: JSON.stringify(payload),
+          });
+          this.showToast('Card added');
+        }
+
+        const keepDeckId = this.form.deckId;
+        this.editingId = null;
+        this.form = { front: '', hint: '', back: '', deckId: keepDeckId };
+        await this.refreshAll();
+      } catch (err) {
+        this.showToast(err.message, true);
+      } finally {
+        this.saving = false;
+      }
+    },
+
+    /**
+     * Populates the form to edit an existing card.
+     * @param {Card} card - Card to edit.
+     */
+    startEdit(card) {
+      this.editingId = card.id;
+      this.form = {
+        front: card.front,
+        hint: card.hint,
+        back: card.back,
+        deckId: String(card.deckId),
+      };
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    },
+
+    /**
+     * Exits edit mode and clears the form fields.
+     */
+    cancelEdit() {
+      this.editingId = null;
+      this.form = { front: '', hint: '', back: '', deckId: this.form.deckId };
+    },
+
+    /**
+     * Resets a card's SRS progress back to "new" and makes it immediately due.
+     * @param {Card} card - Card to reset.
+     * @returns {Promise<void>}
+     */
+    async resetCard(card) {
+      try {
+        await apiRequest(`/api/cards/${card.id}/reset`, { method: 'POST' });
+        this.showToast('Card reset to due now');
+        await this.refreshAll();
+      } catch (err) {
+        this.showToast(err.message, true);
+      }
+    },
+
+    /**
+     * Permanently deletes a card after user confirmation.
+     * @param {Card} card - Card to delete.
+     * @returns {Promise<void>}
+     */
+    async deleteCard(card) {
+      if (!confirm(`Delete "${card.front}"?`)) return;
+      try {
+        await apiRequest(`/api/cards/${card.id}`, { method: 'DELETE' });
+        if (this.editingId === card.id) this.cancelEdit();
+        this.showToast('Card deleted');
+        await this.refreshAll();
+      } catch (err) {
+        this.showToast(err.message, true);
+      }
+    },
+
+    /**
+     * Requests the macOS app to pop up the next due flashcard immediately.
+     * @returns {Promise<void>}
+     */
+    async triggerPopup() {
+      try {
+        /** @type {{ shown: boolean }} */
+        const res = await apiRequest('/api/trigger', { method: 'POST' });
+        this.showToast(res.shown ? 'Flashcard popped up' : 'No cards are due right now', !res.shown);
+      } catch (err) {
+        this.showToast(err.message, true);
+      }
+    },
+
+    /**
+     * Opens the bulk import modal, pre-selecting the active deck name if filtered.
+     */
+    openImportModal() {
+      const selected = this.decks.find((d) => String(d.id) === String(this.filters.deckId));
+      this.importDeck = selected ? selected.name : (this.decks[0]?.name || 'Default');
+      this.importText = '';
+      this.importModalOpen = true;
+    },
+
+    /**
+     * Parses TSV lines or a JSON array from the bulk import textarea.
+     * @returns {CardInput[]} Parsed card inputs ready to send to `/api/import`.
+     */
+    parsedImportPreview() {
+      const raw = this.importText.trim();
+      if (!raw) return [];
+
+      if (raw.startsWith('[')) {
+        try {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed)) {
+            return parsed
+              .filter((c) => c && typeof c.front === 'string' && typeof c.back === 'string')
+              .map((c) => ({
+                front: c.front.trim(),
+                hint: typeof c.hint === 'string' ? c.hint.trim() : '',
+                back: c.back.trim(),
+                deck: typeof c.deck === 'string' && c.deck.trim() ? c.deck.trim() : (this.importDeck || 'Default'),
+              }))
+              .filter((c) => c.front && c.back);
+          }
+        } catch {
+          return [];
+        }
+      }
+
+      /** @type {CardInput[]} */
+      const items = [];
+      for (const line of raw.split(/\r?\n/)) {
+        const trimmed = line.trim();
+        if (!trimmed) continue;
+        const cols = trimmed.split('\t').map((s) => s.trim());
+        if (cols.length >= 3 && cols[0] && cols[2]) {
+          items.push({ front: cols[0], hint: cols[1], back: cols[2], deck: this.importDeck || 'Default' });
+        } else if (cols.length === 2 && cols[0] && cols[1]) {
+          items.push({ front: cols[0], hint: '', back: cols[1], deck: this.importDeck || 'Default' });
+        }
+      }
+      return items;
+    },
+
+    /**
+     * Submits the parsed bulk import cards to `/api/import`.
+     * @returns {Promise<void>}
+     */
+    async submitImport() {
+      const cards = this.parsedImportPreview();
+      if (cards.length === 0) return;
+      try {
+        /** @type {{ imported: number }} */
+        const res = await apiRequest('/api/import', {
+          method: 'POST',
+          body: JSON.stringify({ cards }),
+        });
+        this.importModalOpen = false;
+        this.showToast(`Imported ${res.imported} card(s)`);
+        await this.refreshAll();
+      } catch (err) {
+        this.showToast(err.message, true);
+      }
+    },
+
+    /**
+     * Formats a Unix timestamp (seconds) as a human-readable relative due label.
+     * @param {number} dueAtSeconds - Unix timestamp in seconds.
+     * @returns {string} Relative label such as "Now", "in 10m", or "in 6d".
+     */
+    formatDue(dueAtSeconds) {
+      const diff = dueAtSeconds - Math.floor(Date.now() / 1000);
+      if (diff <= 0) return 'Now';
+      if (diff < 60) return `in ${diff}s`;
+      if (diff < 3600) return `in ${Math.round(diff / 60)}m`;
+      if (diff < 86400) return `in ${Math.round(diff / 3600)}h`;
+      return `in ${Math.round(diff / 86400)}d`;
+    },
+
+    /**
+     * Displays a transient toast notification in the bottom-right corner.
+     * @param {string} message - Toast text.
+     * @param {boolean} [isError=false] - Whether to style the toast as an error.
+     */
+    showToast(message, isError = false) {
+      this.toastMessage = message;
+      this.toastIsError = isError;
+      if (this._toastTimer) clearTimeout(this._toastTimer);
+      this._toastTimer = window.setTimeout(() => {
+        this.toastMessage = '';
+      }, 2800);
+    },
+  };
+}
