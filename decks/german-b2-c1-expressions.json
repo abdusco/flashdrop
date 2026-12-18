@@ -1,0 +1,1802 @@
+[
+  {
+    "front": "das kommt darauf an",
+    "hint": "ankommen auf (+ Akk)",
+    "back": "it depends",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "darauf kannst du dich verlassen",
+    "hint": "sich verlassen auf (+ Akk)",
+    "back": "you can count on that",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "das ergibt absolut Sinn",
+    "hint": "Sinn ergeben",
+    "back": "that makes total sense",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "da bin ich überfragt",
+    "hint": "überfragt sein",
+    "back": "I'm stumped / I have no idea",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "mir liegt es auf der Zunge",
+    "hint": "auf der Zunge liegen",
+    "back": "it's on the tip of my tongue",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "das ist mir völlig entfallen",
+    "hint": "entfallen (+ Dat)",
+    "back": "that completely slipped my mind",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "ich komme gerade nicht drauf",
+    "hint": "auf etwas kommen",
+    "back": "I can't think of it right now",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "sag mir einfach Bescheid",
+    "hint": "Bescheid sagen (+ Dat)",
+    "back": "just let me know",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "ich halte dich auf dem Laufenden",
+    "hint": "auf dem Laufenden halten",
+    "back": "I'll keep you posted / updated",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "das habe ich gar nicht mitbekommen",
+    "hint": "mitbekommen (+ Akk)",
+    "back": "I didn't catch / notice that at all",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "da hast du recht, das stimmt",
+    "hint": "recht haben",
+    "back": "you're right about that",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "das ist halb so wild",
+    "hint": "halb so wild",
+    "back": "it's not that bad / no big deal",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "mach dir keinen Kopf",
+    "hint": "sich keinen Kopf machen",
+    "back": "don't worry / don't overthink it",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "das spielt keine Rolle",
+    "hint": "eine Rolle spielen",
+    "back": "that doesn't matter",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "es lohnt sich auf jeden Fall",
+    "hint": "sich lohnen (refl.)",
+    "back": "it's definitely worth it",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "das bringt doch nichts",
+    "hint": "nichts bringen",
+    "back": "there's no point in that",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "was soll das Ganze?",
+    "hint": "was soll das",
+    "back": "what's the point of all this?",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "das ist leichter gesagt als getan",
+    "hint": "Redewendung",
+    "back": "that's easier said than done",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "so habe ich das nicht gemeint",
+    "hint": "meinen (+ Akk)",
+    "back": "that's not what I meant",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "da liegt ein Missverständnis vor",
+    "hint": "vorliegen (intr.)",
+    "back": "there's a misunderstanding here",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "wir reden aneinander vorbei",
+    "hint": "aneinander vorbeireden",
+    "back": "we're talking past each other",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "komm mal auf den Punkt",
+    "hint": "auf den Punkt kommen",
+    "back": "get to the point",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "um ehrlich zu sein",
+    "hint": "ehrlich gesagt",
+    "back": "to be honest",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "unter uns gesagt",
+    "hint": "unter uns",
+    "back": "just between us",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "mal ganz abgesehen davon",
+    "hint": "abgesehen von (+ Dat)",
+    "back": "quite apart from that",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "im Großen und Ganzen",
+    "hint": "Wendung",
+    "back": "on the whole / by and large",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "sozusagen als Notlösung",
+    "hint": "sozusagen (adv.)",
+    "back": "as a makeshift solution, so to speak",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "das versteht sich von selbst",
+    "hint": "sich von selbst verstehen",
+    "back": "that goes without saying",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "kein Wunder, dass er müde ist",
+    "hint": "kein Wunder",
+    "back": "no wonder he's tired",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "das war ja abzusehen",
+    "hint": "abzusehen sein",
+    "back": "that was to be expected / foreseeable",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "damit hätte ich nicht gerechnet",
+    "hint": "rechnen mit (+ Dat)",
+    "back": "I wouldn't have expected that",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "das haut mich echt um",
+    "hint": "umhauen (+ Akk)",
+    "back": "that really blows me away",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "ich bin hin und weg",
+    "hint": "hin und weg sein",
+    "back": "I'm completely blown away / thrilled",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "das ist mir ziemlich egal",
+    "hint": "egal sein (+ Dat)",
+    "back": "I don't really care either way",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "das kommt überhaupt nicht infrage",
+    "hint": "infrage kommen",
+    "back": "that's completely out of the question",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "das lässt sich einrichten",
+    "hint": "sich einrichten lassen",
+    "back": "that can be arranged",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "wie dem auch sei",
+    "hint": "Wendung",
+    "back": "be that as it may / anyway",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "alles in allem lief es gut",
+    "hint": "alles in allem",
+    "back": "all in all, it went well",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "das steht außer Frage",
+    "hint": "außer Frage stehen",
+    "back": "that is beyond question",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "da bin ich ganz bei dir",
+    "hint": "bei jemandem sein",
+    "back": "I'm completely with you on that",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "das trifft den Nagel auf den Kopf",
+    "hint": "Redewendung",
+    "back": "that hits the nail on the head",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "da hast du einen wunden Punkt getroffen",
+    "hint": "einen wunden Punkt treffen",
+    "back": "you hit a sore spot there",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "lass es dir durch den Kopf gehen",
+    "hint": "durch den Kopf gehen lassen",
+    "back": "sleep on it / think it over",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "ich überlege es mir noch",
+    "hint": "sich etwas überlegen",
+    "back": "I'll still think about it",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "soweit ich weiß, schon",
+    "hint": "soweit ich weiß",
+    "back": "as far as I know, yes",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "meiner Ansicht nach",
+    "hint": "die Ansicht (f.)",
+    "back": "in my view / opinion",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "aus meiner Sicht stimmt das",
+    "hint": "die Sicht (f.)",
+    "back": "from my perspective, that's true",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "ich stehe dem skeptisch gegenüber",
+    "hint": "gegenüberstehen (+ Dat)",
+    "back": "I'm skeptical about that",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "ich bin da hin- und hergerissen",
+    "hint": "hin- und hergerissen sein",
+    "back": "I'm torn about it",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "einerseits ja, andererseits nein",
+    "hint": "einerseits ... andererseits",
+    "back": "on the one hand yes, on the other hand no",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "das hat Vor- und Nachteile",
+    "hint": "Vor- und Nachteile",
+    "back": "that has its pros and cons",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "ich kann das gut nachvollziehen",
+    "hint": "nachvollziehen (+ Akk)",
+    "back": "I can totally understand / relate to that",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "da muss ich dir widersprechen",
+    "hint": "widersprechen (+ Dat)",
+    "back": "I have to disagree with you there",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "so einfach ist es nicht",
+    "hint": "einfach (adj.)",
+    "back": "it's not that simple",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "man darf das nicht verallgemeinern",
+    "hint": "verallgemeinern (+ Akk)",
+    "back": "you shouldn't generalize that",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "das sehe ich genauso",
+    "hint": "genauso sehen",
+    "back": "I see it the exact same way",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "da bin ich anderer Meinung",
+    "hint": "anderer Meinung sein",
+    "back": "I'm of a different opinion",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "das überzeugt mich noch nicht",
+    "hint": "überzeugen (+ Akk)",
+    "back": "that doesn't convince me yet",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "es spricht einiges dafür",
+    "hint": "sprechen für (+ Akk)",
+    "back": "there's a lot to be said for it",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "dagegen spricht der hohe Preis",
+    "hint": "sprechen gegen (+ Akk)",
+    "back": "the high price speaks against it",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "das hängt stark vom Kontext ab",
+    "hint": "abhängen von (+ Dat)",
+    "back": "that depends heavily on the context",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "ich lege großen Wert darauf",
+    "hint": "Wert legen auf (+ Akk)",
+    "back": "I attach great importance to that",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "darauf kommt es letztlich an",
+    "hint": "ankommen auf (+ Akk)",
+    "back": "that's what it ultimately comes down to",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "das halte ich für übertrieben",
+    "hint": "halten für (+ Akk)",
+    "back": "I consider that exaggerated",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "ich bin fest davon überzeugt",
+    "hint": "überzeugt sein von (+ Dat)",
+    "back": "I'm firmly convinced of it",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "das ist reine Geschmackssache",
+    "hint": "die Geschmackssache (f.)",
+    "back": "that's purely a matter of taste",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "darüber lässt sich streiten",
+    "hint": "sich streiten lassen über",
+    "back": "that's debatable / arguable",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "ich tendiere eher zu Option B",
+    "hint": "tendieren zu (+ Dat)",
+    "back": "I tend more toward option B",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "es fällt mir schwer, mich zu entscheiden",
+    "hint": "schwerfallen (+ Dat)",
+    "back": "I find it hard to decide",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "ich bin noch unentschlossen",
+    "hint": "unentschlossen (adj.)",
+    "back": "I'm still undecided",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "im Grunde hast du recht",
+    "hint": "im Grunde",
+    "back": "basically / fundamentally you're right",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "streng genommen stimmt das nicht",
+    "hint": "streng genommen",
+    "back": "strictly speaking, that's not true",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "das ist ein berechtigter Einwand",
+    "hint": "berechtigt (adj.)",
+    "back": "that's a valid / justified objection",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "da hast du nicht ganz unrecht",
+    "hint": "nicht unrecht haben",
+    "back": "you're not entirely wrong there",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "ich möchte nichts überstürzen",
+    "hint": "überstürzen (+ Akk)",
+    "back": "I don't want to rush anything",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "das wäre einen Versuch wert",
+    "hint": "einen Versuch wert sein",
+    "back": "that would be worth a try",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "ich habe da so meine Zweifel",
+    "hint": "Zweifel haben an (+ Dat)",
+    "back": "I have my doubts about that",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "das klingt zu schön, um wahr zu sein",
+    "hint": "klingen (intr.)",
+    "back": "that sounds too good to be true",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "ich bin offen für Vorschläge",
+    "hint": "offen für (+ Akk)",
+    "back": "I'm open to suggestions",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "das leuchtet mir ein",
+    "hint": "einleuchten (+ Dat)",
+    "back": "that makes sense to me",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "das wirft neue Fragen auf",
+    "hint": "aufwerfen (+ Akk)",
+    "back": "that raises new questions",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "ich ziehe eine Grenze",
+    "hint": "eine Grenze ziehen",
+    "back": "I'm drawing a line",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "das geht mir eindeutig zu weit",
+    "hint": "zu weit gehen",
+    "back": "that clearly goes too far for me",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "ich bleibe bei meiner Entscheidung",
+    "hint": "bleiben bei (+ Dat)",
+    "back": "I'm sticking to my decision",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "im Nachhinein war es besser so",
+    "hint": "im Nachhinein",
+    "back": "in hindsight, it was better that way",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "ich bin leider etwas knapp dran",
+    "hint": "knapp dran sein",
+    "back": "unfortunately I'm running a bit tight on time",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "mir läuft die Zeit davon",
+    "hint": "davonlaufen (+ Dat)",
+    "back": "I'm running out of time",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "können wir das verschieben?",
+    "hint": "verschieben (+ Akk)",
+    "back": "can we postpone / reschedule that?",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "mir ist etwas dazwischengekommen",
+    "hint": "dazwischenkommen (+ Dat)",
+    "back": "something came up for me",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "ich habe den Termin völlig verschwitzt",
+    "hint": "verschwitzen (+ Akk)",
+    "back": "I completely forgot the appointment",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "das passt mir zeitlich sehr gut",
+    "hint": "passen (+ Dat)",
+    "back": "that works very well for me time-wise",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "ich bin zeitlich ziemlich flexibel",
+    "hint": "flexibel (adj.)",
+    "back": "I'm pretty flexible with my schedule",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "lass uns das fest einplanen",
+    "hint": "einplanen (+ Akk)",
+    "back": "let's pencil that in firmly",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "ich melde mich rechtzeitig bei dir",
+    "hint": "sich melden bei (+ Dat)",
+    "back": "I'll get in touch with you in good time",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "auf den letzten Drücker fertig werden",
+    "hint": "auf den letzten Drücker",
+    "back": "to finish at the very last minute",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "das zieht sich heute endlos hin",
+    "hint": "sich hinziehen (refl.)",
+    "back": "this is dragging on endlessly today",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "ich muss noch einiges erledigen",
+    "hint": "erledigen (+ Akk)",
+    "back": "I still have a bunch of things to get done",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "das hat erstmal keine Eile",
+    "hint": "keine Eile haben",
+    "back": "there's no rush with that for now",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "es brennt gerade ein bisschen",
+    "hint": "brennen (fig.)",
+    "back": "it's a bit urgent right now",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "ich schaffe es vermutlich nicht rechtzeitig",
+    "hint": "schaffen (+ Akk)",
+    "back": "I probably won't make it in time",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "ich bin gleich so weit",
+    "hint": "so weit sein",
+    "back": "I'll be ready in a moment",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "nimm dir ruhig alle Zeit",
+    "hint": "sich Zeit nehmen",
+    "back": "feel free to take all the time you need",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "ab und zu brauche ich eine Pause",
+    "hint": "ab und zu",
+    "back": "every now and then I need a break",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "auf Dauer wird das zu anstrengend",
+    "hint": "auf Dauer",
+    "back": "in the long run that gets too exhausting",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "früher oder später klappt es",
+    "hint": "früher oder später",
+    "back": "sooner or later it'll work out",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "von heute auf morgen geht das nicht",
+    "hint": "von heute auf morgen",
+    "back": "that can't happen overnight",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "ich habe den ganzen Tag verplant",
+    "hint": "verplanen (+ Akk)",
+    "back": "I've got the whole day booked up",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "lass uns das spontan entscheiden",
+    "hint": "spontan (adv.)",
+    "back": "let's decide that spontaneously",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "ich halte mir den Abend frei",
+    "hint": "sich etwas freihalten",
+    "back": "I'll keep the evening free",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "der Zug hat mal wieder Verspätung",
+    "hint": "Verspätung haben",
+    "back": "the train is delayed once again",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "ich sitze noch im Stau fest",
+    "hint": "festsitzen (intr.)",
+    "back": "I'm still stuck in traffic",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "wir müssen uns langsam auf den Weg machen",
+    "hint": "sich auf den Weg machen",
+    "back": "we need to head out soon",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "ich bin in zehn Minuten da",
+    "hint": "da sein",
+    "back": "I'll be there in ten minutes",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "das kam total überraschend",
+    "hint": "überraschend (adj.)",
+    "back": "that came completely out of the blue",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "seit Ewigkeiten nicht mehr gesehen",
+    "hint": "seit Ewigkeiten",
+    "back": "haven't seen each other in ages",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "ich komme kaum hinterher",
+    "hint": "hinterherkommen (intr.)",
+    "back": "I can barely keep up",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "das schiebe ich schon ewig vor mir her",
+    "hint": "vor sich herschieben",
+    "back": "I've been putting that off forever",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "jetzt wird es aber höchste Zeit",
+    "hint": "höchste Zeit sein",
+    "back": "it's high time now",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "wir liegen gut in der Zeit",
+    "hint": "gut in der Zeit liegen",
+    "back": "we're making good time / right on schedule",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "die Zeit vergeht wie im Flug",
+    "hint": "wie im Flug vergehen",
+    "back": "time flies by",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "das geht mir langsam auf die Nerven",
+    "hint": "auf die Nerven gehen (+ Dat)",
+    "back": "that's starting to get on my nerves",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "ich bin völlig erledigt heute",
+    "hint": "erledigt sein",
+    "back": "I'm completely wiped out today",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "mir fällt langsam die Decke auf den Kopf",
+    "hint": "Redewendung",
+    "back": "I'm getting cabin fever / going stir-crazy",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "ich brauche mal einen Tapetenwechsel",
+    "hint": "der Tapetenwechsel (m.)",
+    "back": "I need a change of scenery",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "ich muss erstmal abschalten",
+    "hint": "abschalten (intr.)",
+    "back": "I need to switch off / unwind first",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "das liegt mir schwer im Magen",
+    "hint": "schwer im Magen liegen",
+    "back": "that's weighing heavily on me",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "mir ist ein Stein vom Herzen gefallen",
+    "hint": "Redewendung",
+    "back": "a huge weight was lifted off my chest",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "ich bin echt erleichtert",
+    "hint": "erleichtert (adj.)",
+    "back": "I'm really relieved",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "das hat mich ziemlich mitgenommen",
+    "hint": "mitnehmen (+ Akk · fig.)",
+    "back": "that really took a toll on me",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "ich komme einfach nicht zur Ruhe",
+    "hint": "zur Ruhe kommen",
+    "back": "I just can't seem to settle down / relax",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "ich stehe total unter Strom",
+    "hint": "unter Strom stehen",
+    "back": "I'm totally wired / under high stress",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "lass dich nicht aus der Ruhe bringen",
+    "hint": "aus der Ruhe bringen",
+    "back": "don't let yourself get rattled",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "bleib mal ganz entspannt",
+    "hint": "entspannt bleiben",
+    "back": "just stay chill / relaxed",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "ich habe ein schlechtes Gewissen",
+    "hint": "das Gewissen (n.)",
+    "back": "I have a guilty conscience",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "nimm es bitte nicht persönlich",
+    "hint": "persönlich nehmen",
+    "back": "please don't take it personally",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "ich bin dir überhaupt nicht böse",
+    "hint": "böse sein (+ Dat)",
+    "back": "I'm not mad at you at all",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "wir verstehen uns blendend",
+    "hint": "sich blendend verstehen",
+    "back": "we get along brilliantly",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "wir liegen auf derselben Wellenlänge",
+    "hint": "auf einer Wellenlänge liegen",
+    "back": "we're on the same wavelength",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "er geht mir irgendwie aus dem Weg",
+    "hint": "aus dem Weg gehen (+ Dat)",
+    "back": "he's somehow avoiding me",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "wir haben uns leider aus den Augen verloren",
+    "hint": "aus den Augen verlieren",
+    "back": "we unfortunately lost touch",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "ich kann mich immer auf sie stützen",
+    "hint": "sich stützen auf (+ Akk)",
+    "back": "I can always lean / rely on her",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "sie hat ein offenes Ohr für mich",
+    "hint": "ein offenes Ohr haben",
+    "back": "she always lends me a listening ear",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "das weiß ich wirklich zu schätzen",
+    "hint": "zu schätzen wissen",
+    "back": "I really appreciate that",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "ich bin dir sehr dankbar dafür",
+    "hint": "dankbar sein (+ Dat · für)",
+    "back": "I'm very grateful to you for that",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "ich habe mich riesig gefreut",
+    "hint": "sich riesig freuen",
+    "back": "I was thrilled / overjoyed",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "ich bin ein bisschen enttäuscht",
+    "hint": "enttäuscht (adj.)",
+    "back": "I'm a bit disappointed",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "das regt mich richtig auf",
+    "hint": "aufregen (+ Akk)",
+    "back": "that really annoys / upsets me",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "reiß dich mal zusammen",
+    "hint": "sich zusammenreißen",
+    "back": "pull yourself together",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "ich habe die Nase voll davon",
+    "hint": "die Nase voll haben von",
+    "back": "I'm fed up with it",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "das ist mir furchtbar peinlich",
+    "hint": "peinlich sein (+ Dat)",
+    "back": "I'm terribly embarrassed about that",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "ich mache mir langsam Sorgen",
+    "hint": "sich Sorgen machen",
+    "back": "I'm starting to get worried",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "ich drücke dir fest die Daumen",
+    "hint": "die Daumen drücken (+ Dat)",
+    "back": "I'm keeping my fingers crossed for you",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "Kopf hoch, das wird schon wieder",
+    "hint": "Kopf hoch",
+    "back": "chin up, it'll all work out",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "ich bin total stolz auf dich",
+    "hint": "stolz sein auf (+ Akk)",
+    "back": "I'm really proud of you",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "sie lässt sich nicht unterkriegen",
+    "hint": "sich unterkriegen lassen",
+    "back": "she doesn't let herself get knocked down",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "das tut mir aufrichtig leid",
+    "hint": "aufrichtig (adv.)",
+    "back": "I'm sincerely sorry about that",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "wir sollten uns mal aussprechen",
+    "hint": "sich aussprechen (refl.)",
+    "back": "we should talk things out",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "ich habe das Gefühl, etwas stimmt nicht",
+    "hint": "das Gefühl haben",
+    "back": "I have a feeling something's off",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "mir ist heute nicht nach Feiern",
+    "hint": "jemandem ist nach (+ Dat)",
+    "back": "I'm not in the mood to party today",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "ich bin wieder voller Tatendrang",
+    "hint": "der Tatendrang (m.)",
+    "back": "I'm full of drive / energy again",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "ich bin gerade bis über beide Ohren eingespannt",
+    "hint": "eingespannt sein",
+    "back": "I'm swamped / up to my ears in work",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "wir müssen Prioritäten setzen",
+    "hint": "Prioritäten setzen",
+    "back": "we need to set priorities",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "ich kümmere mich gleich darum",
+    "hint": "sich kümmern um (+ Akk)",
+    "back": "I'll take care of that right away",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "kannst du mal kurz drüberschauen?",
+    "hint": "drüberschauen (intr.)",
+    "back": "could you take a quick look over it?",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "wir ziehen alle an einem Strang",
+    "hint": "an einem Strang ziehen",
+    "back": "we're all pulling in the same direction",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "ich habe den Überblick verloren",
+    "hint": "den Überblick verlieren",
+    "back": "I've lost track / sight of the big picture",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "lass uns das kurz abstimmen",
+    "hint": "abstimmen (+ Akk)",
+    "back": "let's quickly align / coordinate on that",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "das fällt nicht in meinen Bereich",
+    "hint": "in den Bereich fallen",
+    "back": "that's outside my area of responsibility",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "ich vertrete heute meinen Kollegen",
+    "hint": "vertreten (+ Akk)",
+    "back": "I'm covering for my colleague today",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "wir hängen dem Zeitplan hinterher",
+    "hint": "hinterherhängen (+ Dat)",
+    "back": "we're lagging behind schedule",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "das Projekt nimmt langsam Gestalt an",
+    "hint": "Gestalt annehmen",
+    "back": "the project is slowly taking shape",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "wir stehen noch ganz am Anfang",
+    "hint": "am Anfang stehen",
+    "back": "we're still at the very beginning",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "ich habe heute Überstunden geschoben",
+    "hint": "Überstunden schieben",
+    "back": "I worked overtime today",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "ich brauche dringend Urlaub",
+    "hint": "dringend (adv.)",
+    "back": "I urgently need a vacation",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "wir haben eine Lösung gefunden",
+    "hint": "eine Lösung finden",
+    "back": "we found a solution",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "das müssen wir unbedingt nachholen",
+    "hint": "nachholen (+ Akk)",
+    "back": "we definitely need to catch up on that",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "ich hake morgen nochmal nach",
+    "hint": "nachhaken (intr.)",
+    "back": "I'll follow up again tomorrow",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "kannst du mir das per Mail zukommen lassen?",
+    "hint": "zukommen lassen (+ Dat)",
+    "back": "can you send that over to me by email?",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "ich bin im Moment schlecht erreichbar",
+    "hint": "erreichbar (adj.)",
+    "back": "I'm hard to reach at the moment",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "ich melde mich nach dem Meeting zurück",
+    "hint": "sich zurückmelden",
+    "back": "I'll get back to you after the meeting",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "wir sollten keine Zeit vergeuden",
+    "hint": "vergeuden (+ Akk)",
+    "back": "we shouldn't waste any time",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "das läuft bisher wie am Schnürchen",
+    "hint": "wie am Schnürchen laufen",
+    "back": "it's been going smoothly / like clockwork",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "es klemmt noch an ein paar Stellen",
+    "hint": "klemmen (fig.)",
+    "back": "there are still a few snags / hitches",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "wir müssen das Problem an der Wurzel packen",
+    "hint": "an der Wurzel packen",
+    "back": "we need to tackle the problem at its root",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "das war ein voller Erfolg",
+    "hint": "ein voller Erfolg",
+    "back": "that was a complete success",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "wir haben unser Ziel knapp verfehlt",
+    "hint": "verfehlen (+ Akk)",
+    "back": "we narrowly missed our target",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "ich arbeite mich gerade erst ein",
+    "hint": "sich einarbeiten (refl.)",
+    "back": "I'm still getting up to speed / onboarding",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "er hat ein gutes Händchen dafür",
+    "hint": "ein Händchen haben für",
+    "back": "he has a real knack for that",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "sie übernimmt gern Verantwortung",
+    "hint": "Verantwortung übernehmen",
+    "back": "she likes taking on responsibility",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "das verlangt viel Fingerspitzengefühl",
+    "hint": "das Fingerspitzengefühl (n.)",
+    "back": "that requires a lot of tact / sensitivity",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "wir sind noch in der Testphase",
+    "hint": "die Testphase (f.)",
+    "back": "we're still in the testing phase",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "das lässt sich gut umsetzen",
+    "hint": "sich umsetzen lassen",
+    "back": "that's very feasible to implement",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "ich mache heute mal pünktlich Feierabend",
+    "hint": "Feierabend machen",
+    "back": "I'm calling it a day on time today",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "ich habe den Faden verloren",
+    "hint": "den Faden verlieren",
+    "back": "I lost my train of thought",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "wo waren wir stehen geblieben?",
+    "hint": "stehen bleiben bei",
+    "back": "where did we leave off?",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "lass uns das auf morgen vertagen",
+    "hint": "vertagen (+ Akk)",
+    "back": "let's adjourn / postpone that until tomorrow",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "das spart uns enorm viel Aufwand",
+    "hint": "sparen (+ Dat + Akk)",
+    "back": "that saves us a huge amount of effort",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "wir müssen das Risiko einkalkulieren",
+    "hint": "einkalkulieren (+ Akk)",
+    "back": "we need to factor in the risk",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "ich bin für jede Rückmeldung dankbar",
+    "hint": "die Rückmeldung (f.)",
+    "back": "I'm grateful for any feedback",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "das hat oberste Priorität",
+    "hint": "oberste Priorität",
+    "back": "that has top priority",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "ich muss unbedingt mal ausmisten",
+    "hint": "ausmisten (+ Akk)",
+    "back": "I really need to declutter",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "die Waschmaschine hat den Geist aufgegeben",
+    "hint": "den Geist aufgeben",
+    "back": "the washing machine gave up the ghost / died",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "das müssen wir reparieren lassen",
+    "hint": "reparieren lassen",
+    "back": "we need to get that repaired",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "ich komme kaum mit dem Haushalt hinterher",
+    "hint": "der Haushalt (m.)",
+    "back": "I can barely keep up with the housework",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "die Mieten sind extrem in die Höhe geschossen",
+    "hint": "in die Höhe schießen",
+    "back": "rents have skyrocketed",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "ich muss etwas auf die hohe Kante legen",
+    "hint": "auf die hohe Kante legen",
+    "back": "I need to put some money aside / save up",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "das sprengt leider mein Budget",
+    "hint": "das Budget sprengen",
+    "back": "unfortunately that blows my budget",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "Preis-Leistung stimmt hier einfach",
+    "hint": "das Preis-Leistungs-Verhältnis",
+    "back": "the value for money is just right here",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "ich habe ein echtes Schnäppchen gemacht",
+    "hint": "ein Schnäppchen machen",
+    "back": "I scored a real bargain",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "das war sein Geld nicht wert",
+    "hint": "sein Geld wert sein",
+    "back": "that wasn't worth the money",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "wir müssen den Gürtel enger schnallen",
+    "hint": "den Gürtel enger schnallen",
+    "back": "we need to tighten our belts",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "ich habe den Vertrag rechtzeitig gekündigt",
+    "hint": "kündigen (+ Akk)",
+    "back": "I canceled the contract in time",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "das läuft automatisch weiter",
+    "hint": "weiterlaufen (intr.)",
+    "back": "that renews / keeps running automatically",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "ich muss noch ein Paket abholen",
+    "hint": "abholen (+ Akk)",
+    "back": "I still need to pick up a parcel",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "ich gehe noch schnell einkaufen",
+    "hint": "einkaufen gehen",
+    "back": "I'm quickly running out to buy groceries",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "mir ist der Kaffee ausgegangen",
+    "hint": "ausgehen (+ Dat)",
+    "back": "I've run out of coffee",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "wir müssen die Vorräte auffüllen",
+    "hint": "auffüllen (+ Akk)",
+    "back": "we need to restock supplies",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "ich habe mich ausgesperrt",
+    "hint": "sich aussperren (refl.)",
+    "back": "I locked myself out",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "der Strom ist kurz ausgefallen",
+    "hint": "ausfallen (intr.)",
+    "back": "the power briefly went out",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "das WLAN spinnt schon wieder",
+    "hint": "spinnen (ugs.)",
+    "back": "the Wi-Fi is acting up again",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "ich muss meinen Ausweis verlängern lassen",
+    "hint": "verlängern lassen",
+    "back": "I need to get my ID renewed",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "beim Amt dauert es immer ewig",
+    "hint": "das Amt (n.)",
+    "back": "at the government office it always takes forever",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "ich habe alle Unterlagen beisammen",
+    "hint": "beisammen haben",
+    "back": "I've got all the documents together",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "darauf gewähren sie zwei Jahre Garantie",
+    "hint": "gewähren (+ Akk)",
+    "back": "they offer a two-year warranty on that",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "ich möchte das gern umtauschen",
+    "hint": "umtauschen (+ Akk)",
+    "back": "I'd like to exchange this",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "haben Sie den Kassenbon noch?",
+    "hint": "der Kassenbon (m.)",
+    "back": "do you still have the receipt?",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "das lässt sich problemlos rückgängig machen",
+    "hint": "rückgängig machen",
+    "back": "that can easily be undone",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "ich ziehe nächsten Monat um",
+    "hint": "umziehen (intr.)",
+    "back": "I'm moving house next month",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "wir sind noch mitten im Umzugschaos",
+    "hint": "der Umzug (m.)",
+    "back": "we're still in the middle of moving chaos",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "ich fühle mich hier pudelwohl",
+    "hint": "sich pudelwohl fühlen",
+    "back": "I feel completely at home / cozy here",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "die Nachbarn sind sehr zuvorkommend",
+    "hint": "zuvorkommend (adj.)",
+    "back": "the neighbors are very courteous / obliging",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "es zieht hier ganz schön",
+    "hint": "ziehen (unpers.)",
+    "back": "it's quite drafty in here",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "ich lüfte mal kurz durch",
+    "hint": "durchlüften (intr.)",
+    "back": "I'll air out the room real quick",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "vergiss nicht, den Herd auszumachen",
+    "hint": "ausmachen (+ Akk)",
+    "back": "don't forget to turn off the stove",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "das habe ich komplett übersehen",
+    "hint": "übersehen (+ Akk)",
+    "back": "I completely overlooked that",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "mir läuft schon das Wasser im Mund zusammen",
+    "hint": "Redewendung",
+    "back": "my mouth is already watering",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "das schmeckt hervorragend",
+    "hint": "hervorragend (adj.)",
+    "back": "that tastes outstanding",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "es ist ein bisschen fade gewürzt",
+    "hint": "fade (adj.)",
+    "back": "it's seasoned a bit blandly",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "ich bin pappsatt",
+    "hint": "pappsatt (adj.)",
+    "back": "I'm completely stuffed",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "geht das auf mich heute?",
+    "hint": "auf jemanden gehen",
+    "back": "can I get this / is this on me today?",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "wir teilen uns die Rechnung",
+    "hint": "sich etwas teilen",
+    "back": "we're splitting the bill",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "ich hätte gern noch einen Nachschlag",
+    "hint": "der Nachschlag (m.)",
+    "back": "I'd love a second helping",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "wir sollten lieber vorab reservieren",
+    "hint": "vorab (adv.)",
+    "back": "we'd better reserve in advance",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "der Laden ist immer brechend voll",
+    "hint": "brechend voll",
+    "back": "the place is always packed",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "das Café ist ein echter Geheimtipp",
+    "hint": "der Geheimtipp (m.)",
+    "back": "this café is a real hidden gem",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "ich habe Lust auf etwas Herzhaftes",
+    "hint": "herzhaft (adj.)",
+    "back": "I'm in the mood for something savory",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "lass uns mal wieder essen gehen",
+    "hint": "essen gehen",
+    "back": "let's go out to eat again sometime",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "wir haben die Gegend auf eigene Faust erkundet",
+    "hint": "auf eigene Faust",
+    "back": "we explored the area on our own",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "die Aussicht hat uns den Atem geraubt",
+    "hint": "den Atem rauben (+ Dat)",
+    "back": "the view took our breath away",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "das Wetter hat uns einen Strich durch die Rechnung gemacht",
+    "hint": "einen Strich durch die Rechnung machen",
+    "back": "the weather ruined our plans",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "ich reise am liebsten mit leichtem Gepäck",
+    "hint": "das Gepäck (n.)",
+    "back": "I prefer traveling light",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "wir haben den Anschluss knapp verpasst",
+    "hint": "den Anschluss verpassen",
+    "back": "we narrowly missed our connection",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "der Flug wurde kurzfristig gestrichen",
+    "hint": "streichen (+ Akk)",
+    "back": "the flight was canceled at short notice",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "ich muss mich erstmal akklimatisieren",
+    "hint": "sich akklimatisieren",
+    "back": "I need to acclimatize / get used to it first",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "es lohnt sich, früh aufzubrechen",
+    "hint": "aufbrechen (intr.)",
+    "back": "it's worth setting off early",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "wir sind ziemlich weit ab vom Schuss",
+    "hint": "ab vom Schuss",
+    "back": "we're pretty far off the beaten track",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "die Stadt hat ihren ganz eigenen Charme",
+    "hint": "der Charme (m.)",
+    "back": "the city has its very own charm",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "ich komme immer wieder gern hierher",
+    "hint": "immer wieder",
+    "back": "I love coming back here again and again",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "wir haben die Seele baumeln lassen",
+    "hint": "die Seele baumeln lassen",
+    "back": "we really unwound / let our minds wander",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "der Ausflug hat sich echt gelohnt",
+    "hint": "der Ausflug (m.)",
+    "back": "the day trip was really worth it",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "ich habe mir einen Sonnenbrand geholt",
+    "hint": "sich etwas holen",
+    "back": "I got myself a sunburn",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "es regnet in Strömen",
+    "hint": "in Strömen regnen",
+    "back": "it's pouring rain",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "es ist eisig kalt draußen",
+    "hint": "eisig (adj.)",
+    "back": "it's freezing cold outside",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "zieh dich lieber warm an",
+    "hint": "sich warm anziehen",
+    "back": "you'd better dress warmly",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "komm gut nach Hause",
+    "hint": "gut nach Hause kommen",
+    "back": "get home safely",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "ich verstehe nur Bahnhof",
+    "hint": "nur Bahnhof verstehen",
+    "back": "it's all Greek to me / I don't understand a word",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "das ist nicht mein Bier",
+    "hint": "nicht jemandes Bier sein",
+    "back": "that's none of my business",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "jetzt mal Butter bei die Fische",
+    "hint": "Redewendung",
+    "back": "let's cut to the chase / get real",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "da liegt der Hund begraben",
+    "hint": "Redewendung",
+    "back": "that's the crux of the matter",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "er redet um den heißen Brei herum",
+    "hint": "um den heißen Brei herumreden",
+    "back": "he's beating around the bush",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "wir sitzen alle im selben Boot",
+    "hint": "im selben Boot sitzen",
+    "back": "we're all in the same boat",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "ich stehe gerade auf dem Schlauch",
+    "hint": "auf dem Schlauch stehen",
+    "back": "I'm drawing a blank / not getting it",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "das ist Schnee von gestern",
+    "hint": "Schnee von gestern",
+    "back": "that's old news / water under the bridge",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "du malst wieder den Teufel an die Wand",
+    "hint": "den Teufel an die Wand malen",
+    "back": "you're imagining the worst-case scenario again",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "lass die Kirche mal im Dorf",
+    "hint": "die Kirche im Dorf lassen",
+    "back": "don't exaggerate / keep things in proportion",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "das war ein Schuss in den Ofen",
+    "hint": "ein Schuss in den Ofen",
+    "back": "that was a complete flop",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "ich habe zwei linke Hände",
+    "hint": "zwei linke Hände haben",
+    "back": "I'm all thumbs / clumsy with crafts",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "er hat den Bogen raus",
+    "hint": "den Bogen raushaben",
+    "back": "he's got the hang of it",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "das geht runter wie Öl",
+    "hint": "runtergehen wie Öl",
+    "back": "that's music to my ears / feels great to hear",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "sie nimmt kein Blatt vor den Mund",
+    "hint": "kein Blatt vor den Mund nehmen",
+    "back": "she doesn't mince words",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "er fällt mir ständig ins Wort",
+    "hint": "ins Wort fallen (+ Dat)",
+    "back": "he keeps interrupting me",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "ich drücke mal ein Auge zu",
+    "hint": "ein Auge zudrücken",
+    "back": "I'll turn a blind eye this time",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "das passt wie die Faust aufs Auge",
+    "hint": "Redewendung",
+    "back": "that fits like a glove (or clashes completely)",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "auf keinen Fall die Flinte ins Korn werfen",
+    "hint": "die Flinte ins Korn werfen",
+    "back": "never throw in the towel",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "aller Anfang ist schwer",
+    "hint": "Sprichwort",
+    "back": "the beginning is always the hardest",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "Übung macht den Meister",
+    "hint": "Sprichwort",
+    "back": "practice makes perfect",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "das ist nur ein Tropfen auf den heißen Stein",
+    "hint": "Redewendung",
+    "back": "that's just a drop in the ocean",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "er macht aus einer Mücke einen Elefanten",
+    "hint": "Redewendung",
+    "back": "he's making a mountain out of a molehill",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "ich bin mit meinem Latein am Ende",
+    "hint": "mit seinem Latein am Ende sein",
+    "back": "I'm at my wits' end",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "das bringt das Fass zum Überlaufen",
+    "hint": "das Fass zum Überlaufen bringen",
+    "back": "that's the last straw",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "wir müssen in den sauren Apfel beißen",
+    "hint": "in den sauren Apfel beißen",
+    "back": "we have to bite the bullet",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "das steht noch in den Sternen",
+    "hint": "in den Sternen stehen",
+    "back": "that's still up in the air / anyone's guess",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "ich will dir nicht zu nahe treten",
+    "hint": "zu nahe treten (+ Dat)",
+    "back": "I don't mean to offend / overstep",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "sie hat alle Hände voll zu tun",
+    "hint": "alle Hände voll zu tun haben",
+    "back": "she has her hands full",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "das liegt auf der Hand",
+    "hint": "auf der Hand liegen",
+    "back": "that's obvious / plain to see",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "er hat ein dickes Fell",
+    "hint": "ein dickes Fell haben",
+    "back": "he's thick-skinned",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "ich lasse es darauf ankommen",
+    "hint": "es darauf ankommen lassen",
+    "back": "I'll take my chances / let's see what happens",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "das war knapp daneben",
+    "hint": "knapp daneben",
+    "back": "that was a close miss",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "alles hat seine zwei Seiten",
+    "hint": "zwei Seiten haben",
+    "back": "there are two sides to everything",
+    "deck": "German B2-C1 Expressions"
+  },
+  {
+    "front": "Ende gut, alles gut",
+    "hint": "Sprichwort",
+    "back": "all's well that ends well",
+    "deck": "German B2-C1 Expressions"
+  }
+]
