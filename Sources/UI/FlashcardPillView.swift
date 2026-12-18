@@ -58,7 +58,7 @@ public struct FlashcardPillView: View {
             Color.clear
             content
         }
-        .frame(width: 440, height: 158, alignment: .top)
+        .frame(width: 544, height: 188, alignment: .top)
     }
 
     @ViewBuilder
@@ -70,11 +70,12 @@ public struct FlashcardPillView: View {
         case .front(let card):
             pillContainer {
                 VStack(alignment: .leading, spacing: 6) {
-                    HStack(alignment: .center, spacing: 8) {
+                    HStack(alignment: .top, spacing: 8) {
                         Text(card.front)
-                            .font(.system(size: 24, weight: .semibold))
+                            .font(.system(size: 21, weight: .semibold))
                             .foregroundStyle(.white)
                             .lineLimit(2)
+                            .fixedSize(horizontal: false, vertical: true)
                         Spacer(minLength: 8)
                         sessionBadge
                         if viewModel.isHovered {
@@ -103,19 +104,19 @@ public struct FlashcardPillView: View {
 
         case .revealed(let card):
             pillContainer {
-                HStack(alignment: .center, spacing: 14) {
-                    VStack(alignment: .leading, spacing: 6) {
-                        HStack(alignment: .firstTextBaseline, spacing: 8) {
-                            Text(card.front)
-                                .font(.system(size: 22, weight: .semibold))
-                                .foregroundStyle(.white)
+                HStack(alignment: .center, spacing: 16) {
+                    VStack(alignment: .leading, spacing: 5) {
+                        Text(card.front)
+                            .font(.system(size: 19, weight: .semibold))
+                            .foregroundStyle(.white)
+                            .lineLimit(2)
+                            .fixedSize(horizontal: false, vertical: true)
+
+                        if !card.hint.isEmpty {
+                            Text(card.hint)
+                                .font(.system(size: 13, weight: .medium))
+                                .foregroundStyle(Color.white.opacity(0.58))
                                 .lineLimit(1)
-                            if !card.hint.isEmpty {
-                                Text(card.hint)
-                                    .font(.system(size: 15, weight: .regular))
-                                    .foregroundStyle(Color.white.opacity(0.62))
-                                    .lineLimit(1)
-                            }
                         }
 
                         Text(card.back)
@@ -123,11 +124,12 @@ public struct FlashcardPillView: View {
                             .foregroundStyle(Color.white.opacity(0.92))
                             .lineLimit(3)
                             .fixedSize(horizontal: false, vertical: true)
+                            .padding(.top, 2)
                     }
 
                     Spacer(minLength: 4)
 
-                    VStack(alignment: .trailing, spacing: 6) {
+                    VStack(alignment: .trailing, spacing: 8) {
                         sessionBadge
                         HStack(spacing: 10) {
                             actionCircleButton(
@@ -152,20 +154,13 @@ public struct FlashcardPillView: View {
 
         case .feedback(let card, let rating, let subtitle, _):
             pillContainer {
-                HStack(alignment: .center, spacing: 12) {
-                    VStack(alignment: .leading, spacing: 6) {
-                        HStack(alignment: .firstTextBaseline, spacing: 8) {
-                            Text(card.front)
-                                .font(.system(size: 20, weight: .semibold))
-                                .foregroundStyle(.white)
-                                .lineLimit(1)
-                            if !card.hint.isEmpty {
-                                Text(card.hint)
-                                    .font(.system(size: 15, weight: .regular))
-                                    .foregroundStyle(Color.white.opacity(0.58))
-                                    .lineLimit(1)
-                            }
-                        }
+                HStack(alignment: .center, spacing: 14) {
+                    VStack(alignment: .leading, spacing: 5) {
+                        Text(card.front)
+                            .font(.system(size: 18, weight: .semibold))
+                            .foregroundStyle(.white)
+                            .lineLimit(2)
+                            .fixedSize(horizontal: false, vertical: true)
 
                         Text(subtitle)
                             .font(.system(size: 14, weight: .regular))
@@ -211,9 +206,9 @@ public struct FlashcardPillView: View {
 
     private func pillContainer<Content: View>(@ViewBuilder _ inner: () -> Content) -> some View {
         inner()
-            .padding(.horizontal, 20)
+            .padding(.horizontal, 22)
             .padding(.vertical, 16)
-            .frame(width: 416, alignment: .leading)
+            .frame(width: 520, alignment: .leading)
             .background(
                 RoundedRectangle(cornerRadius: 24, style: .continuous)
                     .fill(Color(red: 0.11, green: 0.13, blue: 0.17).opacity(0.96))

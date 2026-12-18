@@ -183,7 +183,7 @@ public final class FloatingPanelController {
         if panel != nil { return }
 
         let hosting = NSHostingView(rootView: FlashcardPillView(viewModel: viewModel))
-        hosting.frame = NSRect(x: 0, y: 0, width: 440, height: 158)
+        hosting.frame = NSRect(x: 0, y: 0, width: 544, height: 188)
 
         let p = NonActivatingPanel(
             contentRect: hosting.frame,
