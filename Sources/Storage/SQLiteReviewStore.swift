@@ -349,6 +349,28 @@ public final class SQLiteReviewStore: ReviewStore, @unchecked Sendable {
         }
     }
 
+    public func nextUpcomingLearningDueAt(now: Int64, horizonSeconds: Int64) throws -> Int64? {
+        try queue.sync {
+            let sql = """
+            SELECT MIN(due_at)
+            FROM cards
+            WHERE state IN ('learning', 'relearning')
+              AND due_at > ?
+              AND due_at <= ?;
+            """
+            var stmt: OpaquePointer?
+            try prepareLocked(sql, &stmt)
+            defer { sqlite3_finalize(stmt) }
+
+            sqlite3_bind_int64(stmt, 1, now)
+            sqlite3_bind_int64(stmt, 2, now + horizonSeconds)
+            if sqlite3_step(stmt) == SQLITE_ROW, sqlite3_column_type(stmt, 0) != SQLITE_NULL {
+                return sqlite3_column_int64(stmt, 0)
+            }
+            return nil
+        }
+    }
+
     public func submitReview(cardId: Int64, rating: Rating, now: Int64) throws -> ReviewOutcome {
         try queue.sync {
             guard let previous = try getCardLocked(id: cardId) else {

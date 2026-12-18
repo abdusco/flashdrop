@@ -34,6 +34,7 @@ public protocol ReviewStore: Sendable {
     func resetCard(id: Int64, now: Int64) throws -> Card?
 
     func nextDueCard(now: Int64) throws -> Card?
+    func nextUpcomingLearningDueAt(now: Int64, horizonSeconds: Int64) throws -> Int64?
     func submitReview(cardId: Int64, rating: Rating, now: Int64) throws -> ReviewOutcome
     func undoReview(snapshot: ReviewSnapshot) throws -> Card
     func stats(now: Int64) throws -> CollectionStats

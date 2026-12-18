@@ -13,6 +13,8 @@ public final class AppController: NSObject, NSApplicationDelegate {
     private var statusItem: NSStatusItem!
     private var statsMenuItem: NSMenuItem!
     private var schedulerTimer: Timer?
+    private var learningTimer: Timer?
+    private var pendingLearningPopup: Bool = false
 
     public func applicationDidFinishLaunching(_ notification: Notification) {
         do {
@@ -39,9 +41,20 @@ public final class AppController: NSObject, NSApplicationDelegate {
             store: store,
             onReviewFinished: { [weak self] in
                 self?.refreshMenuState()
+                self?.scheduleLearningFollowUp()
             },
             onVisibilityChanged: { [weak self] visible in
-                self?.hotkeyManager.setPopupActive(visible)
+                guard let self = self else { return }
+                self.hotkeyManager.setPopupActive(visible)
+                if !visible && self.pendingLearningPopup {
+                    self.pendingLearningPopup = false
+                    DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) { [weak self] in
+                        guard let self = self, !self.panelController.isVisible else { return }
+                        self.refreshMenuState()
+                        _ = self.panelController.startSession(count: self.settings.cardsPerSession)
+                        self.scheduleLearningFollowUp()
+                    }
+                }
             }
         )
 
@@ -54,6 +67,7 @@ public final class AppController: NSObject, NSApplicationDelegate {
         setupStatusBar()
         refreshMenuState()
         rescheduleTimer()
+        scheduleLearningFollowUp()
 
         DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) { [weak self] in
             guard let self = self, !self.panelController.isVisible else { return }
@@ -63,6 +77,7 @@ public final class AppController: NSObject, NSApplicationDelegate {
 
     public func applicationWillTerminate(_ notification: Notification) {
         schedulerTimer?.invalidate()
+        learningTimer?.invalidate()
         httpServer?.stop()
     }
 
@@ -103,6 +118,7 @@ public final class AppController: NSObject, NSApplicationDelegate {
             onCollectionChanged: { [weak self] in
                 Task { @MainActor [weak self] in
                     self?.refreshMenuState()
+                    self?.scheduleLearningFollowUp()
                 }
             },
             onSettingsChanged: { [weak self] updated in
@@ -214,6 +230,32 @@ public final class AppController: NSObject, NSApplicationDelegate {
                 if !self.panelController.isVisible {
                     _ = self.panelController.startSession(count: self.settings.cardsPerSession)
                 }
+            }
+        }
+    }
+
+    /// Schedules a one-shot timer for the soonest upcoming learning/relearning card (e.g. 1m or 10m)
+    /// so short-term SRS steps pop up on time even when the periodic interval is longer or paused.
+    private func scheduleLearningFollowUp() {
+        learningTimer?.invalidate()
+        learningTimer = nil
+
+        let now = Int64(Date().timeIntervalSince1970)
+        guard let nextDue = try? store.nextUpcomingLearningDueAt(now: now, horizonSeconds: 15 * 60) else {
+            return
+        }
+
+        let delay = TimeInterval(max(1, nextDue - now))
+        learningTimer = Timer.scheduledTimer(withTimeInterval: delay, repeats: false) { [weak self] _ in
+            Task { @MainActor [weak self] in
+                guard let self = self else { return }
+                self.refreshMenuState()
+                if self.panelController.isVisible {
+                    self.pendingLearningPopup = true
+                } else {
+                    _ = self.panelController.startSession(count: self.settings.cardsPerSession)
+                }
+                self.scheduleLearningFollowUp()
             }
         }
     }
