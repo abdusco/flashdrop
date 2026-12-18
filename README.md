@@ -63,4 +63,4 @@ All decks, cards, review history, and settings are stored locally in a single SQ
 ~/Library/Application Support/FlashDrop/flashdrop.db
 ```
 
-You can jump straight to it via the menu bar → **Show Database in Finder**.
+You can jump straight to it via **Settings…** (`⌘,`) → **Show in Finder**.

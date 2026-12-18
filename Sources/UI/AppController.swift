@@ -28,6 +28,7 @@ public final class AppController: NSObject, NSApplicationDelegate {
         hotkeyManager = HotkeyManager()
         settingsController = SettingsWindowController(
             initialSettings: settings,
+            databaseURL: store.databaseURL,
             onSave: { [weak self] updated in
                 guard let self = self else { return }
                 let saved = (try? self.store.saveSettings(updated)) ?? updated
@@ -35,6 +36,10 @@ public final class AppController: NSObject, NSApplicationDelegate {
             },
             onRecordingChanged: { [weak self] recording in
                 self?.hotkeyManager.setSuspended(recording)
+            },
+            onRevealDatabase: { [weak self] in
+                guard let self = self else { return }
+                NSWorkspace.shared.activateFileViewerSelecting([self.store.databaseURL])
             }
         )
         panelController = FloatingPanelController(
@@ -192,12 +197,6 @@ public final class AppController: NSObject, NSApplicationDelegate {
 
         menu.addItem(.separator())
 
-        let dbFolderItem = NSMenuItem(title: "Show Database in Finder", action: #selector(openDatabaseFolderClicked), keyEquivalent: "")
-        dbFolderItem.target = self
-        menu.addItem(dbFolderItem)
-
-        menu.addItem(.separator())
-
         let quitItem = NSMenuItem(title: "Quit FlashDrop", action: #selector(quitClicked), keyEquivalent: "q")
         quitItem.target = self
         menu.addItem(quitItem)
@@ -278,10 +277,6 @@ public final class AppController: NSObject, NSApplicationDelegate {
 
     @objc private func openSettingsClicked() {
         settingsController.show()
-    }
-
-    @objc private func openDatabaseFolderClicked() {
-        NSWorkspace.shared.activateFileViewerSelecting([store.databaseURL])
     }
 
     @objc private func quitClicked() {

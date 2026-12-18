@@ -1,6 +1,27 @@
 import AppKit
 import SwiftUI
 
+public enum SettingsTab: String, CaseIterable, Identifiable {
+    case general
+    case shortcuts
+
+    public var id: String { rawValue }
+
+    public var title: String {
+        switch self {
+        case .general: return "General"
+        case .shortcuts: return "Shortcuts"
+        }
+    }
+
+    public var symbolName: String {
+        switch self {
+        case .general: return "slider.horizontal.3"
+        case .shortcuts: return "command"
+        }
+    }
+}
+
 public enum HotkeyField: String, CaseIterable, Identifiable {
     case trigger
     case reveal
@@ -14,45 +35,92 @@ public enum HotkeyField: String, CaseIterable, Identifiable {
         switch self {
         case .trigger: return "Trigger Review Popup"
         case .reveal: return "Reveal Answer"
-        case .again: return "Mark Again (✕)"
-        case .good: return "Mark Good (✓)"
-        case .undo: return "Undo Review (↺)"
+        case .again: return "Mark Again"
+        case .good: return "Mark Good"
+        case .undo: return "Undo Review"
         }
     }
 
     public var subtitle: String {
         switch self {
         case .trigger: return "Global shortcut from any app"
-        case .reveal: return "Active while popup shows front"
-        case .again: return "Active while popup is revealed"
-        case .good: return "Active while popup is revealed"
-        case .undo: return "Active during post-review feedback"
+        case .reveal: return "While popup shows front"
+        case .again: return "While popup is revealed"
+        case .good: return "While popup is revealed"
+        case .undo: return "During post-review feedback"
+        }
+    }
+
+    public var symbolName: String {
+        switch self {
+        case .trigger: return "bolt.fill"
+        case .reveal: return "eye.fill"
+        case .again: return "xmark"
+        case .good: return "checkmark"
+        case .undo: return "arrow.uturn.backward"
+        }
+    }
+
+    public var tint: Color {
+        switch self {
+        case .trigger: return .blue
+        case .reveal: return .indigo
+        case .again: return .red
+        case .good: return .green
+        case .undo: return .orange
         }
     }
 }
 
 @MainActor
 final class SettingsViewModel: ObservableObject {
+    @Published var selectedTab: SettingsTab = .general
     @Published var settings: AppSettings
     @Published var recordingField: HotkeyField?
     @Published var statusNote: String?
 
+    let databaseURL: URL
     private let onSave: (AppSettings) -> Void
     private let onRecordingChanged: (Bool) -> Void
+    private let onRevealDatabase: () -> Void
     private var keyMonitor: Any?
 
     init(
         initial: AppSettings,
+        databaseURL: URL,
         onSave: @escaping (AppSettings) -> Void,
-        onRecordingChanged: @escaping (Bool) -> Void
+        onRecordingChanged: @escaping (Bool) -> Void,
+        onRevealDatabase: @escaping () -> Void
     ) {
         self.settings = initial.normalized()
+        self.databaseURL = databaseURL
         self.onSave = onSave
         self.onRecordingChanged = onRecordingChanged
+        self.onRevealDatabase = onRevealDatabase
+    }
+
+    var displayDatabasePath: String {
+        let home = NSHomeDirectory()
+        let full = databaseURL.path
+        if full.hasPrefix(home) {
+            return "~" + full.dropFirst(home.count)
+        }
+        return full
+    }
+
+    func revealDatabase() {
+        onRevealDatabase()
     }
 
     func sync(with external: AppSettings) {
         self.settings = external.normalized()
+    }
+
+    func selectTab(_ tab: SettingsTab) {
+        if tab != .shortcuts {
+            stopRecording()
+        }
+        selectedTab = tab
     }
 
     func updateReminderInterval(_ minutes: Int) {
@@ -94,7 +162,7 @@ final class SettingsViewModel: ObservableObject {
         settings.againHotkey = defaults.againHotkey
         settings.goodHotkey = defaults.goodHotkey
         settings.undoHotkey = defaults.undoHotkey
-        statusNote = "Default hotkeys restored"
+        statusNote = "Default shortcuts restored"
         persist()
     }
 
@@ -199,10 +267,9 @@ final class SettingsViewModel: ObservableObject {
         case 103: return "F11"
         case 111: return "F12"
         default:
-            let cleaned = (fallbackCharacters ?? "")
+            return (fallbackCharacters ?? "")
                 .trimmingCharacters(in: .whitespacesAndNewlines)
                 .uppercased()
-            return cleaned
         }
     }
 }
@@ -220,140 +287,296 @@ struct SettingsView: View {
     ]
 
     var body: some View {
-        Form {
-            Section("Review Schedule") {
-                VStack(alignment: .leading, spacing: 8) {
-                    HStack {
-                        Text("Interval")
-                            .fontWeight(.medium)
-                        Spacer()
-                        Text(formatIntervalMinutes(viewModel.settings.reminderIntervalMinutes))
-                            .fontWeight(.semibold)
-                            .monospacedDigit()
-                            .foregroundStyle(viewModel.settings.reminderIntervalMinutes == 0 ? .secondary : .primary)
-                    }
+        VStack(spacing: 0) {
+            tabBar
+            Divider()
 
-                    Slider(
-                        value: Binding(
-                            get: { Double(min(120, viewModel.settings.reminderIntervalMinutes)) },
-                            set: { viewModel.updateReminderInterval(Int($0.rounded())) }
-                        ),
-                        in: 0...120,
-                        step: 5
-                    )
-                    .labelsHidden()
-
-                    HStack(spacing: 6) {
-                        ForEach(intervalPresets, id: \.minutes) { preset in
-                            let isSelected = viewModel.settings.reminderIntervalMinutes == preset.minutes
-                            if isSelected {
-                                Button(preset.label) {
-                                    viewModel.updateReminderInterval(preset.minutes)
-                                }
-                                .buttonStyle(.borderedProminent)
-                                .controlSize(.mini)
-                            } else {
-                                Button(preset.label) {
-                                    viewModel.updateReminderInterval(preset.minutes)
-                                }
-                                .buttonStyle(.bordered)
-                                .controlSize(.mini)
-                            }
-                        }
-                        Spacer()
-                    }
+            Group {
+                switch viewModel.selectedTab {
+                case .general:
+                    generalTab
+                case .shortcuts:
+                    shortcutsTab
                 }
-                .padding(.vertical, 2)
-
-                VStack(alignment: .leading, spacing: 8) {
-                    HStack {
-                        Text("Cards per Popup Session")
-                            .fontWeight(.medium)
-                        Spacer()
-                        Text("\(viewModel.settings.cardsPerSession) \(viewModel.settings.cardsPerSession == 1 ? "card" : "cards")")
-                            .fontWeight(.semibold)
-                            .monospacedDigit()
-                    }
-
-                    Slider(
-                        value: Binding(
-                            get: { Double(viewModel.settings.cardsPerSession) },
-                            set: { viewModel.updateCardsPerSession(Int($0.rounded())) }
-                        ),
-                        in: 1...10,
-                        step: 1
-                    )
-                    .labelsHidden()
-
-                    HStack {
-                        Text("1 card")
-                        Spacer()
-                        Text("10 cards")
-                    }
-                    .font(.caption2)
-                    .foregroundStyle(.secondary)
-                }
-                .padding(.vertical, 2)
             }
+            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
+        }
+        .frame(width: 520, height: 436)
+        .background(Color(nsColor: .windowBackgroundColor))
+    }
 
-            Section("Custom Hotkeys") {
-                ForEach(HotkeyField.allCases) { field in
-                    HStack(spacing: 10) {
-                        VStack(alignment: .leading, spacing: 2) {
-                            Text(field.title)
-                                .fontWeight(.medium)
-                            Text(field.subtitle)
-                                .font(.caption)
-                                .foregroundStyle(.secondary)
-                        }
-                        Spacer(minLength: 12)
-
-                        Button {
-                            viewModel.toggleRecording(field)
-                        } label: {
-                            Text(
-                                viewModel.recordingField == field
-                                    ? "Press shortcut…"
-                                    : (viewModel.binding(for: field)?.display ?? "Not set")
-                            )
-                            .font(.system(size: 12, weight: .medium))
-                            .frame(width: 118)
-                        }
-                        .buttonStyle(.bordered)
-                        .tint(viewModel.recordingField == field ? .accentColor : .secondary)
-                        .controlSize(.small)
-
-                        Button {
-                            viewModel.setBinding(nil, for: field)
-                        } label: {
-                            Image(systemName: "xmark.circle.fill")
-                                .font(.system(size: 14))
-                                .foregroundStyle(.secondary)
-                        }
-                        .buttonStyle(.plain)
-                        .disabled(viewModel.binding(for: field) == nil)
-                        .opacity(viewModel.binding(for: field) == nil ? 0.25 : 1.0)
-                        .help("Clear shortcut")
+    private var tabBar: some View {
+        HStack(spacing: 6) {
+            ForEach(SettingsTab.allCases) { tab in
+                let isSelected = viewModel.selectedTab == tab
+                Button {
+                    viewModel.selectTab(tab)
+                } label: {
+                    HStack(spacing: 6) {
+                        Image(systemName: tab.symbolName)
+                            .font(.system(size: 12, weight: .semibold))
+                        Text(tab.title)
+                            .font(.system(size: 13, weight: .medium))
                     }
-                    .padding(.vertical, 1)
+                    .padding(.horizontal, 14)
+                    .padding(.vertical, 6)
+                    .background(
+                        RoundedRectangle(cornerRadius: 8, style: .continuous)
+                            .fill(isSelected ? Color.accentColor.opacity(0.18) : Color.clear)
+                    )
+                    .overlay(
+                        RoundedRectangle(cornerRadius: 8, style: .continuous)
+                            .stroke(isSelected ? Color.accentColor.opacity(0.45) : Color.clear, lineWidth: 1)
+                    )
+                    .foregroundStyle(isSelected ? Color.primary : Color.secondary)
                 }
-
-                HStack {
-                    Text(viewModel.statusNote ?? "Changes apply immediately.")
-                        .font(.caption)
-                        .foregroundStyle(.secondary)
-                    Spacer()
-                    Button("Reset Defaults") {
-                        viewModel.resetDefaultHotkeys()
-                    }
-                    .controlSize(.small)
-                }
-                .padding(.top, 2)
+                .buttonStyle(.plain)
             }
         }
-        .formStyle(.grouped)
-        .scrollDisabled(true)
-        .frame(width: 520, height: 615)
+        .padding(.vertical, 10)
+        .frame(maxWidth: .infinity)
+    }
+
+    private var generalTab: some View {
+        VStack(alignment: .leading, spacing: 18) {
+            settingsCard(title: "Review Schedule") {
+                VStack(alignment: .leading, spacing: 14) {
+                    // Interval row
+                    VStack(alignment: .leading, spacing: 8) {
+                        HStack(spacing: 10) {
+                            iconBadge(systemName: "clock.fill", tint: .blue)
+                            VStack(alignment: .leading, spacing: 1) {
+                                Text("Interval")
+                                    .font(.system(size: 13, weight: .semibold))
+                                Text("How often review popups appear")
+                                    .font(.system(size: 11))
+                                    .foregroundStyle(.secondary)
+                            }
+                            Spacer()
+                            valuePill(
+                                formatIntervalMinutes(viewModel.settings.reminderIntervalMinutes),
+                                muted: viewModel.settings.reminderIntervalMinutes == 0
+                            )
+                        }
+
+                        Slider(
+                            value: Binding(
+                                get: { Double(min(120, viewModel.settings.reminderIntervalMinutes)) },
+                                set: { viewModel.updateReminderInterval(Int($0.rounded())) }
+                            ),
+                            in: 0...120,
+                            step: 5
+                        )
+                        .labelsHidden()
+
+                        HStack(spacing: 6) {
+                            ForEach(intervalPresets, id: \.minutes) { preset in
+                                let isSelected = viewModel.settings.reminderIntervalMinutes == preset.minutes
+                                Button {
+                                    viewModel.updateReminderInterval(preset.minutes)
+                                } label: {
+                                    Text(preset.label)
+                                        .font(.system(size: 11, weight: .medium))
+                                        .frame(maxWidth: .infinity)
+                                        .padding(.vertical, 4)
+                                        .background(
+                                            RoundedRectangle(cornerRadius: 6, style: .continuous)
+                                                .fill(isSelected ? Color.accentColor : Color.primary.opacity(0.06))
+                                        )
+                                        .foregroundStyle(isSelected ? Color.white : Color.secondary)
+                                }
+                                .buttonStyle(.plain)
+                            }
+                        }
+                    }
+
+                    Divider()
+
+                    // Cards per session row
+                    VStack(alignment: .leading, spacing: 8) {
+                        HStack(spacing: 10) {
+                            iconBadge(systemName: "rectangle.stack.fill", tint: .indigo)
+                            VStack(alignment: .leading, spacing: 1) {
+                                Text("Cards per Popup Session")
+                                    .font(.system(size: 13, weight: .semibold))
+                                Text("Cards reviewed in one go before hiding")
+                                    .font(.system(size: 11))
+                                    .foregroundStyle(.secondary)
+                            }
+                            Spacer()
+                            valuePill(
+                                "\(viewModel.settings.cardsPerSession) \(viewModel.settings.cardsPerSession == 1 ? "card" : "cards")",
+                                muted: false
+                            )
+                        }
+
+                        Slider(
+                            value: Binding(
+                                get: { Double(viewModel.settings.cardsPerSession) },
+                                set: { viewModel.updateCardsPerSession(Int($0.rounded())) }
+                            ),
+                            in: 1...10,
+                            step: 1
+                        )
+                        .labelsHidden()
+
+                        HStack {
+                            Text("1 card")
+                            Spacer()
+                            Text("5 cards")
+                            Spacer()
+                            Text("10 cards")
+                        }
+                        .font(.system(size: 10))
+                        .foregroundStyle(.secondary)
+                    }
+                }
+            }
+
+            settingsCard(title: "Storage") {
+                HStack(spacing: 10) {
+                    iconBadge(systemName: "cylinder.split.1x2.fill", tint: .teal)
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text("SQLite Database")
+                            .font(.system(size: 13, weight: .semibold))
+                        Text(viewModel.displayDatabasePath)
+                            .font(.system(size: 11, design: .monospaced))
+                            .foregroundStyle(.secondary)
+                            .lineLimit(1)
+                            .truncationMode(.middle)
+                    }
+                    Spacer(minLength: 10)
+                    Button {
+                        viewModel.revealDatabase()
+                    } label: {
+                        Label("Show in Finder", systemImage: "folder")
+                            .font(.system(size: 12, weight: .medium))
+                    }
+                    .buttonStyle(.bordered)
+                    .controlSize(.small)
+                }
+            }
+        }
+        .padding(20)
+    }
+
+    private var shortcutsTab: some View {
+        VStack(alignment: .leading, spacing: 14) {
+            settingsCard(title: "Custom Hotkeys") {
+                VStack(spacing: 0) {
+                    ForEach(Array(HotkeyField.allCases.enumerated()), id: \.element.id) { index, field in
+                        if index > 0 {
+                            Divider()
+                                .padding(.vertical, 8)
+                        }
+                        HStack(spacing: 10) {
+                            iconBadge(systemName: field.symbolName, tint: field.tint)
+                            VStack(alignment: .leading, spacing: 1) {
+                                Text(field.title)
+                                    .font(.system(size: 13, weight: .semibold))
+                                Text(field.subtitle)
+                                    .font(.system(size: 11))
+                                    .foregroundStyle(.secondary)
+                            }
+                            Spacer(minLength: 10)
+
+                            let isRecording = viewModel.recordingField == field
+                            let binding = viewModel.binding(for: field)
+
+                            Button {
+                                viewModel.toggleRecording(field)
+                            } label: {
+                                Text(isRecording ? "Press shortcut…" : (binding?.display ?? "Not set"))
+                                    .font(.system(size: 12, weight: .medium, design: binding != nil && !isRecording ? .rounded : .default))
+                                    .foregroundStyle(isRecording ? Color.accentColor : (binding != nil ? Color.primary : Color.secondary))
+                                    .frame(width: 116)
+                                    .padding(.vertical, 5)
+                                    .background(
+                                        RoundedRectangle(cornerRadius: 7, style: .continuous)
+                                            .fill(isRecording ? Color.accentColor.opacity(0.14) : Color.primary.opacity(0.06))
+                                    )
+                                    .overlay(
+                                        RoundedRectangle(cornerRadius: 7, style: .continuous)
+                                            .stroke(isRecording ? Color.accentColor : Color.primary.opacity(0.12), lineWidth: 1)
+                                    )
+                            }
+                            .buttonStyle(.plain)
+
+                            Button {
+                                viewModel.setBinding(nil, for: field)
+                            } label: {
+                                Image(systemName: "xmark.circle.fill")
+                                    .font(.system(size: 14))
+                                    .foregroundStyle(.secondary)
+                            }
+                            .buttonStyle(.plain)
+                            .disabled(binding == nil)
+                            .opacity(binding == nil ? 0.22 : 0.85)
+                            .help("Clear shortcut")
+                        }
+                    }
+                }
+            }
+
+            HStack {
+                Text(viewModel.statusNote ?? "Popup hotkeys only activate while a flashcard is visible.")
+                    .font(.system(size: 11))
+                    .foregroundStyle(.secondary)
+                Spacer()
+                Button("Reset Defaults") {
+                    viewModel.resetDefaultHotkeys()
+                }
+                .buttonStyle(.bordered)
+                .controlSize(.small)
+            }
+            .padding(.horizontal, 2)
+        }
+        .padding(20)
+    }
+
+    private func settingsCard<Content: View>(title: String, @ViewBuilder content: () -> Content) -> some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Text(title)
+                .font(.system(size: 12, weight: .semibold))
+                .foregroundStyle(.secondary)
+                .padding(.leading, 4)
+
+            content()
+                .padding(14)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .background(
+                    RoundedRectangle(cornerRadius: 12, style: .continuous)
+                        .fill(Color.primary.opacity(0.045))
+                )
+                .overlay(
+                    RoundedRectangle(cornerRadius: 12, style: .continuous)
+                        .stroke(Color.primary.opacity(0.08), lineWidth: 1)
+                )
+        }
+    }
+
+    private func iconBadge(systemName: String, tint: Color) -> some View {
+        Image(systemName: systemName)
+            .font(.system(size: 12, weight: .semibold))
+            .foregroundStyle(tint)
+            .frame(width: 26, height: 26)
+            .background(
+                RoundedRectangle(cornerRadius: 7, style: .continuous)
+                    .fill(tint.opacity(0.16))
+            )
+    }
+
+    private func valuePill(_ text: String, muted: Bool) -> some View {
+        Text(text)
+            .font(.system(size: 12, weight: .semibold))
+            .monospacedDigit()
+            .foregroundStyle(muted ? Color.secondary : Color.primary)
+            .padding(.horizontal, 9)
+            .padding(.vertical, 3)
+            .background(
+                Capsule()
+                    .fill(Color.primary.opacity(0.07))
+            )
     }
 
     private func formatIntervalMinutes(_ minutes: Int) -> String {
@@ -372,13 +595,17 @@ public final class SettingsWindowController: NSObject, NSWindowDelegate {
 
     public init(
         initialSettings: AppSettings,
+        databaseURL: URL,
         onSave: @escaping (AppSettings) -> Void,
-        onRecordingChanged: @escaping (Bool) -> Void
+        onRecordingChanged: @escaping (Bool) -> Void,
+        onRevealDatabase: @escaping () -> Void
     ) {
         self.viewModel = SettingsViewModel(
             initial: initialSettings,
+            databaseURL: databaseURL,
             onSave: onSave,
-            onRecordingChanged: onRecordingChanged
+            onRecordingChanged: onRecordingChanged,
+            onRevealDatabase: onRevealDatabase
         )
         super.init()
     }
