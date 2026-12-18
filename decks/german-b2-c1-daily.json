@@ -1,0 +1,1802 @@
+[
+  {
+    "front": "Bescheid sagen",
+    "hint": "+ Dat",
+    "back": "to let someone know",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "Bescheid wissen",
+    "hint": "über + Akk",
+    "back": "to know about / be in the know",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "eine Frage stellen",
+    "hint": "+ Dat",
+    "back": "to ask a question",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "eine Antwort geben",
+    "hint": "+ Dat · auf + Akk",
+    "back": "to give an answer",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "zur Sprache bringen",
+    "hint": "+ Akk",
+    "back": "to bring up / broach a topic",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "zur Sprache kommen",
+    "hint": "intr.",
+    "back": "to come up in conversation",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "auf den Punkt bringen",
+    "hint": "+ Akk",
+    "back": "to sum up / get to the heart of",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "auf den Punkt kommen",
+    "hint": "intr.",
+    "back": "to get to the point",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "ins Gespräch kommen",
+    "hint": "mit + Dat",
+    "back": "to strike up a conversation",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "ein Gespräch führen",
+    "hint": "mit + Dat",
+    "back": "to have / hold a conversation",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "zu Wort kommen",
+    "hint": "intr.",
+    "back": "to get a chance to speak",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "ins Wort fallen",
+    "hint": "+ Dat",
+    "back": "to interrupt someone",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "das Wort ergreifen",
+    "hint": "intr.",
+    "back": "to take the floor / start speaking",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "ein Versprechen geben",
+    "hint": "+ Dat",
+    "back": "to make a promise",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "ein Versprechen halten",
+    "hint": "intr.",
+    "back": "to keep a promise",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "ein Versprechen brechen",
+    "hint": "intr.",
+    "back": "to break a promise",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "einen Vorschlag machen",
+    "hint": "+ Dat",
+    "back": "to make a suggestion",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "einen Rat geben",
+    "hint": "+ Dat",
+    "back": "to give advice",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "um Rat fragen",
+    "hint": "+ Akk",
+    "back": "to ask for advice",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "Kritik üben",
+    "hint": "an + Dat",
+    "back": "to criticize",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "Lob aussprechen",
+    "hint": "+ Dat · für + Akk",
+    "back": "to express praise",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "Dank aussprechen",
+    "hint": "+ Dat · für + Akk",
+    "back": "to express gratitude",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "ein Kompliment machen",
+    "hint": "+ Dat",
+    "back": "to pay someone a compliment",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "einen Vorwurf machen",
+    "hint": "+ Dat",
+    "back": "to reproach / blame someone",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "eine Ausrede finden",
+    "hint": "für + Akk",
+    "back": "to find an excuse",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "eine Erklärung abgeben",
+    "hint": "zu + Dat",
+    "back": "to give an explanation / statement",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "Auskunft geben",
+    "hint": "über + Akk",
+    "back": "to provide information",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "Auskunft einholen",
+    "hint": "über + Akk",
+    "back": "to gather / obtain information",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "einen Hinweis geben",
+    "hint": "auf + Akk",
+    "back": "to give a hint / tip",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "eine Mitteilung machen",
+    "hint": "+ Dat",
+    "back": "to inform / give notice",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "auf dem Laufenden halten",
+    "hint": "+ Akk",
+    "back": "to keep someone posted / updated",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "auf dem Laufenden bleiben",
+    "hint": "intr.",
+    "back": "to stay up to date",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "ein Missverständnis klären",
+    "hint": "intr.",
+    "back": "to clear up a misunderstanding",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "einen Witz reißen",
+    "hint": "über + Akk",
+    "back": "to crack a joke",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "ein Geheimnis bewahren",
+    "hint": "intr.",
+    "back": "to keep a secret",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "ein Geheimnis verraten",
+    "hint": "+ Dat",
+    "back": "to give away a secret",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "einen Eindruck hinterlassen",
+    "hint": "bei + Dat",
+    "back": "to leave an impression",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "den Eindruck erwecken",
+    "hint": "als ob",
+    "back": "to give the impression",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "einen Eindruck gewinnen",
+    "hint": "von + Dat",
+    "back": "to get an impression of",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "Stellung nehmen",
+    "hint": "zu + Dat",
+    "back": "to comment on / take a stance",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "die Meinung äußern",
+    "hint": "zu + Dat",
+    "back": "to voice one's opinion",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "die Meinung ändern",
+    "hint": "intr.",
+    "back": "to change one's mind",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "Verständnis zeigen",
+    "hint": "für + Akk",
+    "back": "to show understanding for",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "Verständnis haben",
+    "hint": "für + Akk",
+    "back": "to understand / be sympathetic to",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "ein Urteil fällen",
+    "hint": "über + Akk",
+    "back": "to pass judgment on",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "eine Entscheidung treffen",
+    "hint": "über + Akk",
+    "back": "to make a decision",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "einen Entschluss fassen",
+    "hint": "intr.",
+    "back": "to make up one's mind / resolve",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "in Betracht ziehen",
+    "hint": "+ Akk",
+    "back": "to take into consideration",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "in Erwägung ziehen",
+    "hint": "+ Akk",
+    "back": "to consider / contemplate",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "in Frage stellen",
+    "hint": "+ Akk",
+    "back": "to call into question",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "in Frage kommen",
+    "hint": "für + Akk",
+    "back": "to be an option / come into question",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "außer Frage stehen",
+    "hint": "intr.",
+    "back": "to be beyond question",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "außer Acht lassen",
+    "hint": "+ Akk",
+    "back": "to disregard / ignore",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "eine Rolle spielen",
+    "hint": "bei + Dat",
+    "back": "to play a role / matter",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "Wert legen",
+    "hint": "auf + Akk",
+    "back": "to attach importance to",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "in Kauf nehmen",
+    "hint": "+ Akk",
+    "back": "to accept as a trade-off / put up with",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "einen Kompromiss eingehen",
+    "hint": "mit + Dat",
+    "back": "to make a compromise",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "einen Kompromiss finden",
+    "hint": "intr.",
+    "back": "to find a compromise",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "eine Lösung finden",
+    "hint": "für + Akk",
+    "back": "to find a solution",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "einen Ausweg suchen",
+    "hint": "aus + Dat",
+    "back": "to look for a way out",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "ein Problem lösen",
+    "hint": "intr.",
+    "back": "to solve a problem",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "ein Problem angehen",
+    "hint": "intr.",
+    "back": "to tackle a problem",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "auf ein Problem stoßen",
+    "hint": "intr.",
+    "back": "to run into a problem",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "einen Fehler begehen",
+    "hint": "intr.",
+    "back": "to commit a mistake",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "einen Fehler eingestehen",
+    "hint": "intr.",
+    "back": "to admit a mistake",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "die Schuld geben",
+    "hint": "+ Dat · an + Dat",
+    "back": "to blame someone for",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "die Schuld tragen",
+    "hint": "an + Dat",
+    "back": "to be to blame for",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "Verantwortung übernehmen",
+    "hint": "für + Akk",
+    "back": "to take responsibility for",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "Verantwortung tragen",
+    "hint": "für + Akk",
+    "back": "to bear responsibility for",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "den Überblick behalten",
+    "hint": "über + Akk",
+    "back": "to keep track / stay on top of things",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "den Überblick verlieren",
+    "hint": "über + Akk",
+    "back": "to lose track / lose sight of",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "sich ein Bild machen",
+    "hint": "von + Dat",
+    "back": "to get a picture / form an idea of",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "sich Gedanken machen",
+    "hint": "über + Akk",
+    "back": "to think about / worry about",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "sich den Kopf zerbrechen",
+    "hint": "über + Akk",
+    "back": "to rack one's brains over",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "auf eine Idee kommen",
+    "hint": "intr.",
+    "back": "to come up with an idea",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "einen Gedanken fassen",
+    "hint": "intr.",
+    "back": "to form a thought",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "einen Plan schmieden",
+    "hint": "intr.",
+    "back": "to hatch / forge a plan",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "einen Plan umsetzen",
+    "hint": "intr.",
+    "back": "to put a plan into action",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "ein Ziel verfolgen",
+    "hint": "intr.",
+    "back": "to pursue a goal",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "ein Ziel erreichen",
+    "hint": "intr.",
+    "back": "to reach a goal",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "ein Risiko eingehen",
+    "hint": "intr.",
+    "back": "to take a risk",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "ein Risiko ausschließen",
+    "hint": "intr.",
+    "back": "to rule out a risk",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "einen Versuch wagen",
+    "hint": "intr.",
+    "back": "to give it a try / venture an attempt",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "eine Wahl treffen",
+    "hint": "zwischen + Dat",
+    "back": "to make a choice",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "den Vorzug geben",
+    "hint": "+ Dat",
+    "back": "to prefer / give preference to",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "einen Vergleich ziehen",
+    "hint": "zwischen + Dat",
+    "back": "to draw a comparison",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "einen Unterschied machen",
+    "hint": "zwischen + Dat",
+    "back": "to make a difference",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "einen Zusammenhang sehen",
+    "hint": "zwischen + Dat",
+    "back": "to see a connection",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "Zweifel hegen",
+    "hint": "an + Dat",
+    "back": "to harbor doubts about",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "Klarheit schaffen",
+    "hint": "über + Akk",
+    "back": "to create clarity / clear things up",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "auf die Nerven gehen",
+    "hint": "+ Dat",
+    "back": "to get on someone's nerves",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "die Nerven behalten",
+    "hint": "intr.",
+    "back": "to keep one's cool / nerve",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "die Nerven verlieren",
+    "hint": "intr.",
+    "back": "to lose one's cool / panic",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "die Geduld verlieren",
+    "hint": "mit + Dat",
+    "back": "to lose patience",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "die Fassung bewahren",
+    "hint": "intr.",
+    "back": "to keep one's composure",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "aus der Fassung geraten",
+    "hint": "intr.",
+    "back": "to lose one's composure",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "zur Ruhe kommen",
+    "hint": "intr.",
+    "back": "to calm down / get some rest",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "aus der Ruhe bringen",
+    "hint": "+ Akk",
+    "back": "to rattle / unsettle someone",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "unter Druck stehen",
+    "hint": "intr.",
+    "back": "to be under pressure",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "unter Druck setzen",
+    "hint": "+ Akk",
+    "back": "to put someone under pressure",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "Druck abbauen",
+    "hint": "intr.",
+    "back": "to relieve stress / pressure",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "sich Sorgen machen",
+    "hint": "um + Akk",
+    "back": "to worry about",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "Angst haben",
+    "hint": "vor + Dat",
+    "back": "to be afraid of",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "Angst einjagen",
+    "hint": "+ Dat",
+    "back": "to scare / frighten someone",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "Mut machen",
+    "hint": "+ Dat",
+    "back": "to encourage someone",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "den Mut verlieren",
+    "hint": "intr.",
+    "back": "to lose courage / heart",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "Hoffnung schöpfen",
+    "hint": "aus + Dat",
+    "back": "to gain / draw hope",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "die Hoffnung aufgeben",
+    "hint": "intr.",
+    "back": "to give up hope",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "Freude bereiten",
+    "hint": "+ Dat",
+    "back": "to bring joy to someone",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "einen Gefallen tun",
+    "hint": "+ Dat",
+    "back": "to do someone a favor",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "Rücksicht nehmen",
+    "hint": "auf + Akk",
+    "back": "to be considerate of",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "Mitleid haben",
+    "hint": "mit + Dat",
+    "back": "to feel sorry for / pity",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "Ärger bekommen",
+    "hint": "mit + Dat",
+    "back": "to get into trouble with",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "Ärger vermeiden",
+    "hint": "intr.",
+    "back": "to avoid trouble",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "Wut abbauen",
+    "hint": "intr.",
+    "back": "to let off steam / work off anger",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "einen Schreck bekommen",
+    "hint": "intr.",
+    "back": "to get a fright / startle",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "einen Korb bekommen",
+    "hint": "von + Dat",
+    "back": "to get turned down / rejected",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "Sehnsucht haben",
+    "hint": "nach + Dat",
+    "back": "to long for / miss deeply",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "Heimweh haben",
+    "hint": "nach + Dat",
+    "back": "to be homesick",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "Lust bekommen",
+    "hint": "auf + Akk",
+    "back": "to get in the mood / develop a craving for",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "die Lust verlieren",
+    "hint": "an + Dat",
+    "back": "to lose interest in",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "gute Laune haben",
+    "hint": "intr.",
+    "back": "to be in a good mood",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "die Laune verderben",
+    "hint": "+ Dat",
+    "back": "to spoil someone's mood",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "einen klaren Kopf behalten",
+    "hint": "intr.",
+    "back": "to keep a clear head",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "den Kopf hängen lassen",
+    "hint": "intr.",
+    "back": "to feel down / mope",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "neue Kraft tanken",
+    "hint": "intr.",
+    "back": "to recharge one's batteries",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "an seine Grenzen stoßen",
+    "hint": "intr.",
+    "back": "to hit one's limits",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "über seinen Schatten springen",
+    "hint": "intr.",
+    "back": "to overcome one's own hesitation / pride",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "ein schlechtes Gewissen haben",
+    "hint": "wegen + Gen",
+    "back": "to feel guilty about",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "auf andere Gedanken kommen",
+    "hint": "intr.",
+    "back": "to take one's mind off things",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "Kontakt aufnehmen",
+    "hint": "mit + Dat",
+    "back": "to get in touch with",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "Kontakt halten",
+    "hint": "zu + Dat",
+    "back": "to stay in touch with",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "den Kontakt abbrechen",
+    "hint": "zu + Dat",
+    "back": "to cut off contact with",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "Bekanntschaft machen",
+    "hint": "mit + Dat",
+    "back": "to make the acquaintance of",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "Freundschaft schließen",
+    "hint": "mit + Dat",
+    "back": "to make friends with",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "Vertrauen fassen",
+    "hint": "zu + Dat",
+    "back": "to build / place trust in",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "Vertrauen schenken",
+    "hint": "+ Dat",
+    "back": "to trust someone",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "das Vertrauen missbrauchen",
+    "hint": "+ Gen",
+    "back": "to abuse someone's trust",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "Respekt zollen",
+    "hint": "+ Dat",
+    "back": "to pay respect to",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "Anerkennung finden",
+    "hint": "bei + Dat",
+    "back": "to gain recognition",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "Abschied nehmen",
+    "hint": "von + Dat",
+    "back": "to say goodbye to",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "Gesellschaft leisten",
+    "hint": "+ Dat",
+    "back": "to keep someone company",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "einen Besuch abstatten",
+    "hint": "+ Dat",
+    "back": "to pay someone a visit",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "eine Einladung annehmen",
+    "hint": "intr.",
+    "back": "to accept an invitation",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "eine Einladung ausschlagen",
+    "hint": "intr.",
+    "back": "to turn down an invitation",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "Hilfe leisten",
+    "hint": "+ Dat",
+    "back": "to lend help / render assistance",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "Hilfe in Anspruch nehmen",
+    "hint": "intr.",
+    "back": "to make use of help",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "Unterstützung bieten",
+    "hint": "+ Dat",
+    "back": "to offer support",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "Beistand leisten",
+    "hint": "+ Dat",
+    "back": "to stand by / assist someone",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "im Stich lassen",
+    "hint": "+ Akk",
+    "back": "to let someone down / leave in the lurch",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "aus dem Weg gehen",
+    "hint": "+ Dat",
+    "back": "to avoid someone",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "über den Weg laufen",
+    "hint": "+ Dat",
+    "back": "to bump into someone",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "einen Streit schlichten",
+    "hint": "intr.",
+    "back": "to settle / mediate an argument",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "einen Streit vom Zaun brechen",
+    "hint": "intr.",
+    "back": "to pick a fight",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "Frieden schließen",
+    "hint": "mit + Dat",
+    "back": "to make peace with",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "sich Mühe geben",
+    "hint": "mit + Dat",
+    "back": "to make an effort",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "jemandem den Rücken stärken",
+    "hint": "+ Dat",
+    "back": "to have someone's back",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "jemandem unter die Arme greifen",
+    "hint": "+ Dat",
+    "back": "to give someone a helping hand",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "ein Auge zudrücken",
+    "hint": "bei + Dat",
+    "back": "to turn a blind eye",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "ein offenes Ohr haben",
+    "hint": "für + Akk",
+    "back": "to have a listening ear",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "einen guten Draht haben",
+    "hint": "zu + Dat",
+    "back": "to have a good rapport with",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "auf Gegenliebe stoßen",
+    "hint": "bei + Dat",
+    "back": "to meet with approval / be well received",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "auf Ablehnung stoßen",
+    "hint": "bei + Dat",
+    "back": "to meet with rejection",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "einen bleibenden Eindruck machen",
+    "hint": "auf + Akk",
+    "back": "to make a lasting impression",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "Aufmerksamkeit schenken",
+    "hint": "+ Dat",
+    "back": "to pay attention to",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "eine Aufgabe übernehmen",
+    "hint": "intr.",
+    "back": "to take on a task",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "eine Aufgabe erledigen",
+    "hint": "intr.",
+    "back": "to complete a task",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "Prioritäten setzen",
+    "hint": "intr.",
+    "back": "to set priorities",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "Überstunden machen",
+    "hint": "intr.",
+    "back": "to work overtime",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "Feierabend machen",
+    "hint": "intr.",
+    "back": "to call it a day / finish work",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "Urlaub nehmen",
+    "hint": "intr.",
+    "back": "to take vacation / time off",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "einen Antrag stellen",
+    "hint": "auf + Akk",
+    "back": "to submit an application",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "einen Auftrag erteilen",
+    "hint": "+ Dat",
+    "back": "to place an order / commission",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "einen Auftrag ausführen",
+    "hint": "intr.",
+    "back": "to carry out an order / job",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "eine Frist einhalten",
+    "hint": "intr.",
+    "back": "to meet a deadline",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "eine Frist verpassen",
+    "hint": "intr.",
+    "back": "to miss a deadline",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "eine Frist verlängern",
+    "hint": "intr.",
+    "back": "to extend a deadline",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "einen Termin vereinbaren",
+    "hint": "mit + Dat",
+    "back": "to schedule an appointment",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "einen Termin absagen",
+    "hint": "intr.",
+    "back": "to cancel an appointment",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "einen Termin verschieben",
+    "hint": "auf + Akk",
+    "back": "to reschedule an appointment",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "einen Termin wahrnehmen",
+    "hint": "intr.",
+    "back": "to keep / attend an appointment",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "eine Besprechung abhalten",
+    "hint": "intr.",
+    "back": "to hold a meeting",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "ein Protokoll führen",
+    "hint": "intr.",
+    "back": "to take minutes (at a meeting)",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "einen Bericht erstatten",
+    "hint": "über + Akk",
+    "back": "to give a report on",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "Fortschritte machen",
+    "hint": "bei + Dat",
+    "back": "to make progress",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "Erfolg haben",
+    "hint": "mit + Dat",
+    "back": "to succeed with",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "einen Erfolg erzielen",
+    "hint": "intr.",
+    "back": "to achieve a success",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "einen Rückschlag erleiden",
+    "hint": "intr.",
+    "back": "to suffer a setback",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "Erfahrung sammeln",
+    "hint": "in + Dat",
+    "back": "to gain experience",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "Kenntnisse erwerben",
+    "hint": "in + Dat",
+    "back": "to acquire skills / knowledge",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "Kenntnisse auffrischen",
+    "hint": "intr.",
+    "back": "to brush up on knowledge",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "eine Stelle antreten",
+    "hint": "intr.",
+    "back": "to start a new job / position",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "eine Stelle ausschreiben",
+    "hint": "intr.",
+    "back": "to advertise a job opening",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "eine Bewerbung einreichen",
+    "hint": "bei + Dat",
+    "back": "to submit a job application",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "einen Vertrag abschließen",
+    "hint": "mit + Dat",
+    "back": "to sign / enter into a contract",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "einen Vertrag kündigen",
+    "hint": "intr.",
+    "back": "to terminate a contract",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "ein Gehalt verhandeln",
+    "hint": "intr.",
+    "back": "to negotiate a salary",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "einen Beitrag leisten",
+    "hint": "zu + Dat",
+    "back": "to make a contribution to",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "die Initiative ergreifen",
+    "hint": "intr.",
+    "back": "to take the initiative",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "die Leitung übernehmen",
+    "hint": "+ Gen",
+    "back": "to take charge / assume leadership",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "den Ton angeben",
+    "hint": "in + Dat",
+    "back": "to set the tone / call the shots",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "am Ball bleiben",
+    "hint": "intr.",
+    "back": "to stay on the ball / keep at it",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "auf Hochtouren laufen",
+    "hint": "intr.",
+    "back": "to be running at full speed",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "in Betrieb nehmen",
+    "hint": "+ Akk",
+    "back": "to put into operation / launch",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "außer Betrieb setzen",
+    "hint": "+ Akk",
+    "back": "to take out of service / shut down",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "Geld sparen",
+    "hint": "für + Akk",
+    "back": "to save money",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "Geld ausgeben",
+    "hint": "für + Akk",
+    "back": "to spend money on",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "Geld anlegen",
+    "hint": "in + Dat",
+    "back": "to invest money",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "Geld abheben",
+    "hint": "von + Dat",
+    "back": "to withdraw money",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "Geld überweisen",
+    "hint": "+ Dat",
+    "back": "to transfer money",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "Schulden machen",
+    "hint": "intr.",
+    "back": "to get into debt",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "Schulden abbauen",
+    "hint": "intr.",
+    "back": "to pay down debt",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "eine Rechnung begleichen",
+    "hint": "intr.",
+    "back": "to settle / pay a bill",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "eine Rechnung ausstellen",
+    "hint": "+ Dat",
+    "back": "to issue an invoice / bill",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "einen Kredit aufnehmen",
+    "hint": "bei + Dat",
+    "back": "to take out a loan",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "Kosten decken",
+    "hint": "intr.",
+    "back": "to cover costs",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "Kosten senken",
+    "hint": "intr.",
+    "back": "to cut / reduce costs",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "einen Rabatt gewähren",
+    "hint": "+ Dat",
+    "back": "to grant a discount",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "ein Schnäppchen machen",
+    "hint": "intr.",
+    "back": "to get a bargain",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "ein Angebot einholen",
+    "hint": "bei + Dat",
+    "back": "to get a quote / offer",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "ein Angebot annehmen",
+    "hint": "intr.",
+    "back": "to accept an offer",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "eine Bestellung aufgeben",
+    "hint": "intr.",
+    "back": "to place an order",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "eine Bestellung stornieren",
+    "hint": "intr.",
+    "back": "to cancel an order",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "eine Beschwerde einreichen",
+    "hint": "bei + Dat",
+    "back": "to file a complaint",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "Garantie geben",
+    "hint": "auf + Akk",
+    "back": "to give a warranty on",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "in Anspruch nehmen",
+    "hint": "+ Akk",
+    "back": "to make use of / avail oneself of",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "zur Verfügung stehen",
+    "hint": "+ Dat",
+    "back": "to be available",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "zur Verfügung stellen",
+    "hint": "+ Dat + Akk",
+    "back": "to make available / provide",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "einen Vergleich anstellen",
+    "hint": "zwischen + Dat",
+    "back": "to make a comparison",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "eine Versicherung abschließen",
+    "hint": "für + Akk",
+    "back": "to take out insurance",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "einen Schaden melden",
+    "hint": "+ Dat",
+    "back": "to report damage (to insurance)",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "Schadenersatz fordern",
+    "hint": "von + Dat",
+    "back": "to claim compensation / damages",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "Ordnung schaffen",
+    "hint": "in + Dat",
+    "back": "to tidy up / bring order",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "Ordnung halten",
+    "hint": "intr.",
+    "back": "to keep things tidy",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "den Haushalt führen",
+    "hint": "intr.",
+    "back": "to run the household",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "Einkäufe erledigen",
+    "hint": "intr.",
+    "back": "to do the grocery shopping",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "Vorräte anlegen",
+    "hint": "intr.",
+    "back": "to stock up on supplies",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "Strom sparen",
+    "hint": "intr.",
+    "back": "to save electricity",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "einen Umzug planen",
+    "hint": "intr.",
+    "back": "to plan a move (house)",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "Besorgungen machen",
+    "hint": "intr.",
+    "back": "to run errands",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "sich Zeit nehmen",
+    "hint": "für + Akk",
+    "back": "to take time for",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "Zeit verbringen",
+    "hint": "mit + Dat",
+    "back": "to spend time with",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "Zeit verschwenden",
+    "hint": "mit + Dat",
+    "back": "to waste time on",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "Zeit gewinnen",
+    "hint": "durch + Akk",
+    "back": "to gain / buy time",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "in Eile sein",
+    "hint": "intr.",
+    "back": "to be in a hurry",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "eine Pause einlegen",
+    "hint": "intr.",
+    "back": "to take a break",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "einen Gang runterschalten",
+    "hint": "intr.",
+    "back": "to slow down / take it down a notch",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "eine Gewohnheit ablegen",
+    "hint": "intr.",
+    "back": "to break a habit",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "sich etwas zur Gewohnheit machen",
+    "hint": "intr.",
+    "back": "to make a habit of something",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "Sport treiben",
+    "hint": "intr.",
+    "back": "to do sports / exercise",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "sich in Form halten",
+    "hint": "intr.",
+    "back": "to stay in shape",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "auf die Ernährung achten",
+    "hint": "intr.",
+    "back": "to watch one's diet",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "eine Diät machen",
+    "hint": "intr.",
+    "back": "to go on a diet",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "Gewicht verlieren",
+    "hint": "intr.",
+    "back": "to lose weight",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "Gewicht zulegen",
+    "hint": "intr.",
+    "back": "to put on weight",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "frische Luft schnappen",
+    "hint": "intr.",
+    "back": "to get some fresh air",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "einen Spaziergang machen",
+    "hint": "intr.",
+    "back": "to go for a walk",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "einen Ausflug machen",
+    "hint": "intr.",
+    "back": "to go on a day trip / excursion",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "eine Reise antreten",
+    "hint": "intr.",
+    "back": "to set off on a trip",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "einen Flug buchen",
+    "hint": "intr.",
+    "back": "to book a flight",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "den Anschluss verpassen",
+    "hint": "intr.",
+    "back": "to miss a connection",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "Verspätung haben",
+    "hint": "intr.",
+    "back": "to be delayed / running late",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "in Stau geraten",
+    "hint": "intr.",
+    "back": "to get stuck in traffic",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "eine Erkältung bekommen",
+    "hint": "intr.",
+    "back": "to catch a cold",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "sich eine Auszeit nehmen",
+    "hint": "von + Dat",
+    "back": "to take some time out",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "Schlaf nachholen",
+    "hint": "intr.",
+    "back": "to catch up on sleep",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "einen Arzt aufsuchen",
+    "hint": "intr.",
+    "back": "to see / consult a doctor",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "ein Rezept ausstellen",
+    "hint": "+ Dat",
+    "back": "to write a prescription",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "Medikamente einnehmen",
+    "hint": "intr.",
+    "back": "to take medication",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "wieder auf die Beine kommen",
+    "hint": "intr.",
+    "back": "to get back on one's feet",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "in Gang setzen",
+    "hint": "+ Akk",
+    "back": "to set in motion / get going",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "in Gang kommen",
+    "hint": "intr.",
+    "back": "to get underway / get going",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "zum Abschluss bringen",
+    "hint": "+ Akk",
+    "back": "to bring to a close / wrap up",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "zu Ende gehen",
+    "hint": "intr.",
+    "back": "to come to an end",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "in Kraft treten",
+    "hint": "intr.",
+    "back": "to take effect / come into force",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "außer Kraft setzen",
+    "hint": "+ Akk",
+    "back": "to suspend / invalidate",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "eine Wirkung zeigen",
+    "hint": "intr.",
+    "back": "to take effect / show results",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "Einfluss nehmen",
+    "hint": "auf + Akk",
+    "back": "to exert influence on",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "Einfluss haben",
+    "hint": "auf + Akk",
+    "back": "to have an influence on",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "Folgen haben",
+    "hint": "für + Akk",
+    "back": "to have consequences for",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "in Bewegung bleiben",
+    "hint": "intr.",
+    "back": "to stay active / keep moving",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "in Vergessenheit geraten",
+    "hint": "intr.",
+    "back": "to fall into oblivion / be forgotten",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "in Verlegenheit bringen",
+    "hint": "+ Akk",
+    "back": "to embarrass / put on the spot",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "in Schwierigkeiten geraten",
+    "hint": "intr.",
+    "back": "to get into trouble / difficulties",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "in Gefahr bringen",
+    "hint": "+ Akk",
+    "back": "to put in danger / endanger",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "in Sicherheit bringen",
+    "hint": "+ Akk",
+    "back": "to bring to safety",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "auf den Grund gehen",
+    "hint": "+ Dat",
+    "back": "to get to the bottom of",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "auf die Spur kommen",
+    "hint": "+ Dat",
+    "back": "to track down / get onto the trail of",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "zu Gesicht bekommen",
+    "hint": "+ Akk",
+    "back": "to catch sight of / get to see",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "zu Ohren kommen",
+    "hint": "+ Dat",
+    "back": "to come to someone's ears / hear about",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "unter Beweis stellen",
+    "hint": "+ Akk",
+    "back": "to prove / demonstrate",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "einen Beweis liefern",
+    "hint": "für + Akk",
+    "back": "to provide proof of",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "auf Widerstand stoßen",
+    "hint": "intr.",
+    "back": "to meet with resistance",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "auf Zustimmung stoßen",
+    "hint": "intr.",
+    "back": "to meet with approval",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "in Erfüllung gehen",
+    "hint": "intr.",
+    "back": "to come true",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "einen Schlussstrich ziehen",
+    "hint": "unter + Akk",
+    "back": "to draw a line under / put an end to",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "Rechnung tragen",
+    "hint": "+ Dat",
+    "back": "to take into account / accommodate",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "Anwendung finden",
+    "hint": "in + Dat",
+    "back": "to be applied / put to use",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "einen Schritt wagen",
+    "hint": "intr.",
+    "back": "to take a bold step",
+    "deck": "German B2-C1 Daily"
+  },
+  {
+    "front": "Maßnahmen ergreifen",
+    "hint": "gegen + Akk",
+    "back": "to take measures against",
+    "deck": "German B2-C1 Daily"
+  }
+]
