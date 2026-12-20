@@ -22,7 +22,19 @@
       </div>
     </header>
 
-    <div class="toast" x-show="toastMessage" x-transition x-text="toastMessage" :class="{ 'toast-error': toastIsError }"></div>
+    <div
+      class="toast"
+      x-show="toastMessage"
+      x-cloak
+      x-transition:enter="fade-scale-enter"
+      x-transition:enter-start="fade-scale-start"
+      x-transition:enter-end="fade-scale-end"
+      x-transition:leave="fade-scale-leave"
+      x-transition:leave-start="fade-scale-end"
+      x-transition:leave-end="fade-scale-start"
+      x-text="toastMessage"
+      :class="{ 'toast-error': toastIsError }"
+    ></div>
 
     <section class="stats-grid">
       <div class="stat-card accent">
@@ -165,7 +177,17 @@
     </section>
 
     <!-- Floating Edit Dock -->
-    <div class="edit-dock" x-show="editDockOpen" x-transition>
+    <div
+      class="edit-dock"
+      x-show="editDockOpen"
+      x-cloak
+      x-transition:enter="fade-scale-enter"
+      x-transition:enter-start="fade-scale-start"
+      x-transition:enter-end="fade-scale-end"
+      x-transition:leave="fade-scale-leave"
+      x-transition:leave-start="fade-scale-end"
+      x-transition:leave-end="fade-scale-start"
+    >
       <div class="edit-dock-header">
         <span class="edit-dock-title" x-text="'Editing Card #' + editForm.id"></span>
         <span class="cell-muted">Esc to close</span>
@@ -207,7 +229,13 @@
     <div
       class="modal-backdrop"
       x-show="importModalOpen"
-      x-transition.opacity
+      x-cloak
+      x-transition:enter="fade-enter"
+      x-transition:enter-start="fade-start"
+      x-transition:enter-end="fade-end"
+      x-transition:leave="fade-leave"
+      x-transition:leave-start="fade-end"
+      x-transition:leave-end="fade-start"
       @click.self="importModalOpen = false"
       @paste="handleImportPaste($event)"
     >

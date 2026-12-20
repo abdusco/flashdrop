@@ -130,6 +130,50 @@ function flashDropApp() {
      */
     async init() {
       await Promise.all([this.loadHealth(), this.refreshAll()]);
+      await this.openEditFromRoute();
+    },
+
+    /**
+     * If the page was opened at `/cards/:id/edit` (e.g. from the floating pill's Option+Edit button),
+     * opens that card in the edit dock and scrolls its row into view.
+     * @returns {Promise<void>}
+     */
+    async openEditFromRoute() {
+      const match = window.location.pathname.match(/^\/cards\/(\d+)\/edit\/?$/);
+      if (!match) return;
+
+      const cardId = Number(match[1]);
+      if (!Number.isFinite(cardId) || cardId <= 0) {
+        this.syncUrlPath('/');
+        return;
+      }
+
+      let card = this.cards.find((c) => c.id === cardId);
+      if (!card) {
+        try {
+          card = await apiRequest(`/api/cards/${cardId}`);
+        } catch {
+          this.syncUrlPath('/');
+          this.showToast(`Card #${cardId} not found`, true);
+          return;
+        }
+      }
+
+      this.startEdit(card);
+      this.$nextTick(() => {
+        const row = document.querySelector('tr.row-editing');
+        row?.scrollIntoView({ block: 'center', behavior: 'smooth' });
+      });
+    },
+
+    /**
+     * Updates the browser URL path without reloading the page.
+     * @param {string} path - Target pathname (e.g. "/" or "/cards/1/edit").
+     */
+    syncUrlPath(path) {
+      if (window.history.replaceState && window.location.pathname !== path) {
+        window.history.replaceState({}, '', path);
+      }
     },
 
     /**
@@ -207,7 +251,10 @@ function flashDropApp() {
      * Closes any open overlay (floating Edit Dock or Bulk Import modal).
      */
     closeModals() {
-      this.editDockOpen = false;
+      if (this.editDockOpen) {
+        this.editDockOpen = false;
+        this.syncUrlPath('/');
+      }
       this.importModalOpen = false;
       this.importDragging = false;
     },
@@ -324,6 +371,7 @@ function flashDropApp() {
         deckId: String(card.deckId),
       };
       this.editDockOpen = true;
+      this.syncUrlPath(`/cards/${card.id}/edit`);
       this.$nextTick(() => {
         this.$refs.editFrontInput?.focus();
       });
@@ -361,6 +409,7 @@ function flashDropApp() {
           }
         }
         this.editDockOpen = false;
+        this.syncUrlPath('/');
         this.showToast('Card updated');
         await this.loadStats();
       } catch (err) {
@@ -376,6 +425,7 @@ function flashDropApp() {
     cancelEdit() {
       this.editDockOpen = false;
       this.editForm = { id: null, front: '', hint: '', back: '', deckId: '' };
+      this.syncUrlPath('/');
     },
 
     /**

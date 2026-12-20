@@ -60,6 +60,9 @@ public final class AppController: NSObject, NSApplicationDelegate {
                         self.scheduleLearningFollowUp()
                     }
                 }
+            },
+            onEditCard: { [weak self] card in
+                self?.openCardInEditor(cardId: card.id)
             }
         )
 
@@ -272,6 +275,15 @@ public final class AppController: NSObject, NSApplicationDelegate {
 
     @objc private func openWebUIClicked() {
         guard let url = httpServer?.baseURL else { return }
+        NSWorkspace.shared.open(url)
+    }
+
+    private func openCardInEditor(cardId: Int64) {
+        guard let baseURL = httpServer?.baseURL else { return }
+        let url = baseURL
+            .appendingPathComponent("cards")
+            .appendingPathComponent(String(cardId))
+            .appendingPathComponent("edit")
         NSWorkspace.shared.open(url)
     }
 

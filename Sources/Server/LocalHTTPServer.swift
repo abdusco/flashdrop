@@ -182,6 +182,9 @@ public final class LocalHTTPServer: @unchecked Sendable {
                 case "/vendor/alpine.min.js":
                     return serveStatic("vendor/alpine.min.js", contentType: "application/javascript; charset=utf-8")
                 default:
+                    if isCardEditPagePath(path) {
+                        return serveStatic("index.html", contentType: "text/html; charset=utf-8")
+                    }
                     break
                 }
             }
@@ -342,6 +345,14 @@ public final class LocalHTTPServer: @unchecked Sendable {
         } catch {
             return .json(status: 400, body: ["error": error.localizedDescription])
         }
+    }
+
+    private func isCardEditPagePath(_ path: String) -> Bool {
+        let segments = path.split(separator: "/")
+        return segments.count == 3
+            && segments[0] == "cards"
+            && Int64(segments[1]) != nil
+            && segments[2] == "edit"
     }
 
     private func serveStatic(_ relativePath: String, contentType: String) -> HTTPResponse {

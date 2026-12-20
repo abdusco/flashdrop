@@ -11,12 +11,14 @@ public final class FlashcardPillViewModel: ObservableObject {
 
     @Published public var phase: Phase = .hidden
     @Published public var isHovered: Bool = false
+    @Published public var isOptionHeld: Bool = false
     @Published public var dismissProgress: Double = 1.0
     @Published public var sessionIndex: Int = 1
     @Published public var sessionTotal: Int = 1
 
     public var onRate: ((Card, Rating) -> Void)?
     public var onUndo: ((ReviewSnapshot) -> Void)?
+    public var onEdit: ((Card) -> Void)?
     public var onDismiss: (() -> Void)?
 
     public init() {}
@@ -39,6 +41,10 @@ public final class FlashcardPillViewModel: ObservableObject {
         if case .feedback(_, _, _, let snapshot) = phase {
             onUndo?(snapshot)
         }
+    }
+
+    public func edit(_ card: Card) {
+        onEdit?(card)
     }
 
     public func dismiss() {
@@ -77,17 +83,8 @@ public struct FlashcardPillView: View {
                             .lineLimit(2)
                             .fixedSize(horizontal: false, vertical: true)
                         Spacer(minLength: 8)
-                        sessionBadge
-                        if viewModel.isHovered {
-                            Button(action: { viewModel.dismiss() }) {
-                                Image(systemName: "xmark")
-                                    .font(.system(size: 11, weight: .bold))
-                                    .foregroundStyle(.white.opacity(0.55))
-                                    .frame(width: 24, height: 24)
-                                    .background(Color.white.opacity(0.08), in: Circle())
-                            }
-                            .buttonStyle(.plain)
-                        }
+                        topRightUtilityCluster(card: card, showDismissOnHover: true)
+                            .padding(.top, 1)
                     }
 
                     Text("Click to reveal")
@@ -104,33 +101,35 @@ public struct FlashcardPillView: View {
 
         case .revealed(let card):
             pillContainer {
-                HStack(alignment: .center, spacing: 16) {
-                    VStack(alignment: .leading, spacing: 5) {
+                VStack(alignment: .leading, spacing: 6) {
+                    HStack(alignment: .top, spacing: 8) {
                         Text(card.front)
                             .font(.system(size: 19, weight: .semibold))
                             .foregroundStyle(.white)
                             .lineLimit(2)
                             .fixedSize(horizontal: false, vertical: true)
-
-                        if !card.hint.isEmpty {
-                            Text(card.hint)
-                                .font(.system(size: 13, weight: .medium))
-                                .foregroundStyle(Color.white.opacity(0.58))
-                                .lineLimit(1)
-                        }
-
-                        Text(card.back)
-                            .font(.system(size: 15, weight: .regular))
-                            .foregroundStyle(Color.white.opacity(0.92))
-                            .lineLimit(3)
-                            .fixedSize(horizontal: false, vertical: true)
-                            .padding(.top, 2)
+                        Spacer(minLength: 8)
+                        topRightUtilityCluster(card: card, showDismissOnHover: false)
                     }
 
-                    Spacer(minLength: 4)
+                    HStack(alignment: .bottom, spacing: 16) {
+                        VStack(alignment: .leading, spacing: 4) {
+                            if !card.hint.isEmpty {
+                                Text(card.hint)
+                                    .font(.system(size: 13, weight: .medium))
+                                    .foregroundStyle(Color.white.opacity(0.58))
+                                    .lineLimit(1)
+                            }
 
-                    VStack(alignment: .trailing, spacing: 8) {
-                        sessionBadge
+                            Text(card.back)
+                                .font(.system(size: 15, weight: .regular))
+                                .foregroundStyle(Color.white.opacity(0.92))
+                                .lineLimit(3)
+                                .fixedSize(horizontal: false, vertical: true)
+                        }
+
+                        Spacer(minLength: 4)
+
                         HStack(spacing: 10) {
                             actionCircleButton(
                                 systemName: "xmark",
@@ -154,42 +153,69 @@ public struct FlashcardPillView: View {
 
         case .feedback(let card, let rating, let subtitle, _):
             pillContainer {
-                HStack(alignment: .center, spacing: 14) {
-                    VStack(alignment: .leading, spacing: 5) {
+                VStack(alignment: .leading, spacing: 2) {
+                    HStack(alignment: .top, spacing: 8) {
                         Text(card.front)
                             .font(.system(size: 18, weight: .semibold))
                             .foregroundStyle(.white)
                             .lineLimit(2)
                             .fixedSize(horizontal: false, vertical: true)
+                        Spacer(minLength: 8)
+                        topRightUtilityCluster(card: card, showDismissOnHover: false)
+                    }
 
+                    HStack(alignment: .center, spacing: 12) {
                         Text(subtitle)
                             .font(.system(size: 14, weight: .regular))
                             .foregroundStyle(Color.white.opacity(0.68))
                             .lineLimit(1)
+
+                        Spacer(minLength: 4)
+
+                        Image(systemName: rating == .good ? "checkmark" : "arrow.triangle.2.circlepath")
+                            .font(.system(size: 15, weight: .bold))
+                            .foregroundStyle(
+                                rating == .good
+                                    ? Color(red: 0.22, green: 0.78, blue: 0.35)
+                                    : Color(red: 0.95, green: 0.27, blue: 0.25)
+                            )
+
+                        Button(action: { viewModel.triggerUndo() }) {
+                            Image(systemName: "arrow.uturn.backward")
+                                .font(.system(size: 15, weight: .semibold))
+                                .foregroundStyle(.white.opacity(0.88))
+                                .frame(width: 40, height: 40)
+                                .background(Color.white.opacity(0.12), in: Circle())
+                        }
+                        .buttonStyle(.plain)
+                        .help("Undo")
                     }
-
-                    Spacer(minLength: 4)
-
-                    Image(systemName: rating == .good ? "checkmark" : "arrow.triangle.2.circlepath")
-                        .font(.system(size: 16, weight: .bold))
-                        .foregroundStyle(
-                            rating == .good
-                                ? Color(red: 0.22, green: 0.78, blue: 0.35)
-                                : Color(red: 0.95, green: 0.27, blue: 0.25)
-                        )
-
-                    Button(action: { viewModel.triggerUndo() }) {
-                        Image(systemName: "arrow.uturn.backward")
-                            .font(.system(size: 14, weight: .semibold))
-                            .foregroundStyle(.white.opacity(0.88))
-                            .frame(width: 38, height: 38)
-                            .background(Color.white.opacity(0.12), in: Circle())
-                    }
-                    .buttonStyle(.plain)
-                    .help("Undo")
                 }
             }
         }
+    }
+
+    @ViewBuilder
+    private func topRightUtilityCluster(card: Card, showDismissOnHover: Bool) -> some View {
+        HStack(alignment: .center, spacing: 6) {
+            sessionBadge
+            if viewModel.isOptionHeld {
+                editCircleButton(card: card)
+            }
+            if showDismissOnHover && viewModel.isHovered {
+                Button(action: { viewModel.dismiss() }) {
+                    Image(systemName: "xmark")
+                        .font(.system(size: 11, weight: .bold))
+                        .foregroundStyle(.white.opacity(0.62))
+                        .frame(width: 24, height: 24)
+                        .background(Color.white.opacity(0.10), in: Circle())
+                }
+                .buttonStyle(.plain)
+                .help("Dismiss")
+                .transition(.opacity.combined(with: .scale(scale: 0.88)))
+            }
+        }
+        .frame(height: 24)
     }
 
     @ViewBuilder
@@ -197,9 +223,10 @@ public struct FlashcardPillView: View {
         if viewModel.sessionTotal > 1 {
             Text("\(viewModel.sessionIndex)/\(viewModel.sessionTotal)")
                 .font(.system(size: 11, weight: .semibold, design: .rounded))
-                .foregroundStyle(Color.white.opacity(0.62))
-                .padding(.horizontal, 7)
-                .padding(.vertical, 2)
+                .monospacedDigit()
+                .foregroundStyle(Color.white.opacity(0.68))
+                .padding(.horizontal, 8)
+                .frame(height: 24)
                 .background(Color.white.opacity(0.10), in: Capsule())
         }
     }
@@ -220,14 +247,34 @@ public struct FlashcardPillView: View {
             )
             .padding(.top, 8)
             .onHover { hovering in
-                viewModel.isHovered = hovering
+                withAnimation(.easeOut(duration: 0.14)) {
+                    viewModel.isHovered = hovering
+                }
             }
+            .animation(.easeOut(duration: 0.14), value: viewModel.isOptionHeld)
             .transition(
                 .asymmetric(
                     insertion: .move(edge: .top).combined(with: .scale(scale: 0.96, anchor: .top)).combined(with: .opacity),
                     removal: .move(edge: .top).combined(with: .opacity)
                 )
             )
+    }
+
+    private func editCircleButton(card: Card) -> some View {
+        Button(action: { viewModel.edit(card) }) {
+            Image(systemName: "pencil")
+                .font(.system(size: 11, weight: .semibold))
+                .foregroundStyle(Color(red: 0.62, green: 0.78, blue: 1.0))
+                .frame(width: 24, height: 24)
+                .background(Color(red: 0.31, green: 0.55, blue: 1.0).opacity(0.22), in: Circle())
+                .overlay(
+                    Circle()
+                        .stroke(Color(red: 0.48, green: 0.68, blue: 1.0).opacity(0.35), lineWidth: 1)
+                )
+        }
+        .buttonStyle(.plain)
+        .help("Edit Card")
+        .transition(.opacity.combined(with: .scale(scale: 0.88)))
     }
 
     private func actionCircleButton(
@@ -238,9 +285,9 @@ public struct FlashcardPillView: View {
     ) -> some View {
         Button(action: action) {
             Image(systemName: systemName)
-                .font(.system(size: 16, weight: .bold))
+                .font(.system(size: 15, weight: .bold))
                 .foregroundStyle(.white)
-                .frame(width: 42, height: 42)
+                .frame(width: 40, height: 40)
                 .background(background, in: Circle())
         }
         .buttonStyle(.plain)

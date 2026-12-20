@@ -16,6 +16,48 @@
   box-sizing: border-box;
 }
 
+[x-cloak] {
+  display: none !important;
+}
+
+.fade-enter {
+  transition: opacity 0.15s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.fade-leave {
+  transition: opacity 0.11s ease-in;
+}
+
+.fade-start {
+  opacity: 0;
+}
+
+.fade-end {
+  opacity: 1;
+}
+
+.fade-scale-enter {
+  transition:
+    opacity 0.16s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.16s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.fade-scale-leave {
+  transition:
+    opacity 0.12s ease-in,
+    transform 0.12s ease-in;
+}
+
+.fade-scale-start {
+  opacity: 0;
+  transform: scale(0.985);
+}
+
+.fade-scale-end {
+  opacity: 1;
+  transform: scale(1);
+}
+
 body {
   margin: 0;
   background: var(--bg);
@@ -483,15 +525,20 @@ th {
   display: none;
 }
 
+tbody tr {
+  transition: background-color 0.16s ease;
+}
+
 tr.row-editing {
   background: rgba(79, 140, 255, 0.12);
 }
 
 .edit-dock {
   position: fixed;
-  left: 50%;
+  left: 0;
+  right: 0;
+  margin-inline: auto;
   bottom: 18px;
-  transform: translateX(-50%);
   width: min(1040px, calc(100vw - 32px));
   background: rgba(23, 26, 34, 0.96);
   backdrop-filter: blur(14px);

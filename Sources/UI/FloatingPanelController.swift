@@ -11,9 +11,13 @@ public final class FloatingPanelController {
     private let store: any ReviewStore
     private let onReviewFinished: () -> Void
     private let onVisibilityChanged: (Bool) -> Void
+    private let onEditCard: (Card) -> Void
     private let viewModel = FlashcardPillViewModel()
     private var panel: NonActivatingPanel?
     private var autoDismissTimer: Timer?
+    private var modifierPollTimer: Timer?
+    private var localFlagsMonitor: Any?
+    private var globalFlagsMonitor: Any?
     private var remainingSeconds: Double = 0
     private var totalSeconds: Double = 12
     private var isShowing = false
@@ -24,11 +28,13 @@ public final class FloatingPanelController {
     public init(
         store: any ReviewStore,
         onReviewFinished: @escaping () -> Void,
-        onVisibilityChanged: @escaping (Bool) -> Void = { _ in }
+        onVisibilityChanged: @escaping (Bool) -> Void = { _ in },
+        onEditCard: @escaping (Card) -> Void = { _ in }
     ) {
         self.store = store
         self.onReviewFinished = onReviewFinished
         self.onVisibilityChanged = onVisibilityChanged
+        self.onEditCard = onEditCard
         wireCallbacks()
     }
 
@@ -67,6 +73,7 @@ public final class FloatingPanelController {
 
     public func hide() {
         stopTimers()
+        stopModifierTracking()
         guard isShowing else { return }
         withAnimation(.easeIn(duration: 0.20)) {
             viewModel.phase = .hidden
@@ -87,6 +94,7 @@ public final class FloatingPanelController {
         positionPanelAtTopCenter()
 
         setShowing(true)
+        startModifierTracking()
         viewModel.dismissProgress = 1.0
 
         if animateFromCollapsed {
@@ -121,6 +129,11 @@ public final class FloatingPanelController {
         }
         viewModel.onUndo = { [weak self] snapshot in
             self?.handleUndo(snapshot: snapshot)
+        }
+        viewModel.onEdit = { [weak self] card in
+            guard let self = self else { return }
+            self.onEditCard(card)
+            self.hide()
         }
         viewModel.onDismiss = { [weak self] in
             self?.hide()
@@ -228,7 +241,7 @@ public final class FloatingPanelController {
         autoDismissTimer = Timer.scheduledTimer(withTimeInterval: 0.05, repeats: true) { [weak self] _ in
             Task { @MainActor [weak self] in
                 guard let self = self else { return }
-                if self.viewModel.isHovered {
+                if self.viewModel.isHovered || self.viewModel.isOptionHeld {
                     return
                 }
                 if case .revealed = self.viewModel.phase {
@@ -250,5 +263,53 @@ public final class FloatingPanelController {
     private func stopTimers() {
         autoDismissTimer?.invalidate()
         autoDismissTimer = nil
+    }
+
+    private func startModifierTracking() {
+        updateOptionHeld(NSEvent.modifierFlags.contains(.option))
+
+        if localFlagsMonitor == nil {
+            localFlagsMonitor = NSEvent.addLocalMonitorForEvents(matching: .flagsChanged) { [weak self] event in
+                self?.updateOptionHeld(event.modifierFlags.contains(.option))
+                return event
+            }
+        }
+        if globalFlagsMonitor == nil {
+            globalFlagsMonitor = NSEvent.addGlobalMonitorForEvents(matching: .flagsChanged) { [weak self] event in
+                let held = event.modifierFlags.contains(.option)
+                Task { @MainActor [weak self] in
+                    self?.updateOptionHeld(held)
+                }
+            }
+        }
+        if modifierPollTimer == nil {
+            modifierPollTimer = Timer.scheduledTimer(withTimeInterval: 0.06, repeats: true) { [weak self] _ in
+                Task { @MainActor [weak self] in
+                    guard let self = self, self.isShowing else { return }
+                    self.updateOptionHeld(NSEvent.modifierFlags.contains(.option))
+                }
+            }
+        }
+    }
+
+    private func stopModifierTracking() {
+        modifierPollTimer?.invalidate()
+        modifierPollTimer = nil
+        if let monitor = localFlagsMonitor {
+            NSEvent.removeMonitor(monitor)
+            localFlagsMonitor = nil
+        }
+        if let monitor = globalFlagsMonitor {
+            NSEvent.removeMonitor(monitor)
+            globalFlagsMonitor = nil
+        }
+        updateOptionHeld(false)
+    }
+
+    private func updateOptionHeld(_ held: Bool) {
+        guard viewModel.isOptionHeld != held else { return }
+        withAnimation(.easeOut(duration: 0.14)) {
+            viewModel.isOptionHeld = held
+        }
     }
 }
