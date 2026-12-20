@@ -10,6 +10,7 @@ public final class LocalHTTPServer: @unchecked Sendable {
     private let onTriggerPopup: @Sendable () -> Bool
 
     private let queue = DispatchQueue(label: "dev.abdus.apps.flashdrop.http", qos: .userInitiated)
+    private let router = HTTPRouter()
     private var listener: NWListener?
     private(set) public var boundPort: UInt16 = 0
 
@@ -27,6 +28,7 @@ public final class LocalHTTPServer: @unchecked Sendable {
         self.onCollectionChanged = onCollectionChanged
         self.onSettingsChanged = onSettingsChanged
         self.onTriggerPopup = onTriggerPopup
+        registerRoutes()
     }
 
     public var baseURL: URL {
@@ -148,6 +150,138 @@ public final class LocalHTTPServer: @unchecked Sendable {
         return 0
     }
 
+    // MARK: - Routes
+
+    private func registerRoutes() {
+        // Static web UI
+        router.get("/") { [unowned self] _ in
+            serveStatic("index.html", contentType: "text/html; charset=utf-8")
+        }
+        router.get("/cards/:id/edit") { [unowned self] req in
+            guard req.int64("id") != nil else { return .notFound() }
+            return serveStatic("index.html", contentType: "text/html; charset=utf-8")
+        }
+        router.get("/styles.css") { [unowned self] _ in
+            serveStatic("styles.css", contentType: "text/css; charset=utf-8")
+        }
+        router.get("/app.js") { [unowned self] _ in
+            serveStatic("app.js", contentType: "application/javascript; charset=utf-8")
+        }
+        router.get("/vendor/alpine.min.js") { [unowned self] _ in
+            serveStatic("vendor/alpine.min.js", contentType: "application/javascript; charset=utf-8")
+        }
+
+        // System
+        router.get("/api/health") { _ in
+            let version = Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "dev"
+            return .ok(HealthResponse(ok: true, version: version))
+        }
+        router.get("/api/stats") { [unowned self] _ in
+            let now = Int64(Date().timeIntervalSince1970)
+            return .ok(try store.stats(now: now))
+        }
+        router.get("/api/settings") { [unowned self] _ in
+            return .ok(try store.loadSettings())
+        }
+        router.put("/api/settings") { [unowned self] req in
+            let saved = try store.saveSettings(try req.decode(AppSettings.self))
+            onSettingsChanged(saved)
+            return .ok(saved)
+        }
+        router.post("/api/trigger") { [unowned self] _ in
+            return .ok(TriggerResponse(shown: onTriggerPopup()))
+        }
+
+        // Decks
+        router.get("/api/decks") { [unowned self] _ in
+            let now = Int64(Date().timeIntervalSince1970)
+            return .ok(try store.listDecks(now: now))
+        }
+        router.post("/api/decks") { [unowned self] req in
+            let input = try req.decode(DeckInput.self)
+            let deck = try store.createDeck(name: input.name)
+            onCollectionChanged()
+            return .created(deck)
+        }
+        router.put("/api/decks/:id") { [unowned self] req in
+            guard let id = req.int64("id") else { return .notFound("Deck not found") }
+            let input = try req.decode(DeckInput.self)
+            guard let updated = try store.renameDeck(id: id, name: input.name) else {
+                return .notFound("Deck not found")
+            }
+            onCollectionChanged()
+            return .ok(updated)
+        }
+        router.delete("/api/decks/:id") { [unowned self] req in
+            guard let id = req.int64("id"), try store.deleteDeck(id: id) else {
+                return .notFound("Deck not found")
+            }
+            onCollectionChanged()
+            return .ok(DeleteResponse(deleted: true))
+        }
+
+        // Cards
+        router.get("/api/cards") { [unowned self] req in
+            return .ok(try store.listCards(deckId: req.queryInt64("deckId"), query: req.query["q"]))
+        }
+        router.post("/api/cards") { [unowned self] req in
+            let input = try req.decode(CardInput.self)
+            let card = try store.createCard(
+                front: input.front,
+                hint: input.hint ?? "",
+                back: input.back,
+                deckId: input.deckId,
+                deckName: input.deck
+            )
+            onCollectionChanged()
+            return .created(card)
+        }
+        router.post("/api/import") { [unowned self] req in
+            let items: [CardInput] = try (try? req.decode(ImportPayload.self).cards)
+                ?? req.decode([CardInput].self)
+            let imported = try store.importCards(items)
+            onCollectionChanged()
+            return .created(ImportResponse(imported: imported))
+        }
+        router.get("/api/cards/:id") { [unowned self] req in
+            guard let id = req.int64("id"), let card = try store.getCard(id: id) else {
+                return .notFound("Card not found")
+            }
+            return .ok(card)
+        }
+        router.put("/api/cards/:id") { [unowned self] req in
+            guard let id = req.int64("id") else { return .notFound("Card not found") }
+            let input = try req.decode(CardInput.self)
+            guard let updated = try store.updateCard(
+                id: id,
+                front: input.front,
+                hint: input.hint ?? "",
+                back: input.back,
+                deckId: input.deckId,
+                deckName: input.deck
+            ) else {
+                return .notFound("Card not found")
+            }
+            onCollectionChanged()
+            return .ok(updated)
+        }
+        router.delete("/api/cards/:id") { [unowned self] req in
+            guard let id = req.int64("id"), try store.deleteCard(id: id) else {
+                return .notFound("Card not found")
+            }
+            onCollectionChanged()
+            return .ok(DeleteResponse(deleted: true))
+        }
+        router.post("/api/cards/:id/reset") { [unowned self] req in
+            let now = Int64(Date().timeIntervalSince1970)
+            guard let id = req.int64("id"), let card = try store.resetCard(id: id, now: now) else {
+                return .notFound("Card not found")
+            }
+            onCollectionChanged()
+            return .ok(card)
+        }
+    }
+
     private func route(headerData: Data, body: Data) -> HTTPResponse {
         guard let headerString = String(data: headerData, encoding: .utf8),
               let requestLine = headerString.split(separator: "\r\n").first else {
@@ -163,196 +297,14 @@ public final class LocalHTTPServer: @unchecked Sendable {
         let rawTarget = String(parts[1])
         let components = URLComponents(string: "http://127.0.0.1" + rawTarget)
         let path = components?.path ?? rawTarget
-        let queryItems = components?.queryItems ?? []
+        let query = Dictionary(
+            (components?.queryItems ?? []).compactMap { item in
+                item.value.map { (item.name, $0) }
+            },
+            uniquingKeysWith: { _, latest in latest }
+        )
 
-        if method == "OPTIONS" {
-            return HTTPResponse(status: 204, contentType: "text/plain", body: Data())
-        }
-
-        do {
-            // Static web UI routes
-            if method == "GET" {
-                switch path {
-                case "/":
-                    return serveStatic("index.html", contentType: "text/html; charset=utf-8")
-                case "/styles.css":
-                    return serveStatic("styles.css", contentType: "text/css; charset=utf-8")
-                case "/app.js":
-                    return serveStatic("app.js", contentType: "application/javascript; charset=utf-8")
-                case "/vendor/alpine.min.js":
-                    return serveStatic("vendor/alpine.min.js", contentType: "application/javascript; charset=utf-8")
-                default:
-                    if isCardEditPagePath(path) {
-                        return serveStatic("index.html", contentType: "text/html; charset=utf-8")
-                    }
-                    break
-                }
-            }
-
-            // REST API routes
-            if method == "GET" && path == "/api/health" {
-                let version = Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "dev"
-                return .jsonEncodable(status: 200, value: HealthResponse(ok: true, version: version))
-            }
-
-            if method == "GET" && path == "/api/stats" {
-                let now = Int64(Date().timeIntervalSince1970)
-                let stats = try store.stats(now: now)
-                return .jsonEncodable(status: 200, value: stats)
-            }
-
-            if method == "GET" && path == "/api/settings" {
-                let settings = try store.loadSettings()
-                return .jsonEncodable(status: 200, value: settings)
-            }
-
-            if method == "PUT" && path == "/api/settings" {
-                let incoming = try JSONDecoder().decode(AppSettings.self, from: body)
-                let saved = try store.saveSettings(incoming)
-                onSettingsChanged(saved)
-                return .jsonEncodable(status: 200, value: saved)
-            }
-
-            if method == "GET" && path == "/api/decks" {
-                let now = Int64(Date().timeIntervalSince1970)
-                let decks = try store.listDecks(now: now)
-                return .jsonEncodable(status: 200, value: decks)
-            }
-
-            if method == "POST" && path == "/api/decks" {
-                let input = try JSONDecoder().decode(DeckInput.self, from: body)
-                let deck = try store.createDeck(name: input.name)
-                onCollectionChanged()
-                return .jsonEncodable(status: 201, value: deck)
-            }
-
-            if path.hasPrefix("/api/decks/") {
-                let suffix = String(path.dropFirst("/api/decks/".count))
-                if let id = Int64(suffix) {
-                    switch method {
-                    case "PUT":
-                        let input = try JSONDecoder().decode(DeckInput.self, from: body)
-                        guard let updated = try store.renameDeck(id: id, name: input.name) else {
-                            return .json(status: 404, body: ["error": "Deck not found"])
-                        }
-                        onCollectionChanged()
-                        return .jsonEncodable(status: 200, value: updated)
-                    case "DELETE":
-                        let deleted = try store.deleteDeck(id: id)
-                        guard deleted else {
-                            return .json(status: 404, body: ["error": "Deck not found"])
-                        }
-                        onCollectionChanged()
-                        return .jsonEncodable(status: 200, value: DeleteResponse(deleted: true))
-                    default:
-                        return .json(status: 405, body: ["error": "Method not allowed"])
-                    }
-                }
-            }
-
-            if method == "GET" && path == "/api/cards" {
-                let deckId = queryItems.first(where: { $0.name == "deckId" })?.value.flatMap { Int64($0) }
-                let q = queryItems.first(where: { $0.name == "q" })?.value
-                let cards = try store.listCards(deckId: deckId, query: q)
-                return .jsonEncodable(status: 200, value: cards)
-            }
-
-            if method == "POST" && path == "/api/cards" {
-                let input = try JSONDecoder().decode(CardInput.self, from: body)
-                let card = try store.createCard(
-                    front: input.front,
-                    hint: input.hint ?? "",
-                    back: input.back,
-                    deckId: input.deckId,
-                    deckName: input.deck
-                )
-                onCollectionChanged()
-                return .jsonEncodable(status: 201, value: card)
-            }
-
-            if method == "POST" && path == "/api/import" {
-                let items: [CardInput]
-                if let wrapped = try? JSONDecoder().decode(ImportPayload.self, from: body) {
-                    items = wrapped.cards
-                } else {
-                    items = try JSONDecoder().decode([CardInput].self, from: body)
-                }
-                let imported = try store.importCards(items)
-                onCollectionChanged()
-                return .jsonEncodable(status: 201, value: ImportResponse(imported: imported))
-            }
-
-            if method == "POST" && path == "/api/trigger" {
-                let shown = onTriggerPopup()
-                return .jsonEncodable(status: 200, value: TriggerResponse(shown: shown))
-            }
-
-            // /api/cards/:id and /api/cards/:id/reset
-            if path.hasPrefix("/api/cards/") {
-                let suffix = String(path.dropFirst("/api/cards/".count))
-                let segments = suffix.split(separator: "/")
-
-                if segments.count == 2 && segments[1] == "reset" && method == "POST",
-                   let id = Int64(segments[0]) {
-                    let now = Int64(Date().timeIntervalSince1970)
-                    guard let card = try store.resetCard(id: id, now: now) else {
-                        return .json(status: 404, body: ["error": "Card not found"])
-                    }
-                    onCollectionChanged()
-                    return .jsonEncodable(status: 200, value: card)
-                }
-
-                if segments.count == 1, let id = Int64(segments[0]) {
-                    switch method {
-                    case "GET":
-                        guard let card = try store.getCard(id: id) else {
-                            return .json(status: 404, body: ["error": "Card not found"])
-                        }
-                        return .jsonEncodable(status: 200, value: card)
-
-                    case "PUT":
-                        let input = try JSONDecoder().decode(CardInput.self, from: body)
-                        guard let updated = try store.updateCard(
-                            id: id,
-                            front: input.front,
-                            hint: input.hint ?? "",
-                            back: input.back,
-                            deckId: input.deckId,
-                            deckName: input.deck
-                        ) else {
-                            return .json(status: 404, body: ["error": "Card not found"])
-                        }
-                        onCollectionChanged()
-                        return .jsonEncodable(status: 200, value: updated)
-
-                    case "DELETE":
-                        let deleted = try store.deleteCard(id: id)
-                        guard deleted else {
-                            return .json(status: 404, body: ["error": "Card not found"])
-                        }
-                        onCollectionChanged()
-                        return .jsonEncodable(status: 200, value: DeleteResponse(deleted: true))
-
-                    default:
-                        return .json(status: 405, body: ["error": "Method not allowed"])
-                    }
-                }
-            }
-
-            return .json(status: 404, body: ["error": "Not found"])
-        } catch let err as ReviewStoreError {
-            return .json(status: 400, body: ["error": err.localizedDescription])
-        } catch {
-            return .json(status: 400, body: ["error": error.localizedDescription])
-        }
-    }
-
-    private func isCardEditPagePath(_ path: String) -> Bool {
-        let segments = path.split(separator: "/")
-        return segments.count == 3
-            && segments[0] == "cards"
-            && Int64(segments[1]) != nil
-            && segments[2] == "edit"
+        return router.dispatch(method: method, path: path, query: query, body: body)
     }
 
     private func serveStatic(_ relativePath: String, contentType: String) -> HTTPResponse {
@@ -402,10 +354,100 @@ private struct DeleteResponse: Encodable {
     let deleted: Bool
 }
 
+private struct HTTPRequest {
+    let method: String
+    let path: String
+    let params: [String: String]
+    let query: [String: String]
+    let body: Data
+
+    func int64(_ name: String) -> Int64? { params[name].flatMap(Int64.init) }
+    func queryInt64(_ name: String) -> Int64? { query[name].flatMap(Int64.init) }
+    func decode<T: Decodable>(_ type: T.Type) throws -> T {
+        try JSONDecoder().decode(type, from: body)
+    }
+}
+
+private final class HTTPRouter {
+    typealias Handler = (HTTPRequest) throws -> HTTPResponse
+
+    private struct Route {
+        let method: String
+        let pattern: [String]
+        let handler: Handler
+    }
+
+    private var routes: [Route] = []
+
+    func get(_ path: String, _ handler: @escaping Handler)    { add("GET", path, handler) }
+    func post(_ path: String, _ handler: @escaping Handler)   { add("POST", path, handler) }
+    func put(_ path: String, _ handler: @escaping Handler)    { add("PUT", path, handler) }
+    func delete(_ path: String, _ handler: @escaping Handler) { add("DELETE", path, handler) }
+
+    func dispatch(method: String, path: String, query: [String: String], body: Data) -> HTTPResponse {
+        if method == "OPTIONS" {
+            return HTTPResponse(status: 204, contentType: "text/plain", body: Data())
+        }
+
+        let pathSegments = segments(of: path)
+        var pathMatched = false
+
+        for route in routes {
+            guard let params = match(pattern: route.pattern, against: pathSegments) else { continue }
+            pathMatched = true
+            guard route.method == method else { continue }
+
+            let req = HTTPRequest(method: method, path: path, params: params, query: query, body: body)
+            do {
+                return try route.handler(req)
+            } catch {
+                return .json(status: 400, body: ["error": error.localizedDescription])
+            }
+        }
+
+        return pathMatched
+            ? .json(status: 405, body: ["error": "Method not allowed"])
+            : .notFound()
+    }
+
+    private func add(_ method: String, _ path: String, _ handler: @escaping Handler) {
+        routes.append(Route(method: method, pattern: segments(of: path), handler: handler))
+    }
+
+    private func segments(of path: String) -> [String] {
+        path.split(separator: "/").map(String.init)
+    }
+
+    private func match(pattern: [String], against path: [String]) -> [String: String]? {
+        guard pattern.count == path.count else { return nil }
+        var params: [String: String] = [:]
+        for (pat, seg) in zip(pattern, path) {
+            if pat.hasPrefix(":") {
+                params[String(pat.dropFirst())] = seg
+            } else if pat != seg {
+                return nil
+            }
+        }
+        return params
+    }
+}
+
 private struct HTTPResponse {
     let status: Int
     let contentType: String
     let body: Data
+
+    static func ok<T: Encodable>(_ value: T) -> HTTPResponse {
+        .jsonEncodable(status: 200, value: value)
+    }
+
+    static func created<T: Encodable>(_ value: T) -> HTTPResponse {
+        .jsonEncodable(status: 201, value: value)
+    }
+
+    static func notFound(_ message: String = "Not found") -> HTTPResponse {
+        .json(status: 404, body: ["error": message])
+    }
 
     static func json(status: Int, body: [String: String]) -> HTTPResponse {
         let data = (try? JSONSerialization.data(withJSONObject: body)) ?? Data("{}".utf8)
