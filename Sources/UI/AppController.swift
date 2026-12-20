@@ -126,6 +126,7 @@ public final class AppController: NSObject, NSApplicationDelegate {
             onCollectionChanged: { [weak self] in
                 Task { @MainActor [weak self] in
                     self?.refreshMenuState()
+                    self?.panelController.refreshVisibleCard()
                     self?.scheduleLearningFollowUp()
                 }
             },

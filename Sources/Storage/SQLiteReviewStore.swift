@@ -413,7 +413,7 @@ public final class SQLiteReviewStore: ReviewStore, @unchecked Sendable {
                     throw lastErrorLocked()
                 }
                 try execLocked("COMMIT;")
-                return snapshot.previousCard
+                return try getCardLocked(id: snapshot.previousCard.id) ?? snapshot.previousCard
             } catch {
                 try? execLocked("ROLLBACK;")
                 throw error

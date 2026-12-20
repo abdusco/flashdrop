@@ -71,6 +71,33 @@ public final class FloatingPanelController {
         viewModel.triggerUndo()
     }
 
+    /// Reloads the currently displayed card from storage so edits made in the web UI appear immediately.
+    public func refreshVisibleCard() {
+        guard isShowing else { return }
+        switch viewModel.phase {
+        case .hidden:
+            break
+        case .front(let card):
+            if let fresh = try? store.getCard(id: card.id) {
+                viewModel.phase = .front(fresh)
+            } else {
+                hide()
+            }
+        case .revealed(let card):
+            if let fresh = try? store.getCard(id: card.id) {
+                viewModel.phase = .revealed(fresh)
+            } else {
+                hide()
+            }
+        case .feedback(let card, let rating, let subtitle, let snapshot):
+            if let fresh = try? store.getCard(id: card.id) {
+                viewModel.phase = .feedback(card: fresh, rating: rating, subtitle: subtitle, snapshot: snapshot)
+            } else {
+                hide()
+            }
+        }
+    }
+
     public func hide() {
         stopTimers()
         stopModifierTracking()
