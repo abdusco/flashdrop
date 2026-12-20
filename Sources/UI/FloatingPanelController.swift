@@ -223,7 +223,7 @@ public final class FloatingPanelController {
         if panel != nil { return }
 
         let hosting = NSHostingView(rootView: FlashcardPillView(viewModel: viewModel))
-        hosting.frame = NSRect(x: 0, y: 0, width: 544, height: 188)
+        hosting.frame = NSRect(x: 0, y: 0, width: 600, height: 224)
 
         let p = NonActivatingPanel(
             contentRect: hosting.frame,
@@ -254,7 +254,8 @@ public final class FloatingPanelController {
         let visible = targetScreen.visibleFrame
         let size = panel.frame.size
         let x = visible.midX - (size.width / 2.0)
-        let y = visible.maxY - size.height - 6.0
+        // Offset upward by 16pt so the pill sits ~8pt below the menu bar while keeping 24pt top shadow room.
+        let y = visible.maxY - size.height + 16.0
         panel.setFrameOrigin(NSPoint(x: x, y: y))
     }
 

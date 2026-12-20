@@ -64,7 +64,7 @@ public struct FlashcardPillView: View {
             Color.clear
             content
         }
-        .frame(width: 544, height: 188, alignment: .top)
+        .frame(width: 600, height: 224, alignment: .top)
     }
 
     @ViewBuilder
@@ -243,9 +243,9 @@ public struct FlashcardPillView: View {
                         RoundedRectangle(cornerRadius: 24, style: .continuous)
                             .stroke(Color.white.opacity(0.12), lineWidth: 1)
                     )
-                    .shadow(color: Color.black.opacity(0.45), radius: 18, x: 0, y: 10)
+                    .shadow(color: Color.black.opacity(0.32), radius: 14, x: 0, y: 8)
             )
-            .padding(.top, 8)
+            .padding(.top, 24)
             .onHover { hovering in
                 withAnimation(.easeOut(duration: 0.14)) {
                     viewModel.isHovered = hovering
