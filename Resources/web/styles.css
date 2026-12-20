@@ -297,8 +297,62 @@ input:focus, select:focus, textarea:focus {
   margin: 0;
 }
 
+.toolbar-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.filter-select {
+  padding: 8px 10px;
+  font-size: 13px;
+}
+
 .search-input {
-  min-width: 240px;
+  min-width: 220px;
+}
+
+.btn-sm {
+  padding: 6px 11px;
+  font-size: 12px;
+}
+
+.pagination-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+}
+
+.pagination-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.page-size-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-right: 4px;
+}
+
+.page-size-select {
+  padding: 5px 8px;
+  font-size: 12px;
+}
+
+.page-indicator {
+  font-size: 13px;
+  color: var(--muted);
+  min-width: 82px;
+  text-align: center;
 }
 
 .table-wrap {

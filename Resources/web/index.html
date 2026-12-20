@@ -124,21 +124,46 @@
       </form>
     </section>
 
-    <section class="panel">
+    <section class="panel" x-ref="cardsPanel">
       <div class="toolbar">
         <div class="toolbar-left">
-          <h2>Cards (<span x-text="cards.length"></span>)</h2>
+          <h2>Cards (<span x-text="totalCards"></span>)</h2>
         </div>
-        <input
-          class="search-input"
-          type="search"
-          x-model.debounce.250ms="filters.q"
-          @input="loadCards()"
-          placeholder="Search front, hint, back…"
-        />
+        <div class="toolbar-controls">
+          <select
+            class="filter-select"
+            aria-label="Filter by status"
+            x-model="filters.status"
+            @change="onFilterChange()"
+          >
+            <option value="all">All statuses</option>
+            <option value="due">Due now</option>
+            <option value="new">New</option>
+            <option value="learning">Learning</option>
+            <option value="review">Review</option>
+          </select>
+          <select
+            class="filter-select"
+            aria-label="Sort cards"
+            x-model="filters.sort"
+            @change="onFilterChange()"
+          >
+            <option value="due">Due soonest</option>
+            <option value="newest">Newest first</option>
+            <option value="front">Front A–Z</option>
+            <option value="lapses">Most lapses</option>
+          </select>
+          <input
+            class="search-input"
+            type="search"
+            x-model.debounce.250ms="filters.q"
+            @input="onFilterChange()"
+            placeholder="Search front, hint, back…"
+          />
+        </div>
       </div>
 
-      <div class="empty-state" x-show="!loading && cards.length === 0">
+      <div class="empty-state" x-show="!loading && totalCards === 0">
         No cards match your filter. Add one above or use Bulk Import.
       </div>
 
@@ -173,6 +198,34 @@
             </template>
           </tbody>
         </table>
+      </div>
+
+      <div class="pagination-bar" x-show="totalCards > 0">
+        <span class="cell-muted" x-text="'Showing ' + pageStart + '–' + pageEnd + ' of ' + totalCards"></span>
+        <div class="pagination-controls">
+          <label class="page-size-label">
+            <span class="cell-muted">Per page</span>
+            <select class="page-size-select" x-model.number="pageSize" @change="onPageSizeChange()">
+              <option value="25">25</option>
+              <option value="50">50</option>
+              <option value="100">100</option>
+              <option value="250">250</option>
+            </select>
+          </label>
+          <button
+            type="button"
+            class="btn btn-secondary btn-sm"
+            :disabled="page <= 1 || loading"
+            @click="setPage(page - 1)"
+          >Prev</button>
+          <span class="page-indicator" x-text="'Page ' + page + ' / ' + totalPages"></span>
+          <button
+            type="button"
+            class="btn btn-secondary btn-sm"
+            :disabled="page >= totalPages || loading"
+            @click="setPage(page + 1)"
+          >Next</button>
+        </div>
       </div>
     </section>
 

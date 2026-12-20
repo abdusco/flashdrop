@@ -7,6 +7,35 @@ public enum CardState: String, Codable, Sendable {
     case relearning
 }
 
+public enum CardStatusFilter: String, Codable, Sendable {
+    case all
+    case due
+    case new
+    case learning
+    case review
+}
+
+public enum CardSortOrder: String, Codable, Sendable {
+    case due
+    case newest
+    case front
+    case lapses
+}
+
+public struct CardPage: Codable, Sendable {
+    public let items: [Card]
+    public let total: Int
+    public let limit: Int
+    public let offset: Int
+
+    public init(items: [Card], total: Int, limit: Int, offset: Int) {
+        self.items = items
+        self.total = total
+        self.limit = limit
+        self.offset = offset
+    }
+}
+
 public enum Rating: Int, Codable, Sendable {
     case again = 1
     case good = 2

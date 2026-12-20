@@ -125,8 +125,19 @@ public final class SQLiteReviewStore: ReviewStore, @unchecked Sendable {
 
     // MARK: - Cards
 
-    public func listCards(deckId: Int64? = nil, query: String? = nil) throws -> [Card] {
-        try queue.sync {
+    public func listCards(
+        deckId: Int64? = nil,
+        query: String? = nil,
+        status: CardStatusFilter = .all,
+        sort: CardSortOrder = .due,
+        now: Int64 = Int64(Date().timeIntervalSince1970),
+        limit: Int = 50,
+        offset: Int = 0
+    ) throws -> CardPage {
+        let clampedLimit = max(1, min(500, limit))
+        let clampedOffset = max(0, offset)
+
+        return try queue.sync {
             var clauses: [String] = []
             var textBindings: [(Int32, String)] = []
             var intBindings: [(Int32, Int64)] = []
@@ -145,8 +156,59 @@ public final class SQLiteReviewStore: ReviewStore, @unchecked Sendable {
                     bindIndex += 1
                 }
             }
+            switch status {
+            case .all:
+                break
+            case .due:
+                clauses.append("c.due_at <= ?")
+                intBindings.append((bindIndex, now))
+                bindIndex += 1
+            case .new:
+                clauses.append("c.state = 'new'")
+            case .learning:
+                clauses.append("c.state IN ('learning', 'relearning')")
+            case .review:
+                clauses.append("c.state = 'review'")
+            }
 
             let whereSQL = clauses.isEmpty ? "" : "WHERE " + clauses.joined(separator: " AND ")
+
+            let countSQL = """
+            SELECT COUNT(*)
+            FROM cards c
+            JOIN decks d ON d.id = c.deck_id
+            \(whereSQL);
+            """
+            var countStmt: OpaquePointer?
+            try prepareLocked(countSQL, &countStmt)
+            defer { sqlite3_finalize(countStmt) }
+
+            for (idx, val) in intBindings {
+                sqlite3_bind_int64(countStmt, idx, val)
+            }
+            for (idx, val) in textBindings {
+                bindText(countStmt, idx, val)
+            }
+
+            let total: Int
+            if sqlite3_step(countStmt) == SQLITE_ROW {
+                total = Int(sqlite3_column_int64(countStmt, 0))
+            } else {
+                total = 0
+            }
+
+            let orderSQL: String
+            switch sort {
+            case .due:
+                orderSQL = "c.due_at ASC, c.id DESC"
+            case .newest:
+                orderSQL = "c.created_at DESC, c.id DESC"
+            case .front:
+                orderSQL = "c.front COLLATE NOCASE ASC, c.id ASC"
+            case .lapses:
+                orderSQL = "c.lapses DESC, c.due_at ASC, c.id DESC"
+            }
+
             let sql = """
             SELECT c.id, c.deck_id, d.name, c.front, c.hint, c.back, c.state,
                    c.ease_factor, c.interval_seconds, c.repetitions, c.lapses,
@@ -154,7 +216,8 @@ public final class SQLiteReviewStore: ReviewStore, @unchecked Sendable {
             FROM cards c
             JOIN decks d ON d.id = c.deck_id
             \(whereSQL)
-            ORDER BY c.due_at ASC, c.id DESC;
+            ORDER BY \(orderSQL)
+            LIMIT ? OFFSET ?;
             """
 
             var stmt: OpaquePointer?
@@ -167,12 +230,14 @@ public final class SQLiteReviewStore: ReviewStore, @unchecked Sendable {
             for (idx, val) in textBindings {
                 bindText(stmt, idx, val)
             }
+            sqlite3_bind_int64(stmt, bindIndex, Int64(clampedLimit))
+            sqlite3_bind_int64(stmt, bindIndex + 1, Int64(clampedOffset))
 
             var result: [Card] = []
             while sqlite3_step(stmt) == SQLITE_ROW {
                 result.append(readCard(stmt))
             }
-            return result
+            return CardPage(items: result, total: total, limit: clampedLimit, offset: clampedOffset)
         }
     }
 

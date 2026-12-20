@@ -222,7 +222,20 @@ public final class LocalHTTPServer: @unchecked Sendable {
 
         // Cards
         router.get("/api/cards") { [unowned self] req in
-            return .ok(try store.listCards(deckId: req.queryInt64("deckId"), query: req.query["q"]))
+            let now = Int64(Date().timeIntervalSince1970)
+            let status = req.query["status"].flatMap(CardStatusFilter.init(rawValue:)) ?? .all
+            let sort = req.query["sort"].flatMap(CardSortOrder.init(rawValue:)) ?? .due
+            let limit = req.queryInt("limit") ?? 50
+            let offset = req.queryInt("offset") ?? 0
+            return .ok(try store.listCards(
+                deckId: req.queryInt64("deckId"),
+                query: req.query["q"],
+                status: status,
+                sort: sort,
+                now: now,
+                limit: limit,
+                offset: offset
+            ))
         }
         router.post("/api/cards") { [unowned self] req in
             let input = try req.decode(CardInput.self)
@@ -363,6 +376,7 @@ private struct HTTPRequest {
 
     func int64(_ name: String) -> Int64? { params[name].flatMap(Int64.init) }
     func queryInt64(_ name: String) -> Int64? { query[name].flatMap(Int64.init) }
+    func queryInt(_ name: String) -> Int? { query[name].flatMap(Int.init) }
     func decode<T: Decodable>(_ type: T.Type) throws -> T {
         try JSONDecoder().decode(type, from: body)
     }

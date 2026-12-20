@@ -3,6 +3,22 @@
  */
 
 /**
+ * @typedef {'all' | 'due' | 'new' | 'learning' | 'review'} CardStatusFilter
+ */
+
+/**
+ * @typedef {'due' | 'newest' | 'front' | 'lapses'} CardSortOrder
+ */
+
+/**
+ * @typedef {Object} CardPage
+ * @property {Card[]} items - Cards in the requested page slice.
+ * @property {number} total - Total cards matching the active filters.
+ * @property {number} limit - Page size used by the server.
+ * @property {number} offset - Zero-based row offset used by the server.
+ */
+
+/**
  * @typedef {Object} Deck
  * @property {number} id - Unique SQLite deck row ID.
  * @property {string} name - Display name of the deck.
@@ -83,6 +99,14 @@ function flashDropApp() {
     decks: [],
     /** @type {Card[]} */
     cards: [],
+    /** @type {number} */
+    totalCards: 0,
+    /** @type {number} */
+    page: 1,
+    /** @type {number} */
+    pageSize: 50,
+    /** @type {number} */
+    _cardsReqId: 0,
     /** @type {CollectionStats} */
     stats: {
       totalCards: 0,
@@ -93,8 +117,8 @@ function flashDropApp() {
       reviewedToday: 0,
       decks: [],
     },
-    /** @type {{ deckId: string, q: string }} */
-    filters: { deckId: '', q: '' },
+    /** @type {{ deckId: string, q: string, status: CardStatusFilter, sort: CardSortOrder }} */
+    filters: { deckId: '', q: '', status: 'all', sort: 'due' },
     /** @type {{ front: string, hint: string, back: string, deckId: string }} */
     form: { front: '', hint: '', back: '', deckId: '' },
     /** @type {boolean} */
@@ -215,23 +239,98 @@ function flashDropApp() {
       }
     },
 
+    /** @returns {number} */
+    get totalPages() {
+      return Math.max(1, Math.ceil(this.totalCards / this.pageSize));
+    },
+
+    /** @returns {number} */
+    get pageStart() {
+      if (this.totalCards === 0) return 0;
+      return (this.page - 1) * this.pageSize + 1;
+    },
+
+    /** @returns {number} */
+    get pageEnd() {
+      return Math.min(this.totalCards, (this.page - 1) * this.pageSize + this.cards.length);
+    },
+
     /**
-     * Fetches cards matching the active deck ID and search query filters.
+     * Fetches a page of cards matching the active deck, status, sort, and search filters.
      * @returns {Promise<void>}
      */
     async loadCards() {
+      const reqId = ++this._cardsReqId;
       this.loading = true;
       try {
         const params = new URLSearchParams();
         if (this.filters.deckId) params.set('deckId', this.filters.deckId);
         if (this.filters.q.trim()) params.set('q', this.filters.q.trim());
-        const qs = params.toString();
-        this.cards = await apiRequest('/api/cards' + (qs ? `?${qs}` : ''));
+        if (this.filters.status && this.filters.status !== 'all') {
+          params.set('status', this.filters.status);
+        }
+        if (this.filters.sort && this.filters.sort !== 'due') {
+          params.set('sort', this.filters.sort);
+        }
+        params.set('limit', String(this.pageSize));
+        params.set('offset', String((this.page - 1) * this.pageSize));
+
+        /** @type {CardPage} */
+        const res = await apiRequest(`/api/cards?${params.toString()}`);
+        if (reqId !== this._cardsReqId) return;
+
+        this.totalCards = res.total;
+        if (res.items.length === 0 && res.total > 0 && this.page > 1) {
+          this.page = Math.max(1, Math.ceil(res.total / this.pageSize));
+          await this.loadCards();
+          return;
+        }
+        this.cards = res.items;
       } catch (err) {
-        this.showToast(err.message, true);
+        if (reqId === this._cardsReqId) {
+          this.showToast(err.message, true);
+        }
       } finally {
-        this.loading = false;
+        if (reqId === this._cardsReqId) {
+          this.loading = false;
+        }
       }
+    },
+
+    /**
+     * Resets pagination to page 1 when any filter or sort changes and reloads cards.
+     * @returns {Promise<void>}
+     */
+    async onFilterChange() {
+      this.page = 1;
+      await this.loadCards();
+    },
+
+    /**
+     * Resets pagination to page 1 when the page size changes and reloads cards.
+     * @returns {Promise<void>}
+     */
+    async onPageSizeChange() {
+      this.page = 1;
+      await this.loadCards();
+    },
+
+    /**
+     * Navigates to a specific page and scrolls the cards panel into view if scrolled past.
+     * @param {number} nextPage - 1-based page number.
+     * @returns {Promise<void>}
+     */
+    async setPage(nextPage) {
+      const clamped = Math.max(1, Math.min(this.totalPages, nextPage));
+      if (clamped === this.page) return;
+      this.page = clamped;
+      await this.loadCards();
+      this.$nextTick(() => {
+        const panel = this.$refs.cardsPanel;
+        if (panel && panel.getBoundingClientRect().top < 0) {
+          panel.scrollIntoView({ block: 'start', behavior: 'smooth' });
+        }
+      });
     },
 
     /**
@@ -241,6 +340,7 @@ function flashDropApp() {
      */
     async selectDeckFilter(deckId) {
       this.filters.deckId = deckId;
+      this.page = 1;
       if (deckId) {
         this.form.deckId = deckId;
       }
@@ -404,6 +504,7 @@ function flashDropApp() {
         if (idx !== -1) {
           if (this.filters.deckId && String(updated.deckId) !== String(this.filters.deckId)) {
             this.cards.splice(idx, 1);
+            this.totalCards = Math.max(0, this.totalCards - 1);
           } else {
             this.cards.splice(idx, 1, updated);
           }
@@ -435,9 +536,20 @@ function flashDropApp() {
      */
     async resetCard(card) {
       try {
-        await apiRequest(`/api/cards/${card.id}/reset`, { method: 'POST' });
+        /** @type {Card} */
+        const updated = await apiRequest(`/api/cards/${card.id}/reset`, { method: 'POST' });
+        const idx = this.cards.findIndex((c) => c.id === updated.id);
+        if (idx !== -1) {
+          const excludedByStatus = this.filters.status === 'learning' || this.filters.status === 'review';
+          if (excludedByStatus) {
+            this.cards.splice(idx, 1);
+            this.totalCards = Math.max(0, this.totalCards - 1);
+          } else {
+            this.cards.splice(idx, 1, updated);
+          }
+        }
         this.showToast('Card reset to due now');
-        await this.refreshAll();
+        await this.loadStats();
       } catch (err) {
         this.showToast(err.message, true);
       }
