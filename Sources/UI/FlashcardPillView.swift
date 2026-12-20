@@ -101,18 +101,18 @@ public struct FlashcardPillView: View {
 
         case .revealed(let card):
             pillContainer {
-                VStack(alignment: .leading, spacing: 6) {
-                    HStack(alignment: .top, spacing: 8) {
+                VStack(alignment: .leading, spacing: 12) {
+                    HStack(alignment: .center, spacing: 12) {
                         Text(card.front)
                             .font(.system(size: 19, weight: .semibold))
                             .foregroundStyle(.white)
                             .lineLimit(2)
                             .fixedSize(horizontal: false, vertical: true)
-                        Spacer(minLength: 8)
+                        Spacer(minLength: 12)
                         topRightUtilityCluster(card: card, showDismissOnHover: false)
                     }
 
-                    HStack(alignment: .bottom, spacing: 16) {
+                    HStack(alignment: .bottom, spacing: 20) {
                         VStack(alignment: .leading, spacing: 4) {
                             if !card.hint.isEmpty {
                                 Text(card.hint)
@@ -128,7 +128,7 @@ public struct FlashcardPillView: View {
                                 .fixedSize(horizontal: false, vertical: true)
                         }
 
-                        Spacer(minLength: 4)
+                        Spacer(minLength: 8)
 
                         HStack(spacing: 10) {
                             actionCircleButton(
@@ -153,14 +153,14 @@ public struct FlashcardPillView: View {
 
         case .feedback(let card, let rating, let subtitle, _):
             pillContainer {
-                VStack(alignment: .leading, spacing: 2) {
-                    HStack(alignment: .top, spacing: 8) {
+                VStack(alignment: .leading, spacing: 10) {
+                    HStack(alignment: .center, spacing: 12) {
                         Text(card.front)
                             .font(.system(size: 18, weight: .semibold))
                             .foregroundStyle(.white)
                             .lineLimit(2)
                             .fixedSize(horizontal: false, vertical: true)
-                        Spacer(minLength: 8)
+                        Spacer(minLength: 12)
                         topRightUtilityCluster(card: card, showDismissOnHover: false)
                     }
 
@@ -170,7 +170,7 @@ public struct FlashcardPillView: View {
                             .foregroundStyle(Color.white.opacity(0.68))
                             .lineLimit(1)
 
-                        Spacer(minLength: 4)
+                        Spacer(minLength: 8)
 
                         Image(systemName: rating == .good ? "checkmark" : "arrow.triangle.2.circlepath")
                             .font(.system(size: 15, weight: .bold))
@@ -182,9 +182,9 @@ public struct FlashcardPillView: View {
 
                         Button(action: { viewModel.triggerUndo() }) {
                             Image(systemName: "arrow.uturn.backward")
-                                .font(.system(size: 15, weight: .semibold))
+                                .font(.system(size: 14, weight: .semibold))
                                 .foregroundStyle(.white.opacity(0.88))
-                                .frame(width: 40, height: 40)
+                                .frame(width: 38, height: 38)
                                 .background(Color.white.opacity(0.12), in: Circle())
                         }
                         .buttonStyle(.plain)
@@ -197,7 +197,7 @@ public struct FlashcardPillView: View {
 
     @ViewBuilder
     private func topRightUtilityCluster(card: Card, showDismissOnHover: Bool) -> some View {
-        HStack(alignment: .center, spacing: 6) {
+        HStack(alignment: .center, spacing: 8) {
             sessionBadge
             if viewModel.isOptionHeld {
                 editCircleButton(card: card)
@@ -205,17 +205,17 @@ public struct FlashcardPillView: View {
             if showDismissOnHover && viewModel.isHovered {
                 Button(action: { viewModel.dismiss() }) {
                     Image(systemName: "xmark")
-                        .font(.system(size: 11, weight: .bold))
+                        .font(.system(size: 10, weight: .bold))
                         .foregroundStyle(.white.opacity(0.62))
-                        .frame(width: 24, height: 24)
-                        .background(Color.white.opacity(0.10), in: Circle())
+                        .frame(width: 22, height: 22)
+                        .background(Color.white.opacity(0.09), in: Circle())
                 }
                 .buttonStyle(.plain)
                 .help("Dismiss")
                 .transition(.opacity.combined(with: .scale(scale: 0.88)))
             }
         }
-        .frame(height: 24)
+        .frame(height: 22)
     }
 
     @ViewBuilder
@@ -224,17 +224,17 @@ public struct FlashcardPillView: View {
             Text("\(viewModel.sessionIndex)/\(viewModel.sessionTotal)")
                 .font(.system(size: 11, weight: .semibold, design: .rounded))
                 .monospacedDigit()
-                .foregroundStyle(Color.white.opacity(0.68))
+                .foregroundStyle(Color.white.opacity(0.65))
                 .padding(.horizontal, 8)
-                .frame(height: 24)
-                .background(Color.white.opacity(0.10), in: Capsule())
+                .frame(height: 22)
+                .background(Color.white.opacity(0.08), in: Capsule())
         }
     }
 
     private func pillContainer<Content: View>(@ViewBuilder _ inner: () -> Content) -> some View {
         inner()
-            .padding(.horizontal, 22)
-            .padding(.vertical, 16)
+            .padding(.horizontal, 24)
+            .padding(.vertical, 18)
             .frame(width: 520, alignment: .leading)
             .background(
                 RoundedRectangle(cornerRadius: 24, style: .continuous)
@@ -263,13 +263,13 @@ public struct FlashcardPillView: View {
     private func editCircleButton(card: Card) -> some View {
         Button(action: { viewModel.edit(card) }) {
             Image(systemName: "pencil")
-                .font(.system(size: 11, weight: .semibold))
+                .font(.system(size: 10, weight: .semibold))
                 .foregroundStyle(Color(red: 0.62, green: 0.78, blue: 1.0))
-                .frame(width: 24, height: 24)
-                .background(Color(red: 0.31, green: 0.55, blue: 1.0).opacity(0.22), in: Circle())
+                .frame(width: 22, height: 22)
+                .background(Color(red: 0.31, green: 0.55, blue: 1.0).opacity(0.18), in: Circle())
                 .overlay(
                     Circle()
-                        .stroke(Color(red: 0.48, green: 0.68, blue: 1.0).opacity(0.35), lineWidth: 1)
+                        .stroke(Color(red: 0.48, green: 0.68, blue: 1.0).opacity(0.32), lineWidth: 1)
                 )
         }
         .buttonStyle(.plain)
@@ -285,9 +285,9 @@ public struct FlashcardPillView: View {
     ) -> some View {
         Button(action: action) {
             Image(systemName: systemName)
-                .font(.system(size: 15, weight: .bold))
+                .font(.system(size: 14, weight: .bold))
                 .foregroundStyle(.white)
-                .frame(width: 40, height: 40)
+                .frame(width: 38, height: 38)
                 .background(background, in: Circle())
         }
         .buttonStyle(.plain)
