@@ -9,7 +9,12 @@
   <script defer src="/vendor/alpine.min.js"></script>
 </head>
 <body>
-  <div class="container" :class="{ 'has-edit-dock': editDockOpen }" x-data="flashDropApp()" x-init="init()" @keydown.escape.window="closeModals()">
+  <div
+    class="container"
+    x-data="flashDropApp()"
+    x-init="init()"
+    @keydown.window="handleGlobalKeydown($event)"
+  >
     <header class="topbar">
       <div class="brand">
         <span class="brand-dot"></span>
@@ -17,8 +22,22 @@
         <span class="version-pill" x-show="version" x-text="'v' + version"></span>
       </div>
       <div class="topbar-actions">
-        <button class="btn btn-secondary" @click="openImportModal()">Bulk Import</button>
-        <button class="btn btn-primary" @click="triggerPopup()">Pop Up Card Now</button>
+        <button
+          type="button"
+          class="btn btn-ghost btn-icon"
+          title="Keyboard shortcuts (?)"
+          aria-label="Keyboard shortcuts"
+          @click="shortcutsModalOpen = !shortcutsModalOpen"
+        >?</button>
+        <button type="button" class="btn btn-secondary" @click="openImportModal()">
+          Import <kbd class="kbd-inline">I</kbd>
+        </button>
+        <button type="button" class="btn btn-secondary" @click="triggerPopup()">
+          Pop Up <kbd class="kbd-inline">P</kbd>
+        </button>
+        <button type="button" class="btn btn-primary" @click="openNewCardDrawer()">
+          + New Card <kbd class="kbd-inline kbd-on-primary">N</kbd>
+        </button>
       </div>
     </header>
 
@@ -36,37 +55,54 @@
       :class="{ 'toast-error': toastIsError }"
     ></div>
 
-    <section class="stats-grid">
-      <div class="stat-card accent">
-        <div class="stat-label">Due Now</div>
-        <div class="stat-value" x-text="stats.dueCards"></div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-label">Total Cards</div>
-        <div class="stat-value" x-text="stats.totalCards"></div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-label">New</div>
-        <div class="stat-value" x-text="stats.newCards"></div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-label">Learning</div>
-        <div class="stat-value" x-text="stats.learningCards"></div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-label">Reviewed Today</div>
-        <div class="stat-value" x-text="stats.reviewedToday"></div>
+    <section class="stats-strip">
+      <button
+        type="button"
+        class="stat-pill accent"
+        :class="{ active: filters.status === 'due' }"
+        @click="setStatusFilter(filters.status === 'due' ? 'all' : 'due')"
+        title="Filter due cards (2)"
+      >
+        <span class="stat-label">Due Now</span>
+        <span class="stat-value" x-text="stats.dueCards"></span>
+      </button>
+      <button
+        type="button"
+        class="stat-pill"
+        :class="{ active: filters.status === 'all' }"
+        @click="setStatusFilter('all')"
+        title="Show all cards (1)"
+      >
+        <span class="stat-label">Total</span>
+        <span class="stat-value" x-text="stats.totalCards"></span>
+      </button>
+      <button
+        type="button"
+        class="stat-pill"
+        :class="{ active: filters.status === 'new' }"
+        @click="setStatusFilter(filters.status === 'new' ? 'all' : 'new')"
+        title="Filter new cards (3)"
+      >
+        <span class="stat-label">New</span>
+        <span class="stat-value" x-text="stats.newCards"></span>
+      </button>
+      <button
+        type="button"
+        class="stat-pill"
+        :class="{ active: filters.status === 'learning' }"
+        @click="setStatusFilter(filters.status === 'learning' ? 'all' : 'learning')"
+        title="Filter learning cards (4)"
+      >
+        <span class="stat-label">Learning</span>
+        <span class="stat-value" x-text="stats.learningCards"></span>
+      </button>
+      <div class="stat-pill static">
+        <span class="stat-label">Reviewed Today</span>
+        <span class="stat-value" x-text="stats.reviewedToday"></span>
       </div>
     </section>
 
-    <section class="panel">
-      <div class="toolbar">
-        <h2>Decks (<span x-text="decks.length"></span>)</h2>
-        <form class="deck-create-form" @submit.prevent="createDeck()">
-          <input type="text" x-model="newDeckName" placeholder="New deck name…" required />
-          <button type="submit" class="btn btn-secondary">Add Deck</button>
-        </form>
-      </div>
+    <section class="deck-bar">
       <div class="deck-chips">
         <button
           type="button"
@@ -88,50 +124,21 @@
           </div>
         </template>
       </div>
-    </section>
-
-    <section class="panel">
-      <h2>Add Flashcard</h2>
-      <form class="card-form" @submit.prevent="addCard()">
-        <div class="form-row">
-          <label>
-            <span>Front *</span>
-            <input type="text" x-model="form.front" placeholder="e.g. 🇩🇪 die Nachhaltigkeit" required />
-          </label>
-          <label>
-            <span>Hint / Reading (shown on reveal)</span>
-            <input type="text" x-model="form.hint" placeholder="e.g. f. · no pl." />
-          </label>
-          <label>
-            <span>Deck</span>
-            <select x-model="form.deckId">
-              <template x-for="d in decks" :key="d.id">
-                <option :value="String(d.id)" x-text="d.name"></option>
-              </template>
-              <option value="">Default (create if needed)</option>
-            </select>
-          </label>
-        </div>
-        <div class="form-row">
-          <label class="grow">
-            <span>Back / Meaning *</span>
-            <input type="text" x-model="form.back" placeholder="e.g. sustainability" required />
-          </label>
-          <div class="form-buttons">
-            <button type="submit" class="btn btn-primary" :disabled="saving">Add Card</button>
-          </div>
-        </div>
+      <form class="deck-create-form" @submit.prevent="createDeck()">
+        <input type="text" x-model="newDeckName" placeholder="+ New deck…" required />
+        <button type="submit" class="btn btn-secondary btn-sm">Add</button>
       </form>
     </section>
 
-    <section class="panel" x-ref="cardsPanel">
+    <section class="panel cards-panel" x-ref="cardsPanel">
       <div class="toolbar">
         <div class="toolbar-left">
-          <h2>Cards (<span x-text="totalCards"></span>)</h2>
+          <h2>Cards</h2>
+          <span class="count-pill" x-text="totalCards"></span>
         </div>
         <div class="toolbar-controls">
           <select
-            class="filter-select"
+            class="custom-select filter-select"
             aria-label="Filter by status"
             x-model="filters.status"
             @change="onFilterChange()"
@@ -143,7 +150,7 @@
             <option value="review">Review</option>
           </select>
           <select
-            class="filter-select"
+            class="custom-select filter-select"
             aria-label="Sort cards"
             x-model="filters.sort"
             @change="onFilterChange()"
@@ -153,18 +160,23 @@
             <option value="front">Front A–Z</option>
             <option value="lapses">Most lapses</option>
           </select>
-          <input
-            class="search-input"
-            type="search"
-            x-model.debounce.250ms="filters.q"
-            @input="onFilterChange()"
-            placeholder="Search front, hint, back…"
-          />
+          <div class="search-wrap">
+            <input
+              class="search-input"
+              type="search"
+              x-ref="searchInput"
+              x-model.debounce.250ms="filters.q"
+              @input="onFilterChange()"
+              placeholder="Search cards…"
+            />
+            <kbd class="search-kbd" x-show="!filters.q">/</kbd>
+          </div>
         </div>
       </div>
 
       <div class="empty-state" x-show="!loading && totalCards === 0">
-        No cards match your filter. Add one above or use Bulk Import.
+        <p>No cards match your current filter.</p>
+        <button type="button" class="btn btn-primary btn-sm" @click="openNewCardDrawer()">+ Create a Card</button>
       </div>
 
       <div class="table-wrap" x-show="cards.length > 0">
@@ -177,22 +189,28 @@
               <th>Deck</th>
               <th>Status</th>
               <th>Due</th>
-              <th class="actions-col">Actions</th>
+              <th class="actions-col"></th>
             </tr>
           </thead>
           <tbody>
-            <template x-for="card in cards" :key="card.id">
-              <tr :class="{ 'row-editing': editDockOpen && editForm.id === card.id }">
+            <template x-for="(card, index) in cards" :key="card.id">
+              <tr
+                class="card-row"
+                :class="{
+                  'row-selected': selectedIndex === index,
+                  'row-editing': drawerOpen && drawerMode === 'edit' && drawerForm.id === card.id
+                }"
+                @click="selectedIndex = index; startEdit(card)"
+              >
                 <td class="cell-front" x-text="card.front"></td>
                 <td class="cell-muted" x-text="card.hint || '—'"></td>
                 <td x-text="card.back"></td>
                 <td><span class="badge badge-deck" x-text="card.deckName"></span></td>
                 <td><span class="badge" :class="'badge-' + card.state" x-text="card.state"></span></td>
-                <td class="cell-muted" x-text="formatDue(card.dueAt)"></td>
-                <td class="actions-col">
-                  <button class="btn-link" @click="startEdit(card)">Edit</button>
-                  <button class="btn-link" @click="resetCard(card)">Reset</button>
-                  <button class="btn-link danger" @click="deleteCard(card)">Delete</button>
+                <td class="cell-muted cell-due" x-text="formatDue(card.dueAt)"></td>
+                <td class="actions-col" @click.stop>
+                  <button type="button" class="btn-link" title="Reset progress" @click="resetCard(card)">Reset</button>
+                  <button type="button" class="btn-link danger" title="Delete card" @click="deleteCard(card)">Delete</button>
                 </td>
               </tr>
             </template>
@@ -205,7 +223,7 @@
         <div class="pagination-controls">
           <label class="page-size-label">
             <span class="cell-muted">Per page</span>
-            <select class="page-size-select" x-model.number="pageSize" @change="onPageSizeChange()">
+            <select class="custom-select page-size-select" x-model.number="pageSize" @change="onPageSizeChange()">
               <option value="25">25</option>
               <option value="50">50</option>
               <option value="100">100</option>
@@ -217,65 +235,164 @@
             class="btn btn-secondary btn-sm"
             :disabled="page <= 1 || loading"
             @click="setPage(page - 1)"
-          >Prev</button>
-          <span class="page-indicator" x-text="'Page ' + page + ' / ' + totalPages"></span>
+            title="Previous page ([)"
+          >← Prev</button>
+          <span class="page-indicator" x-text="page + ' / ' + totalPages"></span>
           <button
             type="button"
             class="btn btn-secondary btn-sm"
             :disabled="page >= totalPages || loading"
             @click="setPage(page + 1)"
-          >Next</button>
+            title="Next page (])"
+          >Next →</button>
         </div>
       </div>
     </section>
 
-    <!-- Floating Edit Dock -->
+    <footer class="page-footer">
+      <span>Click any row to edit</span>
+      <span>·</span>
+      <button type="button" class="footer-link" @click="shortcutsModalOpen = true">
+        Press <kbd>?</kbd> for keyboard shortcuts
+      </button>
+    </footer>
+
+    <!-- Right-side Slide-over Card Drawer (Create & Edit) -->
     <div
-      class="edit-dock"
-      x-show="editDockOpen"
+      class="drawer-backdrop"
+      x-show="drawerOpen"
       x-cloak
-      x-transition:enter="fade-scale-enter"
-      x-transition:enter-start="fade-scale-start"
-      x-transition:enter-end="fade-scale-end"
-      x-transition:leave="fade-scale-leave"
-      x-transition:leave-start="fade-scale-end"
-      x-transition:leave-end="fade-scale-start"
+      x-transition:enter="fade-enter"
+      x-transition:enter-start="fade-start"
+      x-transition:enter-end="fade-end"
+      x-transition:leave="fade-leave"
+      x-transition:leave-start="fade-end"
+      x-transition:leave-end="fade-start"
+      @click.self="closeDrawer()"
     >
-      <div class="edit-dock-header">
-        <span class="edit-dock-title" x-text="'Editing Card #' + editForm.id"></span>
-        <span class="cell-muted">Esc to close</span>
-      </div>
-      <form class="card-form" @submit.prevent="updateCard()">
-        <div class="form-row">
-          <label>
+      <aside
+        class="drawer"
+        x-show="drawerOpen"
+        x-transition:enter="drawer-slide-enter"
+        x-transition:enter-start="drawer-slide-start"
+        x-transition:enter-end="drawer-slide-end"
+        x-transition:leave="drawer-slide-leave"
+        x-transition:leave-start="drawer-slide-end"
+        x-transition:leave-end="drawer-slide-start"
+        @keydown.meta.enter.prevent="submitDrawer()"
+        @keydown.ctrl.enter.prevent="submitDrawer()"
+      >
+        <div class="drawer-header">
+          <div class="drawer-title-group">
+            <h3 x-text="drawerMode === 'edit' ? 'Edit Card #' + drawerForm.id : 'New Flashcard'"></h3>
+            <template x-if="drawerMode === 'edit' && activeDrawerCard">
+              <span class="badge" :class="'badge-' + activeDrawerCard.state" x-text="activeDrawerCard.state"></span>
+            </template>
+          </div>
+          <div class="drawer-header-actions">
+            <template x-if="drawerMode === 'edit' && cards.length > 1">
+              <div class="drawer-nav">
+                <button
+                  type="button"
+                  class="btn btn-ghost btn-icon-sm"
+                  :disabled="selectedIndex <= 0"
+                  title="Previous card"
+                  @click="stepDrawerCard(-1)"
+                >↑</button>
+                <button
+                  type="button"
+                  class="btn btn-ghost btn-icon-sm"
+                  :disabled="selectedIndex < 0 || selectedIndex >= cards.length - 1"
+                  title="Next card"
+                  @click="stepDrawerCard(1)"
+                >↓</button>
+              </div>
+            </template>
+            <button type="button" class="btn btn-ghost btn-icon-sm" title="Close (Esc)" @click="closeDrawer()">✕</button>
+          </div>
+        </div>
+
+        <form class="drawer-body" @submit.prevent="submitDrawer()">
+          <label class="drawer-field">
             <span>Front *</span>
-            <input type="text" x-model="editForm.front" x-ref="editFrontInput" required />
+            <input
+              type="text"
+              x-model="drawerForm.front"
+              x-ref="drawerFrontInput"
+              placeholder="e.g. 🇩🇪 die Nachhaltigkeit"
+              required
+            />
           </label>
-          <label>
-            <span>Hint / Reading</span>
-            <input type="text" x-model="editForm.hint" />
+
+          <label class="drawer-field">
+            <span>Hint / Reading <small class="field-opt">(shown on reveal)</small></span>
+            <input
+              type="text"
+              x-model="drawerForm.hint"
+              placeholder="e.g. f. · no pl."
+            />
           </label>
-          <label>
+
+          <label class="drawer-field">
+            <span>Back / Meaning *</span>
+            <textarea
+              rows="4"
+              x-model="drawerForm.back"
+              placeholder="e.g. sustainability"
+              required
+            ></textarea>
+          </label>
+
+          <label class="drawer-field">
             <span>Deck</span>
-            <select x-model="editForm.deckId">
+            <select class="custom-select" x-model="drawerForm.deckId">
               <template x-for="d in decks" :key="d.id">
                 <option :value="String(d.id)" x-text="d.name"></option>
               </template>
               <option value="">Default (create if needed)</option>
             </select>
           </label>
-        </div>
-        <div class="form-row">
-          <label class="grow">
-            <span>Back / Meaning *</span>
-            <input type="text" x-model="editForm.back" required />
-          </label>
-          <div class="form-buttons">
-            <button type="button" class="btn btn-ghost" @click="cancelEdit()">Cancel</button>
-            <button type="submit" class="btn btn-primary" :disabled="savingEdit">Save</button>
+
+          <template x-if="drawerMode === 'edit' && activeDrawerCard">
+            <div class="drawer-meta">
+              <div class="meta-item">
+                <span class="meta-label">Due</span>
+                <span class="meta-value" x-text="formatDue(activeDrawerCard.dueAt)"></span>
+              </div>
+              <div class="meta-item">
+                <span class="meta-label">Reps</span>
+                <span class="meta-value" x-text="activeDrawerCard.repetitions"></span>
+              </div>
+              <div class="meta-item">
+                <span class="meta-label">Lapses</span>
+                <span class="meta-value" x-text="activeDrawerCard.lapses"></span>
+              </div>
+              <div class="meta-item">
+                <span class="meta-label">Ease</span>
+                <span class="meta-value" x-text="activeDrawerCard.easeFactor.toFixed(2) + '×'"></span>
+              </div>
+            </div>
+          </template>
+
+          <div class="drawer-footer">
+            <div class="drawer-footer-left">
+              <template x-if="drawerMode === 'edit' && activeDrawerCard">
+                <div class="drawer-danger-actions">
+                  <button type="button" class="btn btn-secondary btn-sm" @click="resetCard(activeDrawerCard)">Reset SRS</button>
+                  <button type="button" class="btn btn-danger-subtle btn-sm" @click="deleteCard(activeDrawerCard)">Delete</button>
+                </div>
+              </template>
+            </div>
+            <div class="drawer-footer-right">
+              <button type="button" class="btn btn-ghost" @click="closeDrawer()">Cancel</button>
+              <button type="submit" class="btn btn-primary" :disabled="savingDrawer">
+                <span x-text="drawerMode === 'edit' ? 'Save' : 'Add Card'"></span>
+                <kbd class="kbd-inline kbd-on-primary">⌘↵</kbd>
+              </button>
+            </div>
           </div>
-        </div>
-      </form>
+        </form>
+      </aside>
     </div>
 
     <!-- Bulk Import Modal -->
@@ -301,7 +418,7 @@
       >
         <div class="modal-header">
           <h3>Bulk Import Cards</h3>
-          <button class="btn-link" @click="importModalOpen = false">✕</button>
+          <button type="button" class="btn btn-ghost btn-icon-sm" @click="importModalOpen = false">✕</button>
         </div>
         <p class="modal-help">
           Paste tab-separated lines (<code>front[TAB]back</code> or <code>front[TAB]hint[TAB]back</code>), a JSON array of <code>{"front","hint","back","deck"}</code> objects, or drop / paste a <code>.json</code> / <code>.tsv</code> / <code>.txt</code> file.
@@ -325,9 +442,55 @@
         </label>
         <div class="modal-footer">
           <span class="cell-muted" x-text="parsedImportPreview().length + ' card(s) ready'"></span>
-          <div>
-            <button class="btn btn-ghost" @click="importModalOpen = false">Cancel</button>
-            <button class="btn btn-primary" :disabled="parsedImportPreview().length === 0" @click="submitImport()">Import</button>
+          <div class="form-buttons">
+            <button type="button" class="btn btn-ghost" @click="importModalOpen = false">Cancel</button>
+            <button type="button" class="btn btn-primary" :disabled="parsedImportPreview().length === 0" @click="submitImport()">Import</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Keyboard Shortcuts Modal -->
+    <div
+      class="modal-backdrop"
+      x-show="shortcutsModalOpen"
+      x-cloak
+      x-transition:enter="fade-enter"
+      x-transition:enter-start="fade-start"
+      x-transition:enter-end="fade-end"
+      x-transition:leave="fade-leave"
+      x-transition:leave-start="fade-end"
+      x-transition:leave-end="fade-start"
+      @click.self="shortcutsModalOpen = false"
+    >
+      <div class="modal modal-shortcuts">
+        <div class="modal-header">
+          <h3>Keyboard Shortcuts</h3>
+          <button type="button" class="btn btn-ghost btn-icon-sm" @click="shortcutsModalOpen = false">✕</button>
+        </div>
+        <div class="shortcuts-grid">
+          <div class="shortcut-group">
+            <h4>Navigation</h4>
+            <div class="shortcut-row"><span>Next / previous card</span><span class="keys"><kbd>J</kbd> / <kbd>K</kbd> or <kbd>↓</kbd> / <kbd>↑</kbd></span></div>
+            <div class="shortcut-row"><span>Edit selected card</span><span class="keys"><kbd>Enter</kbd> or <kbd>E</kbd></span></div>
+            <div class="shortcut-row"><span>Previous / next page</span><span class="keys"><kbd>[</kbd> / <kbd>]</kbd></span></div>
+            <div class="shortcut-row"><span>Focus search</span><span class="keys"><kbd>/</kbd></span></div>
+          </div>
+          <div class="shortcut-group">
+            <h4>Actions</h4>
+            <div class="shortcut-row"><span>New flashcard</span><span class="keys"><kbd>N</kbd></span></div>
+            <div class="shortcut-row"><span>Bulk import</span><span class="keys"><kbd>I</kbd></span></div>
+            <div class="shortcut-row"><span>Pop up review card</span><span class="keys"><kbd>P</kbd></span></div>
+            <div class="shortcut-row"><span>Save in drawer</span><span class="keys"><kbd>⌘</kbd><kbd>↵</kbd></span></div>
+          </div>
+          <div class="shortcut-group">
+            <h4>Quick Status Filters</h4>
+            <div class="shortcut-row"><span>All / Due / New / Learning / Review</span><span class="keys"><kbd>1</kbd> – <kbd>5</kbd></span></div>
+          </div>
+          <div class="shortcut-group">
+            <h4>General</h4>
+            <div class="shortcut-row"><span>Close drawer or modal</span><span class="keys"><kbd>Esc</kbd></span></div>
+            <div class="shortcut-row"><span>Toggle this cheat sheet</span><span class="keys"><kbd>?</kbd></span></div>
           </div>
         </div>
       </div>

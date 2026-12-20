@@ -106,6 +106,8 @@ function flashDropApp() {
     /** @type {number} */
     pageSize: 50,
     /** @type {number} */
+    selectedIndex: -1,
+    /** @type {number} */
     _cardsReqId: 0,
     /** @type {CollectionStats} */
     stats: {
@@ -119,20 +121,22 @@ function flashDropApp() {
     },
     /** @type {{ deckId: string, q: string, status: CardStatusFilter, sort: CardSortOrder }} */
     filters: { deckId: '', q: '', status: 'all', sort: 'due' },
-    /** @type {{ front: string, hint: string, back: string, deckId: string }} */
-    form: { front: '', hint: '', back: '', deckId: '' },
+
     /** @type {boolean} */
-    editDockOpen: false,
+    drawerOpen: false,
+    /** @type {'create' | 'edit'} */
+    drawerMode: 'create',
     /** @type {{ id: number | null, front: string, hint: string, back: string, deckId: string }} */
-    editForm: { id: null, front: '', hint: '', back: '', deckId: '' },
+    drawerForm: { id: null, front: '', hint: '', back: '', deckId: '' },
+    /** @type {Card | null} */
+    activeDrawerCard: null,
     /** @type {boolean} */
-    savingEdit: false,
+    savingDrawer: false,
+
     /** @type {string} */
     newDeckName: '',
     /** @type {boolean} */
     loading: false,
-    /** @type {boolean} */
-    saving: false,
     /** @type {boolean} */
     importModalOpen: false,
     /** @type {boolean} */
@@ -141,6 +145,8 @@ function flashDropApp() {
     importDeck: 'Default',
     /** @type {string} */
     importText: '',
+    /** @type {boolean} */
+    shortcutsModalOpen: false,
     /** @type {string} */
     toastMessage: '',
     /** @type {boolean} */
@@ -159,7 +165,7 @@ function flashDropApp() {
 
     /**
      * If the page was opened at `/cards/:id/edit` (e.g. from the floating pill's Option+Edit button),
-     * opens that card in the edit dock and scrolls its row into view.
+     * opens that card in the slide-over drawer and scrolls its row into view if on the current page.
      * @returns {Promise<void>}
      */
     async openEditFromRoute() {
@@ -172,7 +178,8 @@ function flashDropApp() {
         return;
       }
 
-      let card = this.cards.find((c) => c.id === cardId);
+      const idx = this.cards.findIndex((c) => c.id === cardId);
+      let card = idx !== -1 ? this.cards[idx] : null;
       if (!card) {
         try {
           card = await apiRequest(`/api/cards/${cardId}`);
@@ -181,6 +188,8 @@ function flashDropApp() {
           this.showToast(`Card #${cardId} not found`, true);
           return;
         }
+      } else {
+        this.selectedIndex = idx;
       }
 
       this.startEdit(card);
@@ -231,9 +240,6 @@ function flashDropApp() {
       try {
         this.stats = await apiRequest('/api/stats');
         this.decks = this.stats.decks || [];
-        if (!this.form.deckId && this.decks.length > 0) {
-          this.form.deckId = String(this.decks[0].id);
-        }
       } catch (err) {
         this.showToast(err.message, true);
       }
@@ -286,6 +292,9 @@ function flashDropApp() {
           return;
         }
         this.cards = res.items;
+        if (this.selectedIndex >= this.cards.length) {
+          this.selectedIndex = this.cards.length - 1;
+        }
       } catch (err) {
         if (reqId === this._cardsReqId) {
           this.showToast(err.message, true);
@@ -303,7 +312,19 @@ function flashDropApp() {
      */
     async onFilterChange() {
       this.page = 1;
+      this.selectedIndex = -1;
       await this.loadCards();
+    },
+
+    /**
+     * Sets the status filter directly (e.g. from stats strip or number hotkeys).
+     * @param {CardStatusFilter} status - Status filter key.
+     * @returns {Promise<void>}
+     */
+    async setStatusFilter(status) {
+      if (this.filters.status === status) return;
+      this.filters.status = status;
+      await this.onFilterChange();
     },
 
     /**
@@ -312,6 +333,7 @@ function flashDropApp() {
      */
     async onPageSizeChange() {
       this.page = 1;
+      this.selectedIndex = -1;
       await this.loadCards();
     },
 
@@ -324,6 +346,7 @@ function flashDropApp() {
       const clamped = Math.max(1, Math.min(this.totalPages, nextPage));
       if (clamped === this.page) return;
       this.page = clamped;
+      this.selectedIndex = -1;
       await this.loadCards();
       this.$nextTick(() => {
         const panel = this.$refs.cardsPanel;
@@ -341,22 +364,139 @@ function flashDropApp() {
     async selectDeckFilter(deckId) {
       this.filters.deckId = deckId;
       this.page = 1;
-      if (deckId) {
-        this.form.deckId = deckId;
-      }
+      this.selectedIndex = -1;
       await this.loadCards();
     },
 
     /**
-     * Closes any open overlay (floating Edit Dock or Bulk Import modal).
+     * Global keyboard shortcut dispatcher.
+     * @param {KeyboardEvent} event - Window keydown event.
      */
-    closeModals() {
-      if (this.editDockOpen) {
-        this.editDockOpen = false;
-        this.syncUrlPath('/');
+    handleGlobalKeydown(event) {
+      const target = /** @type {HTMLElement | null} */ (event.target);
+      const isEditable = Boolean(
+        target && (
+          target.tagName === 'INPUT' ||
+          target.tagName === 'TEXTAREA' ||
+          target.tagName === 'SELECT' ||
+          target.isContentEditable
+        )
+      );
+
+      if (event.key === 'Escape') {
+        if (this.shortcutsModalOpen) {
+          this.shortcutsModalOpen = false;
+        } else if (this.importModalOpen) {
+          this.importModalOpen = false;
+          this.importDragging = false;
+        } else if (this.drawerOpen) {
+          this.closeDrawer();
+        } else if (isEditable && target) {
+          target.blur();
+        }
+        return;
       }
-      this.importModalOpen = false;
-      this.importDragging = false;
+
+      if (isEditable || event.metaKey || event.ctrlKey || event.altKey) {
+        return;
+      }
+
+      if (event.key === '?') {
+        event.preventDefault();
+        this.shortcutsModalOpen = !this.shortcutsModalOpen;
+        return;
+      }
+
+      // Block background shortcuts while any overlay is open.
+      if (this.shortcutsModalOpen || this.importModalOpen || this.drawerOpen) {
+        return;
+      }
+
+      switch (event.key) {
+        case '/':
+          event.preventDefault();
+          this.$refs.searchInput?.focus();
+          this.$refs.searchInput?.select();
+          break;
+        case 'n':
+          event.preventDefault();
+          this.openNewCardDrawer();
+          break;
+        case 'i':
+          event.preventDefault();
+          this.openImportModal();
+          break;
+        case 'p':
+          event.preventDefault();
+          this.triggerPopup();
+          break;
+        case 'j':
+        case 'ArrowDown':
+          if (this.cards.length > 0) {
+            event.preventDefault();
+            this.moveSelection(1);
+          }
+          break;
+        case 'k':
+        case 'ArrowUp':
+          if (this.cards.length > 0) {
+            event.preventDefault();
+            this.moveSelection(-1);
+          }
+          break;
+        case 'Enter':
+        case 'e':
+          if (this.cards.length > 0) {
+            event.preventDefault();
+            const idx = this.selectedIndex >= 0 ? this.selectedIndex : 0;
+            this.selectedIndex = idx;
+            this.startEdit(this.cards[idx]);
+          }
+          break;
+        case '[':
+          if (this.page > 1) {
+            event.preventDefault();
+            this.setPage(this.page - 1);
+          }
+          break;
+        case ']':
+          if (this.page < this.totalPages) {
+            event.preventDefault();
+            this.setPage(this.page + 1);
+          }
+          break;
+        case '1':
+          this.setStatusFilter('all');
+          break;
+        case '2':
+          this.setStatusFilter('due');
+          break;
+        case '3':
+          this.setStatusFilter('new');
+          break;
+        case '4':
+          this.setStatusFilter('learning');
+          break;
+        case '5':
+          this.setStatusFilter('review');
+          break;
+      }
+    },
+
+    /**
+     * Moves keyboard row highlight up or down and keeps the row visible.
+     * @param {number} delta - +1 for next row, -1 for previous row.
+     */
+    moveSelection(delta) {
+      if (this.cards.length === 0) return;
+      if (this.selectedIndex < 0) {
+        this.selectedIndex = delta > 0 ? 0 : this.cards.length - 1;
+      } else {
+        this.selectedIndex = Math.max(0, Math.min(this.cards.length - 1, this.selectedIndex + delta));
+      }
+      this.$nextTick(() => {
+        document.querySelector('tr.row-selected')?.scrollIntoView({ block: 'nearest' });
+      });
     },
 
     /**
@@ -373,7 +513,6 @@ function flashDropApp() {
           body: JSON.stringify({ name }),
         });
         this.newDeckName = '';
-        this.form.deckId = String(created.id);
         this.showToast(`Deck "${created.name}" created`);
         await this.refreshAll();
       } catch (err) {
@@ -416,9 +555,6 @@ function flashDropApp() {
         if (String(this.filters.deckId) === String(deck.id)) {
           this.filters.deckId = '';
         }
-        if (String(this.form.deckId) === String(deck.id)) {
-          this.form.deckId = '';
-        }
         this.showToast(`Deck "${deck.name}" deleted`);
         await this.refreshAll();
       } catch (err) {
@@ -427,106 +563,118 @@ function flashDropApp() {
     },
 
     /**
-     * Creates a new card via `POST /api/cards`.
-     * @returns {Promise<void>}
+     * Opens the slide-over drawer in create mode, pre-selecting the active deck filter.
      */
-    async addCard() {
-      this.saving = true;
-      try {
-        const parsedDeckId = this.form.deckId ? Number(this.form.deckId) : undefined;
-        /** @type {CardInput} */
-        const payload = {
-          front: this.form.front,
-          hint: this.form.hint,
-          back: this.form.back,
-          ...(parsedDeckId ? { deckId: parsedDeckId } : { deck: 'Default' }),
-        };
-
-        await apiRequest('/api/cards', {
-          method: 'POST',
-          body: JSON.stringify(payload),
-        });
-        this.showToast('Card added');
-
-        const keepDeckId = this.form.deckId;
-        this.form = { front: '', hint: '', back: '', deckId: keepDeckId };
-        await this.refreshAll();
-      } catch (err) {
-        this.showToast(err.message, true);
-      } finally {
-        this.saving = false;
-      }
+    openNewCardDrawer() {
+      const defaultDeckId = this.filters.deckId || (this.decks[0] ? String(this.decks[0].id) : '');
+      this.drawerMode = 'create';
+      this.activeDrawerCard = null;
+      this.drawerForm = { id: null, front: '', hint: '', back: '', deckId: defaultDeckId };
+      this.drawerOpen = true;
+      this.syncUrlPath('/');
+      this.$nextTick(() => {
+        this.$refs.drawerFrontInput?.focus();
+      });
     },
 
     /**
-     * Opens the floating bottom edit dock for a card without altering scroll position.
+     * Opens the slide-over drawer in edit mode for a card.
      * @param {Card} card - Card to edit.
      */
     startEdit(card) {
-      this.editForm = {
+      this.drawerMode = 'edit';
+      this.activeDrawerCard = card;
+      this.drawerForm = {
         id: card.id,
         front: card.front,
         hint: card.hint,
         back: card.back,
         deckId: String(card.deckId),
       };
-      this.editDockOpen = true;
+      this.drawerOpen = true;
       this.syncUrlPath(`/cards/${card.id}/edit`);
       this.$nextTick(() => {
-        this.$refs.editFrontInput?.focus();
+        this.$refs.drawerFrontInput?.focus();
       });
     },
 
     /**
-     * Saves edits from the floating edit dock via `PUT /api/cards/:id` while preserving scroll position.
-     * @returns {Promise<void>}
+     * Steps to the previous or next card on the current page while keeping the drawer open.
+     * @param {number} delta - -1 for previous, +1 for next.
      */
-    async updateCard() {
-      if (this.editForm.id === null) return;
-      this.savingEdit = true;
-      try {
-        const parsedDeckId = this.editForm.deckId ? Number(this.editForm.deckId) : undefined;
-        /** @type {CardInput} */
-        const payload = {
-          front: this.editForm.front,
-          hint: this.editForm.hint,
-          back: this.editForm.back,
-          ...(parsedDeckId ? { deckId: parsedDeckId } : { deck: 'Default' }),
-        };
-
-        /** @type {Card} */
-        const updated = await apiRequest(`/api/cards/${this.editForm.id}`, {
-          method: 'PUT',
-          body: JSON.stringify(payload),
-        });
-
-        const idx = this.cards.findIndex((c) => c.id === updated.id);
-        if (idx !== -1) {
-          if (this.filters.deckId && String(updated.deckId) !== String(this.filters.deckId)) {
-            this.cards.splice(idx, 1);
-            this.totalCards = Math.max(0, this.totalCards - 1);
-          } else {
-            this.cards.splice(idx, 1, updated);
-          }
-        }
-        this.editDockOpen = false;
-        this.syncUrlPath('/');
-        this.showToast('Card updated');
-        await this.loadStats();
-      } catch (err) {
-        this.showToast(err.message, true);
-      } finally {
-        this.savingEdit = false;
-      }
+    stepDrawerCard(delta) {
+      if (this.drawerMode !== 'edit' || this.cards.length === 0) return;
+      const current = this.selectedIndex >= 0
+        ? this.selectedIndex
+        : this.cards.findIndex((c) => c.id === this.drawerForm.id);
+      const next = current + delta;
+      if (next < 0 || next >= this.cards.length) return;
+      this.selectedIndex = next;
+      this.startEdit(this.cards[next]);
     },
 
     /**
-     * Closes the floating edit dock without saving changes.
+     * Closes the slide-over drawer.
      */
-    cancelEdit() {
-      this.editDockOpen = false;
-      this.editForm = { id: null, front: '', hint: '', back: '', deckId: '' };
+    closeDrawer() {
+      this.drawerOpen = false;
+      this.activeDrawerCard = null;
+      this.drawerForm = { id: null, front: '', hint: '', back: '', deckId: '' };
       this.syncUrlPath('/');
+    },
+
+    /**
+     * Submits the slide-over drawer form (either creating or updating a card).
+     * @returns {Promise<void>}
+     */
+    async submitDrawer() {
+      if (this.savingDrawer) return;
+      if (!this.drawerForm.front.trim() || !this.drawerForm.back.trim()) return;
+
+      this.savingDrawer = true;
+      try {
+        const parsedDeckId = this.drawerForm.deckId ? Number(this.drawerForm.deckId) : undefined;
+        /** @type {CardInput} */
+        const payload = {
+          front: this.drawerForm.front,
+          hint: this.drawerForm.hint,
+          back: this.drawerForm.back,
+          ...(parsedDeckId ? { deckId: parsedDeckId } : { deck: 'Default' }),
+        };
+
+        if (this.drawerMode === 'edit' && this.drawerForm.id !== null) {
+          /** @type {Card} */
+          const updated = await apiRequest(`/api/cards/${this.drawerForm.id}`, {
+            method: 'PUT',
+            body: JSON.stringify(payload),
+          });
+
+          const idx = this.cards.findIndex((c) => c.id === updated.id);
+          if (idx !== -1) {
+            if (this.filters.deckId && String(updated.deckId) !== String(this.filters.deckId)) {
+              this.cards.splice(idx, 1);
+              this.totalCards = Math.max(0, this.totalCards - 1);
+            } else {
+              this.cards.splice(idx, 1, updated);
+            }
+          }
+          this.closeDrawer();
+          this.showToast('Card updated');
+          await this.loadStats();
+        } else {
+          await apiRequest('/api/cards', {
+            method: 'POST',
+            body: JSON.stringify(payload),
+          });
+          this.closeDrawer();
+          this.showToast('Card added');
+          await this.refreshAll();
+        }
+      } catch (err) {
+        this.showToast(err.message, true);
+      } finally {
+        this.savingDrawer = false;
+      }
     },
 
     /**
@@ -548,6 +696,9 @@ function flashDropApp() {
             this.cards.splice(idx, 1, updated);
           }
         }
+        if (this.activeDrawerCard && this.activeDrawerCard.id === updated.id) {
+          this.activeDrawerCard = updated;
+        }
         this.showToast('Card reset to due now');
         await this.loadStats();
       } catch (err) {
@@ -564,7 +715,9 @@ function flashDropApp() {
       if (!confirm(`Delete "${card.front}"?`)) return;
       try {
         await apiRequest(`/api/cards/${card.id}`, { method: 'DELETE' });
-        if (this.editForm.id === card.id) this.cancelEdit();
+        if (this.drawerOpen && this.drawerForm.id === card.id) {
+          this.closeDrawer();
+        }
         this.showToast('Card deleted');
         await this.refreshAll();
       } catch (err) {
