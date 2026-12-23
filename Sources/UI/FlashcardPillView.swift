@@ -20,6 +20,7 @@ public final class FlashcardPillViewModel: ObservableObject {
     public var onUndo: ((ReviewSnapshot) -> Void)?
     public var onEdit: ((Card) -> Void)?
     public var onDismiss: (() -> Void)?
+    public var onPillFrameChange: ((CGRect) -> Void)?
 
     public init() {}
 
@@ -52,6 +53,17 @@ public final class FlashcardPillViewModel: ObservableObject {
     }
 }
 
+private struct PillFramePreferenceKey: PreferenceKey {
+    static var defaultValue: CGRect = .zero
+
+    static func reduce(value: inout CGRect, nextValue: () -> CGRect) {
+        let next = nextValue()
+        if !next.isEmpty {
+            value = next
+        }
+    }
+}
+
 public struct FlashcardPillView: View {
     @ObservedObject var viewModel: FlashcardPillViewModel
 
@@ -65,6 +77,10 @@ public struct FlashcardPillView: View {
             content
         }
         .frame(width: 600, height: 224, alignment: .top)
+        .coordinateSpace(name: "pillRoot")
+        .onPreferenceChange(PillFramePreferenceKey.self) { rect in
+            viewModel.onPillFrameChange?(rect)
+        }
     }
 
     @ViewBuilder
@@ -245,12 +261,13 @@ public struct FlashcardPillView: View {
                     )
                     .shadow(color: Color.black.opacity(0.32), radius: 14, x: 0, y: 8)
             )
-            .padding(.top, 24)
-            .onHover { hovering in
-                withAnimation(.easeOut(duration: 0.14)) {
-                    viewModel.isHovered = hovering
+            .background(
+                GeometryReader { geo in
+                    Color.clear
+                        .preference(key: PillFramePreferenceKey.self, value: geo.frame(in: .named("pillRoot")))
                 }
-            }
+            )
+            .padding(.top, 24)
             .animation(.easeOut(duration: 0.14), value: viewModel.isOptionHeld)
             .transition(
                 .asymmetric(

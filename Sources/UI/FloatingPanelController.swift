@@ -8,16 +8,21 @@ private final class NonActivatingPanel: NSPanel {
 
 @MainActor
 public final class FloatingPanelController {
+    private static let pillCornerRadius: CGFloat = 24
+
     private let store: any ReviewStore
     private let onReviewFinished: () -> Void
     private let onVisibilityChanged: (Bool) -> Void
     private let onEditCard: (Card) -> Void
     private let viewModel = FlashcardPillViewModel()
     private var panel: NonActivatingPanel?
+    private var pillFrameInPanel: CGRect = .zero
     private var autoDismissTimer: Timer?
     private var modifierPollTimer: Timer?
     private var localFlagsMonitor: Any?
     private var globalFlagsMonitor: Any?
+    private var localMouseMonitor: Any?
+    private var globalMouseMonitor: Any?
     private var remainingSeconds: Double = 0
     private var totalSeconds: Double = 12
     private var isShowing = false
@@ -100,7 +105,10 @@ public final class FloatingPanelController {
 
     public func hide() {
         stopTimers()
-        stopModifierTracking()
+        stopInputTracking()
+        pillFrameInPanel = .zero
+        panel?.ignoresMouseEvents = true
+        updateHovered(false)
         guard isShowing else { return }
         withAnimation(.easeIn(duration: 0.20)) {
             viewModel.phase = .hidden
@@ -121,7 +129,8 @@ public final class FloatingPanelController {
         positionPanelAtTopCenter()
 
         setShowing(true)
-        startModifierTracking()
+        startInputTracking()
+        updateMousePassthrough()
         viewModel.dismissProgress = 1.0
 
         if animateFromCollapsed {
@@ -164,6 +173,11 @@ public final class FloatingPanelController {
         }
         viewModel.onDismiss = { [weak self] in
             self?.hide()
+        }
+        viewModel.onPillFrameChange = { [weak self] rect in
+            guard let self = self else { return }
+            self.pillFrameInPanel = rect
+            self.updateMousePassthrough()
         }
     }
 
@@ -239,7 +253,7 @@ public final class FloatingPanelController {
         p.isOpaque = false
         p.hasShadow = false
         p.hidesOnDeactivate = false
-        p.ignoresMouseEvents = false
+        p.ignoresMouseEvents = true
         self.panel = p
     }
 
@@ -293,7 +307,7 @@ public final class FloatingPanelController {
         autoDismissTimer = nil
     }
 
-    private func startModifierTracking() {
+    private func startInputTracking() {
         updateOptionHeld(NSEvent.modifierFlags.contains(.option))
 
         if localFlagsMonitor == nil {
@@ -310,17 +324,42 @@ public final class FloatingPanelController {
                 }
             }
         }
+
+        let mouseMask: NSEvent.EventTypeMask = [
+            .mouseMoved,
+            .leftMouseDragged,
+            .rightMouseDragged,
+            .otherMouseDragged,
+            .leftMouseUp,
+            .rightMouseUp,
+            .otherMouseUp
+        ]
+        if localMouseMonitor == nil {
+            localMouseMonitor = NSEvent.addLocalMonitorForEvents(matching: mouseMask) { [weak self] event in
+                self?.updateMousePassthrough()
+                return event
+            }
+        }
+        if globalMouseMonitor == nil {
+            globalMouseMonitor = NSEvent.addGlobalMonitorForEvents(matching: mouseMask) { [weak self] _ in
+                Task { @MainActor [weak self] in
+                    self?.updateMousePassthrough()
+                }
+            }
+        }
+
         if modifierPollTimer == nil {
             modifierPollTimer = Timer.scheduledTimer(withTimeInterval: 0.06, repeats: true) { [weak self] _ in
                 Task { @MainActor [weak self] in
                     guard let self = self, self.isShowing else { return }
                     self.updateOptionHeld(NSEvent.modifierFlags.contains(.option))
+                    self.updateMousePassthrough()
                 }
             }
         }
     }
 
-    private func stopModifierTracking() {
+    private func stopInputTracking() {
         modifierPollTimer?.invalidate()
         modifierPollTimer = nil
         if let monitor = localFlagsMonitor {
@@ -331,7 +370,72 @@ public final class FloatingPanelController {
             NSEvent.removeMonitor(monitor)
             globalFlagsMonitor = nil
         }
+        if let monitor = localMouseMonitor {
+            NSEvent.removeMonitor(monitor)
+            localMouseMonitor = nil
+        }
+        if let monitor = globalMouseMonitor {
+            NSEvent.removeMonitor(monitor)
+            globalMouseMonitor = nil
+        }
         updateOptionHeld(false)
+    }
+
+    private func updateMousePassthrough() {
+        guard isShowing, let panel = panel, !pillFrameInPanel.isEmpty else {
+            panel?.ignoresMouseEvents = true
+            updateHovered(false)
+            return
+        }
+
+        let pillScreenRect = NSRect(
+            x: panel.frame.minX + pillFrameInPanel.minX,
+            y: panel.frame.maxY - pillFrameInPanel.maxY,
+            width: pillFrameInPanel.width,
+            height: pillFrameInPanel.height
+        )
+        let mouseLocation = NSEvent.mouseLocation
+        let insidePill = Self.point(
+            mouseLocation,
+            isInsideRoundedRect: pillScreenRect,
+            cornerRadius: Self.pillCornerRadius
+        )
+
+        // Avoid flipping passthrough mid-drag so dragging windows underneath or
+        // dragging off a pill button to cancel behaves naturally.
+        if NSEvent.pressedMouseButtons == 0 {
+            if panel.ignoresMouseEvents == insidePill {
+                panel.ignoresMouseEvents = !insidePill
+            }
+            updateHovered(insidePill)
+        } else if !panel.ignoresMouseEvents {
+            updateHovered(insidePill)
+        }
+    }
+
+    private static func point(_ point: NSPoint, isInsideRoundedRect rect: NSRect, cornerRadius: CGFloat) -> Bool {
+        guard rect.contains(point) else { return false }
+        let r = min(cornerRadius, min(rect.width, rect.height) / 2.0)
+        let innerMinX = rect.minX + r
+        let innerMaxX = rect.maxX - r
+        let innerMinY = rect.minY + r
+        let innerMaxY = rect.maxY - r
+
+        if point.x >= innerMinX && point.x <= innerMaxX { return true }
+        if point.y >= innerMinY && point.y <= innerMaxY { return true }
+
+        let cornerX = point.x < innerMinX ? innerMinX : innerMaxX
+        let cornerY = point.y < innerMinY ? innerMinY : innerMaxY
+        let dx = point.x - cornerX
+        let dy = point.y - cornerY
+        return (dx * dx + dy * dy) <= (r * r)
+    }
+
+    private func updateHovered(_ hovered: Bool) {
+        guard viewModel.isHovered != hovered else { return }
+        withAnimation(.easeOut(duration: 0.14)) {
+            viewModel.isHovered = hovered
+        }
     }
 
     private func updateOptionHeld(_ held: Bool) {
